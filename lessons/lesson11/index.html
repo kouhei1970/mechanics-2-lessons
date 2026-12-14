@@ -3,61 +3,2335 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第11回 エネルギー・エネルギー保存則・仮想仕事の原理｜基礎力学Ⅱ</title>
-<meta name="description" content="">
+<title>エネルギー・エネルギー保存の法則・仮想仕事の原理｜基礎力学Ⅱ 第11回</title>
 <style>
-:root{--bg:#f6f5f1;--paper:#fff;--ink:#1f2328;--muted:#5d6570;--faint:#8a929b;--line:#dedad0;--line2:#ebe8e0;
---accent:#2c5d7c;--accent-soft:#e7eff4;--accent-ink:#1e4a66;--ng:#a8412f;--ng-soft:#f7e9e5;--hl:#b8432f;
---c6:#2f67a0;--c7:#6c4f9e;--c8:#23776a;--c9:#a86d12;--c10:#b8432f;
---sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;--serif:"Times New Roman",serif}
-@media (prefers-color-scheme: dark){:root{--bg:#16181b;--paper:#1e2125;--ink:#e6e3dc;--muted:#a8aeb5;--faint:#7d848c;--line:#383c42;--line2:#2c3035;
---accent:#8db8d4;--accent-soft:#233340;--accent-ink:#b6d3e6;--ng:#e59a88;--ng-soft:#3a2521;--hl:#e98a74;
---c6:#86b3e6;--c7:#b9a3e3;--c8:#6cc7b6;--c9:#e0ad55;--c10:#e98a74}}
+:root{
+  --bg:#f6f5f1; --paper:#ffffff; --ink:#1f2328; --muted:#5d6570; --faint:#8a929b;
+  --line:#dedad0; --line2:#ebe8e0; --accent:#2c5d7c; --accent-soft:#e7eff4; --accent-ink:#1e4a66;
+  --note:#fbf7ec; --note-line:#e7dcbc; --ok:#2f7a4f; --ok-soft:#e6f2ea; --ng:#a8412f; --ng-soft:#f7e9e5;
+  --c-applied:#b8432f; --c-weight:#2f67a0; --c-normal:#6c4f9e; --c-fric:#a86d12; --c-tension:#23776a;
+  --c-acc:#3c7d2f; --c-vel:#5b6b7a; --ground:#8e8676; --body:#eceae4; --body2:#d9e4ec; --body3:#ecdcd6;
+  --serif:"Times New Roman","STIX Two Math","Cambria Math",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181b; --paper:#1e2125; --ink:#e6e3dc; --muted:#a8aeb5; --faint:#7d848c;
+    --line:#383c42; --line2:#2c3035; --accent:#8db8d4; --accent-soft:#233340; --accent-ink:#b6d3e6;
+    --note:#2a271f; --note-line:#4a4331; --ok:#7cc496; --ok-soft:#1f3328; --ng:#e59a88; --ng-soft:#3a2521;
+    --c-applied:#e98a74; --c-weight:#86b3e6; --c-normal:#b9a3e3; --c-fric:#e0ad55; --c-tension:#6cc7b6;
+    --c-acc:#97cf7f; --c-vel:#a9b6c2; --ground:#8c8577; --body:#33373d; --body2:#2c3a46; --body3:#43332e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181b; --paper:#1e2125; --ink:#e6e3dc; --muted:#a8aeb5; --faint:#7d848c;
+  --line:#383c42; --line2:#2c3035; --accent:#8db8d4; --accent-soft:#233340; --accent-ink:#b6d3e6;
+  --note:#2a271f; --note-line:#4a4331; --ok:#7cc496; --ok-soft:#1f3328; --ng:#e59a88; --ng-soft:#3a2521;
+  --c-applied:#e98a74; --c-weight:#86b3e6; --c-normal:#b9a3e3; --c-fric:#e0ad55; --c-tension:#6cc7b6;
+  --c-acc:#97cf7f; --c-vel:#a9b6c2; --ground:#8c8577; --body:#33373d; --body2:#2c3a46; --body3:#43332e;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;letter-spacing:.02em}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16.5px; line-height:1.85; letter-spacing:.02em}
 a{color:var(--accent)}
-.wrap{max-width:780px;margin:0 auto;padding:44px 16px 56px}
-.kicker{font-size:13px;letter-spacing:.12em;color:var(--accent-ink);margin:0}
-h1{font-size:30px;line-height:1.35;margin:8px 0 8px;letter-spacing:.04em}
-.lead{color:var(--muted);margin:0 0 24px}
-h2{font-size:18px;margin:36px 0 10px}
-.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:15px}
-.box p{margin:6px 0}
-.note{font-size:14px;color:var(--muted);margin:10px 0 0}
-.plan{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
-.plan li{margin:0;border-bottom:1px solid var(--line2);border-left:4px solid var(--cc,transparent)}
+/* ---- top bar ---- */
+.topbar{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(6px); border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1180px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:12px}
+.topbar .crumb{font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1}
+.topbar .crumb b{color:var(--ink); font-weight:600}
+.iconbtn{border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:8px; height:32px; min-width:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer}
+.iconbtn:hover{border-color:var(--accent)}
+.progress{position:absolute; left:0; bottom:-1px; height:2px; background:var(--accent); width:0}
+/* ---- layout ---- */
+.wrap{max-width:1180px; margin:0 auto; padding:0 16px; display:grid; grid-template-columns:230px minmax(0,1fr); gap:44px}
+nav.toc{position:sticky; top:64px; align-self:start; max-height:calc(100vh - 80px); overflow:auto; padding:28px 0 40px; font-size:13.5px; line-height:1.5}
+nav.toc .h{font-size:12px; letter-spacing:.08em; color:var(--faint); margin:0 0 10px}
+nav.toc ol{list-style:none; margin:0; padding:0; counter-reset:none}
+nav.toc li a{display:flex; gap:8px; padding:6px 10px; border-radius:6px; color:var(--muted); text-decoration:none; border-left:2px solid transparent}
+nav.toc li a .n{color:var(--faint); font-variant-numeric:tabular-nums; min-width:1.4em}
+nav.toc li a:hover{background:var(--line2); color:var(--ink)}
+nav.toc li a.on{color:var(--accent-ink); background:var(--accent-soft); border-left-color:var(--accent)}
+main{min-width:0; padding:8px 0 80px}
+.mobile-toc{display:none}
+@media (max-width: 900px){
+  .wrap{grid-template-columns:minmax(0,1fr); gap:0}
+  nav.toc{display:none}
+  .mobile-toc{display:block; margin:14px 0 0}
+  .mobile-toc select{width:100%; font:inherit; font-size:14px; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink)}
+}
+/* ---- typography ---- */
+section.sec{max-width:760px; padding:40px 0 18px; border-bottom:1px solid var(--line2); scroll-margin-top:60px}
+section.sec:last-of-type{border-bottom:0}
+.sec-head{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:6px}
+.sec-no{font-family:var(--serif); font-size:15px; color:var(--accent); border:1px solid var(--accent); border-radius:999px; min-width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; margin-top:4px; flex:none}
+h2{font-size:23px; line-height:1.45; margin:0; font-weight:700; letter-spacing:.03em; flex:1; min-width:12em}
+h3{font-size:17px; margin:30px 0 8px; font-weight:700}
+p{margin:12px 0}
+.meta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:4px 0 14px 42px}
+.chip{font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 10px; background:var(--paper)}
+.chip.adv{color:var(--c-fric); border-color:color-mix(in srgb, var(--c-fric) 45%, transparent)}
+.audio-btn{display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:12.5px; color:var(--accent-ink); background:var(--accent-soft); border:1px solid transparent; border-radius:999px; padding:2px 12px 2px 9px; cursor:pointer}
+.audio-btn:hover{border-color:var(--accent)}
+.audio-btn svg{width:14px; height:14px}
+.audio-btn[hidden]{display:none}
+ul,ol{padding-left:1.4em} li{margin:4px 0}
+strong{font-weight:700}
+.law{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:14px 18px; margin:16px 0}
+.law .t{font-size:13px; color:var(--accent-ink); font-weight:700; letter-spacing:.06em; margin-bottom:4px}
+.law q{quotes:"「" "」"; font-weight:600}
+.src{font-size:12.5px; color:var(--faint)}
+.note{background:var(--note); border:1px solid var(--note-line); border-radius:6px; padding:12px 16px; margin:16px 0; font-size:15px}
+.note b{color:var(--ink)}
+.problem{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin:16px 0}
+.problem .t{font-weight:700; margin-right:.6em}
+.steps{counter-reset:st; list-style:none; padding:0; margin:14px 0}
+.steps>li{counter-increment:st; position:relative; padding:4px 0 4px 34px; margin:6px 0}
+.steps>li::before{content:counter(st); position:absolute; left:0; top:6px; width:22px; height:22px; border-radius:50%; background:var(--accent-soft); color:var(--accent-ink); font-size:12.5px; display:flex; align-items:center; justify-content:center; font-weight:700}
+.circled{list-style:none; padding:0}
+.circled li{padding-left:1.9em; text-indent:-1.9em}
+table.tbl{border-collapse:collapse; width:100%; font-size:15px; margin:12px 0; background:var(--paper)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+.tbl th{font-size:13px; color:var(--muted); font-weight:600; background:var(--line2)}
+.tblwrap{overflow-x:auto}
+/* ---- math ---- */
+.m{font-family:var(--serif); font-style:italic; font-size:1.08em; letter-spacing:0}
+.mu{font-family:var(--serif); font-style:normal; font-size:1.08em; letter-spacing:0}
+.m sub,.mu sub{font-style:normal; font-size:.72em}
+.eq{font-family:var(--serif); font-size:1.14em; text-align:center; margin:14px 0; padding:4px 3.5em; position:relative; letter-spacing:0; overflow-x:auto}
+.eq i{font-style:italic}
+.eq .no{position:absolute; right:0; top:50%; transform:translateY(-50%); font-family:var(--sans); font-size:13px; color:var(--muted); font-style:normal}
+.eq.boxed span.bx{border:1.5px solid var(--accent); border-radius:4px; padding:3px 12px; display:inline-block}
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .15em; line-height:1.25}
+.frac>span:first-child{padding:0 .2em}
+.frac>span:last-child{border-top:1px solid currentColor; padding:0 .2em}
+.sqrt{position:relative; display:inline-block; border-top:1px solid currentColor; padding:.2em .12em 0; margin-left:.72em; line-height:1.25}
+.sqrt::before{content:""; position:absolute; right:100%; top:-1px; bottom:-.05em; width:.62em; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 30' preserveAspectRatio='none'%3E%3Cpath d='M0.6 19 L3 17.2 L6.2 29 L9.6 0.6' fill='none' stroke='black' stroke-width='1.3' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 30' preserveAspectRatio='none'%3E%3Cpath d='M0.6 19 L3 17.2 L6.2 29 L9.6 0.6' fill='none' stroke='black' stroke-width='1.3' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+.jp{font-family:var(--sans); font-style:normal; font-size:.86em}
+/* ---- lab (interactive figure) ---- */
+.lab{background:var(--paper); border:1px solid var(--line); border-radius:10px; margin:22px 0; overflow:hidden}
+.lab-h{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 16px; border-bottom:1px solid var(--line2); font-size:13.5px}
+.lab-h b{font-weight:700; letter-spacing:.04em}
+.lab-h .hint{color:var(--faint); font-size:12.5px}
+.lab-body{padding:14px 16px 16px}
+.lab svg{display:block; width:100%; height:auto; overflow:visible}
+.lab svg text{font-family:var(--sans); fill:var(--ink); font-size:14px}
+.lab svg text.v{font-family:var(--serif); font-style:italic; font-size:16px}
+.lab svg text.halo{paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round}
+.lab svg text.small{font-size:12px; fill:var(--muted)}
+.row{display:flex; flex-wrap:wrap; gap:16px; align-items:stretch}
+.row>.grow{flex:1 1 300px; min-width:0}
+.controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px 22px; margin-top:12px}
+.ctl label{display:flex; align-items:baseline; gap:.2em; font-size:13.5px; color:var(--muted)}
+.ctl label output{margin-left:auto}
+.ctl output{font-family:var(--serif); color:var(--ink); font-size:15px; font-variant-numeric:tabular-nums}
+input[type=range]{width:100%; accent-color:var(--accent); margin:4px 0 0}
+.btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.btn{font:inherit; font-size:13.5px; padding:6px 14px; border-radius:7px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent); border-color:var(--accent); color:var(--paper)}
+.btn[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink)}
+.readout{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-top:12px}
+.readout div{background:var(--line2); border-radius:7px; padding:6px 12px; font-size:13px; color:var(--muted)}
+.readout div span[id]{display:block; font-family:var(--serif); font-size:17px; color:var(--ink); font-variant-numeric:tabular-nums}
+.caption{font-size:14px; color:var(--muted); margin:12px 0 0}
+.legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--muted); margin-top:8px}
+.legend i{display:inline-block; width:18px; height:3px; vertical-align:middle; margin-right:5px; border-radius:2px}
+/* SVG color classes */
+.s-applied{stroke:var(--c-applied); fill:var(--c-applied)} .t-applied{fill:var(--c-applied)!important}
+.s-weight{stroke:var(--c-weight); fill:var(--c-weight)} .t-weight{fill:var(--c-weight)!important}
+.s-normal{stroke:var(--c-normal); fill:var(--c-normal)} .t-normal{fill:var(--c-normal)!important}
+.s-fric{stroke:var(--c-fric); fill:var(--c-fric)} .t-fric{fill:var(--c-fric)!important}
+.s-tension{stroke:var(--c-tension); fill:var(--c-tension)} .t-tension{fill:var(--c-tension)!important}
+.s-acc{stroke:var(--c-acc); fill:var(--c-acc)} .t-acc{fill:var(--c-acc)!important}
+.s-vel{stroke:var(--c-vel); fill:var(--c-vel)} .t-vel{fill:var(--c-vel)!important}
+.ground{stroke:var(--ground); stroke-width:1.6}
+.hatch{stroke:var(--ground); stroke-width:1}
+.bodyfill{fill:var(--body); stroke:var(--ink); stroke-width:1.4}
+.body2{fill:var(--body2); stroke:var(--ink); stroke-width:1.4}
+.body3{fill:var(--body3); stroke:var(--ink); stroke-width:1.4}
+.thin{stroke:var(--muted); stroke-width:1; fill:none}
+.dim{stroke:var(--faint); stroke-width:1; fill:none}
+.gridl{stroke:var(--line2); stroke-width:1}
+.axis{stroke:var(--muted); stroke-width:1.2; fill:none}
+.rope{stroke:var(--ink); stroke-width:2; fill:none}
+.faded{opacity:.22; transition:opacity .35s}
+.dimmed{opacity:.18; transition:opacity .3s}
+.hl{transition:opacity .3s}
+/* ---- think / quiz ---- */
+details.think{border:1px solid var(--line); border-radius:8px; background:var(--paper); margin:18px 0; padding:0}
+details.think summary{cursor:pointer; list-style:none; padding:10px 16px; font-weight:600; font-size:15px}
+details.think summary::-webkit-details-marker{display:none}
+details.think summary::before{content:"考えてみよう"; font-size:12px; font-weight:700; color:var(--accent-ink); background:var(--accent-soft); border-radius:4px; padding:1px 8px; margin-right:10px; letter-spacing:.06em}
+details.think summary::after{content:"答えを見る"; float:right; font-size:12.5px; color:var(--faint); font-weight:400}
+details.think[open] summary::after{content:"閉じる"}
+details.think .ans{padding:0 16px 12px; border-top:1px dashed var(--line); font-size:15px}
+.q{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin:16px 0}
+.q .qt{font-weight:600; margin:0 0 8px}
+.q .qt .qn{color:var(--accent); font-family:var(--serif); margin-right:.5em}
+.q label.opt{display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border-radius:6px; border:1px solid transparent; cursor:pointer; font-size:15px}
+.q label.opt:hover{background:var(--line2)}
+.q label.opt input{margin-top:.45em; accent-color:var(--accent)}
+.q label.opt.correct{background:var(--ok-soft); border-color:color-mix(in srgb, var(--ok) 40%, transparent)}
+.q label.opt.wrong{background:var(--ng-soft); border-color:color-mix(in srgb, var(--ng) 40%, transparent)}
+.q .fb{display:none; font-size:14.5px; margin-top:8px; padding:8px 12px; border-radius:6px; background:var(--line2)}
+.q .fb.show{display:block}
+.q .fb b.ok{color:var(--ok)} .q .fb b.ng{color:var(--ng)}
+/* ---- course plan ---- */
+.flow{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:18px 0 14px}
+.fl{background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--cc); border-radius:6px; padding:8px 10px; font-size:13px; line-height:1.45; display:flex; flex-direction:column; gap:2px; position:relative}
+.fl b{font-size:12px; color:var(--cc); letter-spacing:.04em}
+.fl span{font-weight:600}
+.fl small{color:var(--muted); font-size:11.5px}
+.plan{list-style:none; padding:0; margin:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--paper)}
+.plan li{display:grid; grid-template-columns:2.6em 6.4em minmax(0,1fr) auto; align-items:center; gap:10px; padding:7px 12px 7px 0; margin:0; border-bottom:1px solid var(--line2); border-left:4px solid var(--cc, transparent); font-size:14.5px; line-height:1.5}
 .plan li:last-child{border-bottom:0}
-.plan a,.plan .row{display:grid;grid-template-columns:2.4em 6.6em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px 10px 0;color:inherit;text-decoration:none}
-.plan a:hover{background:var(--line2)}
-.wk{text-align:right;font-family:var(--serif);color:var(--muted);font-variant-numeric:tabular-nums}
-.dt{font-size:13.5px;color:var(--muted);white-space:nowrap}
-.dt.odd{color:var(--hl);font-weight:700}
-.tp{font-size:15px;font-weight:600}
-.tp small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.6;margin-top:2px}
-.st{font-size:12px;border-radius:999px;padding:1px 10px;white-space:nowrap;border:1px solid var(--line);color:var(--faint)}
-.st.open{background:var(--accent);border-color:var(--accent);color:var(--paper)}
-.st.exam{background:var(--ng-soft);border-color:transparent;color:var(--ng)}
-li.exam{--cc:var(--ng);background:var(--ng-soft)}
-li.c6{--cc:var(--c6)} li.c7{--cc:var(--c7)} li.c8{--cc:var(--c8)} li.c9{--cc:var(--c9)} li.c10{--cc:var(--c10)} li.ret{--cc:var(--faint)}
-@media (max-width:600px){h1{font-size:25px}.plan a,.plan .row{grid-template-columns:2.2em minmax(0,1fr) auto;gap:2px 8px}
-.dt{grid-column:2;grid-row:1}.tp{grid-column:2/4;grid-row:2}.st{grid-column:3;grid-row:1;justify-self:end}.wk{grid-row:1/3}}
-.back{font-size:14px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0}
-.card dl{display:grid;grid-template-columns:6em minmax(0,1fr);gap:6px 12px;margin:0}
-.card dt{color:var(--muted);font-size:14px}.card dd{margin:0}
-footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
-footer a{color:var(--faint)}
+.plan .wk{text-align:right; font-family:var(--serif); color:var(--muted); font-variant-numeric:tabular-nums}
+.plan .dt{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+.plan .dt.odd{color:var(--c-applied); font-weight:700}
+.plan .tx{font-size:12.5px; color:var(--muted); white-space:nowrap}
+.plan .tp em{font-style:normal; font-size:11.5px; color:var(--paper); background:var(--accent); border-radius:4px; padding:0 7px; margin-left:8px; vertical-align:1px}
+.plan li.now{background:var(--accent-soft)}
+.plan li.now .wk{color:var(--accent-ink); font-weight:700}
+.plan li.exam{--cc:var(--ng); background:var(--ng-soft)}
+.plan li.ret{--cc:var(--faint)}
+.c6{--cc:#2f67a0} .c7{--cc:#6c4f9e} .c8{--cc:#23776a} .c9{--cc:#a86d12} .c10{--cc:#b8432f}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .c6{--cc:#86b3e6} :root:not([data-theme="light"]) .c7{--cc:#b9a3e3} :root:not([data-theme="light"]) .c8{--cc:#6cc7b6} :root:not([data-theme="light"]) .c9{--cc:#e0ad55} :root:not([data-theme="light"]) .c10{--cc:#e98a74} }
+:root[data-theme="dark"] .c6{--cc:#86b3e6} :root[data-theme="dark"] .c7{--cc:#b9a3e3} :root[data-theme="dark"] .c8{--cc:#6cc7b6} :root[data-theme="dark"] .c9{--cc:#e0ad55} :root[data-theme="dark"] .c10{--cc:#e98a74}
+@media (max-width:600px){ .flow{grid-template-columns:1fr 1fr} .fl small{display:none} .plan li{font-size:13.5px; gap:2px 8px; grid-template-columns:2.2em minmax(0,1fr) auto} .plan .dt{grid-column:2; grid-row:1} .plan .tp{grid-column:2 / 4; grid-row:2} .plan .tx{grid-column:3; grid-row:1; text-align:right} .plan .wk{grid-row:1 / 3} }
+/* ---- hero ---- */
+.hero{max-width:760px; padding:44px 0 26px; border-bottom:1px solid var(--line2)}
+.kicker{font-size:13px; letter-spacing:.12em; color:var(--accent-ink); margin:0}
+h1{font-size:34px; line-height:1.35; margin:8px 0 6px; letter-spacing:.04em}
+.hero .sub{color:var(--muted); margin:0 0 20px}
+.goals{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 20px}
+.goals h3{margin:2px 0 6px; font-size:14px; color:var(--accent-ink); letter-spacing:.06em}
+.goals ul{margin:0}
+.howto{font-size:14px; color:var(--muted); margin-top:14px}
+.kbd{font-family:var(--serif)}
+footer{max-width:760px; color:var(--faint); font-size:12.5px; padding:24px 0 40px}
+@media (max-width:600px){
+  body{font-size:16px}
+  h1{font-size:27px}
+  h2{font-size:20px}
+  .meta{margin-left:0}
+  .eq{padding:4px 0 4px 0; text-align:left}
+  .eq .no{position:static; transform:none; display:block; text-align:right}
+}
+/* ---- 第2回で追加：慣性力の専用色（破線で描く）・抵抗力 ---- */
+:root{--c-inertia:#b0367d}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--c-inertia:#ee8fc5} }
+:root[data-theme="dark"]{--c-inertia:#ee8fc5}
+.s-inertia{stroke:var(--c-inertia); fill:var(--c-inertia)} .t-inertia{fill:var(--c-inertia)!important}
+.s-ink{stroke:var(--ink); fill:var(--ink)} .t-ink{fill:var(--ink)!important}
+.dash line{stroke-dasharray:6 4}
+.legend i.dsh{background:none; height:0; border-top:3px dashed var(--c-inertia); border-radius:0}
+.legend i.sld{height:3px}
+.water{fill:var(--body2); stroke:var(--accent); stroke-width:1.2; fill-opacity:.75}
+.viewbtns{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 10px}
+.fig2{display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start}
+.fig2>div{flex:1 1 280px; min-width:0}
+.fig2 .sub{font-size:12.5px; color:var(--muted); margin:0 0 2px}
+.msg{font-size:15px; margin:10px 0 0; padding:8px 12px; border-radius:6px; background:var(--line2)}
+.msg.warn{background:var(--ng-soft); color:var(--ng)}
+details.deriv{border:1px solid var(--line); border-radius:8px; background:var(--paper); margin:16px 0; padding:0 16px}
+details.deriv summary{cursor:pointer; padding:10px 0; font-weight:600; font-size:15px}
+details.deriv .body{padding:0 0 12px; font-size:15px}
+/* ---- 第3回で追加：トルク（円弧矢印）の色・折りたたみ解答・対応表 ---- */
+:root{--c-torque:#6c4f9e}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--c-torque:#b9a3e3} }
+:root[data-theme="dark"]{--c-torque:#b9a3e3}
+/* ---- 第5回で追加：運動量（太い矢印・赤紫） ---- */
+:root{--c-mom:#a3327a}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--c-mom:#ec8cc4} }
+:root[data-theme="dark"]{--c-mom:#ec8cc4}
+.s-torque{stroke:var(--c-torque); fill:var(--c-torque)} .t-torque{fill:var(--c-torque)!important}
+.arcline{fill:none}
+.legend i.arc{background:none; height:0; border-top:3px solid var(--c-torque)}
+.fig2{display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start}
+details.fold{margin:8px 0 0; border-top:1px dashed var(--line)}
+details.fold summary{cursor:pointer; padding:8px 0; font-size:14px; color:var(--accent-ink); font-weight:600}
+details.fold .ans{padding:0 0 8px; font-size:15px}
+.msg b{font-weight:700}
+/* ---- 第9回で追加 ---- */
+var{font-family:var(--serif); font-style:italic; font-size:1.08em; letter-spacing:0}
+var sub{font-style:normal; font-size:.72em}
+.eq var{font-size:1em}
+.s-mom{stroke:var(--c-mom); fill:var(--c-mom)} .t-mom{fill:var(--c-mom)!important}
+.legend i.mom{background:var(--c-mom)} .legend i.app{background:var(--c-applied)} .legend i.vel{background:var(--c-acc)} .legend i.wt{background:var(--c-weight)} .legend i.wat{background:var(--body2); border:1px solid var(--accent); height:8px}
+.stepbox{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:6px 16px; margin:12px 0}
+.stepbox .st{padding:6px 0; border-bottom:1px dashed var(--line); font-size:15px}
+.stepbox .st:last-child{border-bottom:0}
+.stepbox .st b.n{display:inline-block; width:1.6em; color:var(--accent)}
+.readout div > span:last-child{display:block; font-family:var(--serif); font-size:17px; color:var(--ink); font-variant-numeric:tabular-nums}
+.ctl label > span{margin-right:auto}
+.alert{background:var(--ng-soft); border:2px solid var(--ng); border-radius:8px; padding:14px 18px; margin:18px 0}
+.alert b.big{color:var(--ng); font-size:1.08em}
+.ok-mark{color:var(--ok); font-weight:700}
+.col{fill:var(--accent); fill-opacity:.38; stroke:none}
+.vane{fill:none; stroke-linecap:butt; stroke-linejoin:round}
+.cmp{width:100%; border-collapse:collapse; font-size:14px; margin-top:10px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line2); padding:4px 8px; text-align:left}
+/* ---- 第11回で追加：エネルギー（位置＝青系、運動＝緑系、合計＝灰の外枠） ---- */
+:root{--c-ep:#3a78b5; --c-ek:#3f8a3a; --c-em:#7d848c}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--c-ep:#7fb0e6; --c-ek:#8fd07f; --c-em:#a9b0b8} }
+:root[data-theme="dark"]{--c-ep:#7fb0e6; --c-ek:#8fd07f; --c-em:#a9b0b8}
+.bar-ep{fill:var(--c-ep); fill-opacity:.85; stroke:var(--c-ep)} .bar-ek{fill:var(--c-ek); fill-opacity:.85; stroke:var(--c-ek)} .bar-ekr{stroke:var(--c-ek)}
+.bar-em{fill:none; stroke:var(--c-em); stroke-width:1.6; stroke-dasharray:5 3}
+.t-ep{fill:var(--c-ep)!important} .t-ek{fill:var(--c-ek)!important} .t-em{fill:var(--c-em)!important}
+.legend i.ep{background:var(--c-ep)} .legend i.ek{background:var(--c-ek)} .legend i.em{background:none; border:2px dashed var(--c-em); height:8px}
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="in">
+    <div class="crumb"><b>基礎力学Ⅱ 第11回</b>　エネルギー・エネルギー保存の法則・仮想仕事の原理（教科書 §9.3〜9.5）</div>
+    <a class="iconbtn" href="https://kouhei1970.github.io/mechanics-2-lessons/" style="display:inline-flex;align-items:center;text-decoration:none">教材一覧</a>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="表示の明るさを切り替え">明/暗</button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
 <div class="wrap">
-<p class="back"><a href="../../">← 教材一覧へ</a></p>
-<p class="kicker">基礎力学Ⅱ　第11回</p>
-<h1>エネルギー・エネルギー保存則・仮想仕事の原理</h1>
-<div class="card"><dl><dt>日付</dt><dd>12/15（火）　2限（10:35〜12:15）</dd><dt>教室</dt><dd>8-304</dd><dt>教科書</dt><dd>§9.3–9.5</dd></dl></div>
-<p>この回の自習用教材は準備中です。公開したら、このページと教材一覧に掲載します。</p>
-<footer>基礎力学Ⅱ（2026年度 後期）自習用教材　／　教科書：吉村靖夫・米内山誠『工業力学（改訂版）』コロナ社<br>
-AIエージェント（Claude Code）との協業で作成。ソース：<a href="https://github.com/kouhei1970/mechanics-2-lessons">GitHub リポジトリ</a>　&copy; 2026 Kouhei Ito — MIT License</footer>
+<nav class="toc" aria-label="目次">
+  <p class="h">目次</p>
+  <ol id="tocList"></ol>
+</nav>
+
+<main>
+<div class="mobile-toc"><select id="tocSelect" aria-label="節へ移動"></select></div>
+
+<div class="hero" id="top">
+  <p class="kicker">基礎力学Ⅱ　第11回　自習用教材</p>
+  <h1>エネルギー・エネルギー保存の法則・仮想仕事の原理</h1>
+  <p class="sub">仕事をなし得る能力としてのエネルギーを使い、落下・衝突・釣り合いを解く ― 教科書 第9章 §9.3〜9.5（p.173〜185）</p>
+  <div class="goals">
+    <h3>この回の目標</h3>
+    <ul>
+      <li>位置エネルギー（式9.13・9.14）と運動エネルギー（式9.19）を求められる</li>
+      <li>回転運動エネルギー <var>E</var><sub>k</sub> = <var>Iω</var>²/2（式9.21）を求められる</li>
+      <li>機械的エネルギー保存の法則（式9.26）を、使える条件とともに説明し、速さや高さを求められる</li>
+      <li>運動量保存とエネルギー保存を順に使う衝突の問題を解ける</li>
+      <li>仮想仕事の原理（式9.36）で、釣り合いの力を求められる</li>
+    </ul>
+  </div>
+  <p class="howto">進め方：各節を「読む → 図を動かす → <b>考えてみよう</b>で確かめる」の順に進めてください。節の見出しにある <b>音声解説</b> で、その節の解説を聞くこともできます。教科書（p.173〜185）を手元に置いて、見比べながら学習してください。授業は 12/15（火）2限です。</p>
 </div>
+
+<!-- ============================================================ 1 -->
+<section class="sec" id="s01" data-title="本時の目標と進め方">
+  <div class="sec-head"><span class="sec-no">1</span><h2>本時の目標と進め方</h2></div>
+  <div class="meta"><span class="chip">教科書 §9.3〜9.5　p.173〜185</span><button class="audio-btn" data-audio="s01" type="button" hidden></button></div>
+  <p>前回（第10回、オンデマンド）は、力のする<strong>仕事</strong>と<strong>動力</strong>を学びました。今回はその続きで、仕事をなし得る能力としての<strong>エネルギー</strong>を扱います。落下・衝突・釣り合いの問題を、力や加速度を追わずに、エネルギーと仕事の関係から解きます。</p>
+  <h3>前回（第10回）の要点</h3>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>項目</th><th>式</th><th style="width:5em">式番号</th></tr></thead>
+    <tbody>
+      <tr><td>力 <var>F</var> が距離 <var>s</var> の間にする仕事（力と移動方向のなす角 θ）</td><td><var>W</var> = <var>Fs</var> cosθ</td><td>(9.2)</td></tr>
+      <tr><td>重力が質量 <var>m</var> の物体を高さ <var>h</var> だけ持ち上げる仕事</td><td><var>W</var> = <var>mgh</var></td><td>(9.4)</td></tr>
+      <tr><td>ばね（ばね定数 <var>k</var>）を <var>x</var> だけ伸ばす仕事</td><td><var>W</var> = (<var>k</var>/2)<var>x</var>²</td><td>(9.9)</td></tr>
+      <tr><td>動力（単位時間あたりの仕事）<var>P</var>：速度 <var>v</var> で動く力</td><td><var>P</var> = <var>Fv</var></td><td>(9.11)</td></tr>
+      <tr><td>回転の動力：トルク <var>T</var>、角速度 ω</td><td><var>P</var> = <var>T</var>ω</td><td>(9.12)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>エネルギーとは（教科書 p.173）</h3>
+  <div class="law"><div class="t">教科書 p.173</div><q>高い位置にある物体、運動している物体、伸縮されたばねなどは、他の物体に対し仕事をなし得る能力を持っている。この能力のことをエネルギー（energy）という。</q></div>
+  <p>エネルギーは仕事と同じ単位 J（ジュール、1 J = 1 N·m）で表します。教科書は、エネルギーを次の 3 つの記号で区別しています。</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th style="width:9em">名前</th><th style="width:4em">記号</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>位置エネルギー</td><td><var>E</var><sub>p</sub></td><td>高いところにある物体や、伸縮されたばねの持つエネルギー（potential energy）</td></tr>
+      <tr><td>運動エネルギー</td><td><var>E</var><sub>k</sub></td><td>運動している物体の持つエネルギー（kinetic energy）</td></tr>
+      <tr><td>機械的エネルギー</td><td><var>E</var><sub>m</sub></td><td>位置エネルギーと運動エネルギーの総称（mechanical energy）。教科書は<strong>力学的エネルギー</strong>とも呼ぶ。この教材では「機械的エネルギー」と書く</td></tr>
+    </tbody>
+  </table></div>
+  <h3>この回の目標</h3>
+  <ol class="steps">
+    <li>位置エネルギー（式(9.13)(9.14)）と運動エネルギー（式(9.19)）を求められる</li>
+    <li>回転運動エネルギー <var>E</var><sub>k</sub> = <var>Iω</var>²/2（式(9.21)）を求められる</li>
+    <li>機械的エネルギー保存の法則（式(9.26)）を、使える条件とともに説明し、速さや高さを求められる</li>
+    <li>運動量保存とエネルギー保存を順に使う衝突の問題を解ける</li>
+    <li>仮想仕事の原理（式(9.36)）で、釣り合いの力を求められる</li>
+  </ol>
+  <h3>この回の流れ</h3>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>節</th><th>内容</th><th>教科書</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>エネルギーと位置エネルギー（重力・ばね）</td><td>§9.3.1　式(9.13)(9.14)</td></tr>
+      <tr><td>3</td><td>運動エネルギー</td><td>§9.3.2　式(9.15)〜(9.19)　図9.9</td></tr>
+      <tr><td>4</td><td>例題9.6（自動車）と例題9.7（くい打ち）</td><td>例題9.6　例題9.7　図9.10</td></tr>
+      <tr><td>5</td><td>回転運動エネルギーと例題9.9（はずみ車）</td><td>§9.3.3　式(9.20)(9.21)　図9.11　例題9.9</td></tr>
+      <tr><td>6</td><td>例題9.8（斜面を転がる球）と例題9.12（電車）</td><td>例題9.8　図9.12　例題9.12</td></tr>
+      <tr><td>7</td><td>機械的エネルギー保存の法則と補説</td><td>§9.4　式(9.22)〜(9.34)　図9.13</td></tr>
+      <tr><td>8</td><td>例題9.10（宙返りするおもちゃ）</td><td>例題9.10　図9.14</td></tr>
+      <tr><td>9</td><td>例題9.11（弾丸と鉛球の衝突）</td><td>例題9.11　図9.15</td></tr>
+      <tr><td>10</td><td>仮想仕事の原理と例題9.13・9.14</td><td>§9.5　式(9.35)(9.36)　図9.16〜9.18</td></tr>
+      <tr><td>11〜12</td><td>確認問題、まとめと次回</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>授業と自習の分担</b>　授業（板書）では、エネルギーの定義と式(9.13)(9.14)、式(9.15)〜(9.19) の導出と例題9.6、式(9.20)(9.21) と例題9.9、例題9.8、式(9.22)〜(9.26)、例題9.10、例題9.11、式(9.35)(9.36) と例題9.13・9.14 を扱います。この教材は、数値を変えたときの変化を確かめる自習用です。例題9.7（くい打ち）、例題9.12（電車）、補説（式(9.27)〜(9.34)）は、この教材で読んで確かめてください。数値が与えられていない例題や、教科書と別の数値を入れた例題は <strong>§9.3 に準拠した独自例題</strong>のように書き、教科書の例題番号は付けません。</div>
+  <h3>図の見方（この教材の約束）</h3>
+  <div class="legend" aria-label="色の凡例">
+    <span><i class="ep" style="height:10px"></i>位置エネルギー <var>E</var><sub>p</sub>（青）</span>
+    <span><i class="ek" style="height:10px"></i>運動エネルギー <var>E</var><sub>k</sub>（緑）</span>
+    <span><i class="em"></i>機械的エネルギー <var>E</var><sub>m</sub> ＝ <var>E</var><sub>p</sub> ＋ <var>E</var><sub>k</sub>（灰色の破線の枠）</span>
+    <span><i class="sld wt"></i>重力 <var>mg</var>（青）</span>
+    <span><i class="sld vel"></i>速度（緑）</span>
+    <span><i class="sld app"></i>加える力 <var>F</var>（赤）</span>
+  </div>
+  <p class="caption">棒グラフでは、<var>E</var><sub>p</sub> の棒と <var>E</var><sub>k</sub> の棒を積み重ねた高さが、いつも <var>E</var><sub>m</sub> の枠の高さに一致します。色だけでなく、棒の下の記号（<var>E</var><sub>p</sub>、<var>E</var><sub>k</sub>、<var>E</var><sub>m</sub>）でも区別できます。高さは鉛直上向きを正とし、重力加速度は <var>g</var> = 9.80 m/s² です。数値は有効数字 3 桁で表示します。</p>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="sec" id="s02" data-title="エネルギーと位置エネルギー（式(9.13)(9.14)）">
+  <div class="sec-head"><span class="sec-no">2</span><h2>エネルギーと位置エネルギー ― 式(9.13)(9.14)</h2></div>
+  <div class="meta"><span class="chip">教科書 §9.3.1　p.173</span><button class="audio-btn" data-audio="s02" type="button" hidden></button></div>
+  <p>質量 <var>m</var> の物体を高さ <var>h</var> の位置に持ち上げると、この物体は落ちるときに、まわりの物体に対して仕事をすることができます。前回の式(9.4) より、その仕事は <var>mgh</var> です。教科書は、この能力を位置エネルギーと呼んでいます。</p>
+  <div class="eq boxed"><span class="bx"><i>E</i><sub>p</sub> = <i>mgh</i></span><span class="no">(9.13)</span></div>
+  <p>式(9.13) の <var>h</var> は、高さを 0 とみなす<strong>基準</strong>から測った高さです。教科書は「地上から」と書いていますが、基準は地上でなくてもかまいません（基準にとった面は、§9.4 で<strong>基準面</strong>と呼ばれます）。基準を変えると位置エネルギーの値も変わります。</p>
+  <p>伸び縮みしたばねも、もとの長さ（自然の状態）に戻ろうとする力（<strong>ばねの復元力</strong>）で、まわりの物体に仕事をすることができます。ばねの力は伸縮の距離 <var>x</var> に比例して大きくなるので、ばねを <var>x</var> だけ伸ばす仕事の式(9.9) から、<strong>弾性エネルギー</strong>（elastic energy）は次のとおりです。ばね定数を <var>k</var> [N/m] とします。</p>
+  <div class="eq boxed"><span class="bx"><i>E</i><sub>p</sub> = (<i>k</i>/2)<i>x</i>²</span><span class="no">(9.14)</span></div>
+  <p><var>x</var> は自然の状態からの伸び縮みの大きさで、伸びても縮んでも (<var>k</var>/2)<var>x</var>² は正の値になります。前回の式(9.9) は「ばねを伸ばすのに必要な力がする仕事」で、その仕事がばねに弾性エネルギーとして蓄えられた、という対応です。</p>
+  <div class="lab" id="lab2">
+    <div class="lab-h"><b>実験　位置エネルギーの大きさ</b><span class="hint">切り替える／スライダーを動かす</span></div>
+    <div class="lab-body">
+      <div class="btns" style="margin:0 0 10px"><button class="btn" id="s2-mg" type="button" aria-pressed="true">重力（高さ h）</button><button class="btn" id="s2-ms" type="button" aria-pressed="false">ばね（伸び x）</button></div>
+      <svg id="s2-sc" viewBox="0 0 680 300" role="img" aria-label="左に物体と高さの目盛り、右に位置エネルギーの棒グラフ。重力の場合は高さと基準線の高さ、ばねの場合は伸びから位置エネルギーを求める"></svg>
+      <div id="s2-cg"></div>
+      <div id="s2-cs"></div>
+      <div class="btns"><button class="btn" id="s2-reset" type="button">既定値に戻す</button></div>
+      <div class="readout" id="s2-r"></div>
+      <p class="caption">図の見方：左は物体（またはばね）、右は棒グラフです。青い棒が位置エネルギー <var>E</var><sub>p</sub>、<var>E</var><sub>k</sub>（緑）は 0（止まっているため）で、灰色の破線の枠が機械的エネルギー <var>E</var><sub>m</sub> です。重力の図では、左の目盛りが地面からの高さで、青の破線が基準線（<var>E</var><sub>p</sub> = 0 とする高さ）です。式(9.13) の高さは基準線から測るので、<var>E</var><sub>p</sub> = <var>mg</var>(<var>h</var> − <var>h</var><sub>0</sub>) となります（<var>h</var><sub>0</sub> は基準線の地面からの高さ）。基準線を物体より高くすると <var>E</var><sub>p</sub> が負になるので、基準線の高さは物体の高さまでに限っています。棒の高さの目盛りは、重力の図では 500 J、ばねの図では 80 J が上端で、スライダーを動かしても変わりません。</p>
+    </div>
+  </div>
+  <h3>導き方</h3>
+  <ol class="steps">
+    <li>重力に逆らって質量 <var>m</var> の物体を高さ <var>h</var> まで持ち上げる仕事は <var>mgh</var>（式(9.4)）。この物体は、落ちるときに <var>mgh</var> の仕事をなし得る</li>
+    <li>この能力を位置エネルギーと呼び、<var>E</var><sub>p</sub> = <var>mgh</var> とおく（式(9.13)）</li>
+    <li>ばねを <var>x</var> だけ伸ばす仕事は (<var>k</var>/2)<var>x</var>²（式(9.9)）。伸びたばねは、この仕事をなし得る</li>
+    <li>この能力を弾性エネルギーと呼び、<var>E</var><sub>p</sub> = (<var>k</var>/2)<var>x</var>² とおく（式(9.14)）</li>
+  </ol>
+  <p><strong>単位の確認</strong>：<var>mgh</var> は kg × m/s² × m = N·m = J。(<var>k</var>/2)<var>x</var>² は N/m × m² = N·m = J。どちらも仕事と同じ J です。</p>
+  <details class="think"><summary>既定の値（<var>m</var> = 3.0 kg、重力の図）から高さを <var>h</var> = 4.0 m にすると、<var>E</var><sub>p</sub> は何倍になるか。ばね（<var>k</var> = 500 N/m）の伸びを <var>x</var> = 0.40 m にするとどうか。</summary>
+    <div class="ans"><p><var>h</var> = 4.0 m のとき <var>E</var><sub>p</sub> = 3.0 × 9.80 × 4.0 = <b>118 J</b>（117.6 J。58.8 J の <b>2 倍</b>）。<var>E</var><sub>p</sub> は <var>h</var> に比例します。<var>x</var> = 0.40 m のとき <var>E</var><sub>p</sub> = (500/2) × 0.40² = <b>40.0 J</b>（10.0 J の <b>4 倍</b>）。<var>E</var><sub>p</sub> は <var>x</var> の 2 乗に比例するので、伸びを 2 倍にすると 4 倍です。</p></div>
+  </details>
+  <details class="think"><summary>基準線の高さを 1.0 m にすると（<var>m</var> = 3.0 kg、<var>h</var> = 2.0 m）、<var>E</var><sub>p</sub> はいくらか。</summary>
+    <div class="ans"><p>基準線からの高さは 2.0 − 1.0 = 1.0 m なので、<var>E</var><sub>p</sub> = 3.0 × 9.80 × 1.0 = <b>29.4 J</b>。基準線を地面にとった 58.8 J の半分です。値は基準のとり方で変わりますが、同じ物体が 2 つの高さの間を動くときの <var>E</var><sub>p</sub> の差（仕事）は基準によりません。</p></div>
+  </details>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="sec" id="s03" data-title="運動エネルギー（式(9.15)〜(9.19)、図9.9）">
+  <div class="sec-head"><span class="sec-no">3</span><h2>運動エネルギー ― 式(9.15)〜(9.19)・図9.9</h2></div>
+  <div class="meta"><span class="chip">教科書 §9.3.2　図9.9　p.174</span><button class="audio-btn" data-audio="s03" type="button" hidden></button></div>
+  <p>初速度 <var>v</var> で運動している物体に、運動と逆向きの力 <var>F</var> を加え続けて、距離 <var>s</var> だけ進んで止まらせます（図9.9）。この間に力 <var>F</var> が物体にした仕事は −<var>Fs</var> です。物体の側から見ると、物体は外部（力を加えた側）に対して次の仕事をしたことになります。</p>
+  <div class="eq boxed"><span class="bx"><i>W</i> = <i>Fs</i></span><span class="no">(9.15)</span></div>
+  <div class="lab" id="lab3">
+    <div class="lab-h"><b>実験　運動する物体を止める（図9.9）</b><span class="hint">スライダーを動かす／「再生」</span></div>
+    <div class="lab-body">
+      <svg id="s3-sc" viewBox="0 64 680 206" role="img" aria-label="速度vで右へ運動する球に、左向きの一定の力Fを加え続けると、距離sだけ進んで止まる。出発点と停止点を破線の円で示す"></svg>
+      <div id="s3-c"></div>
+      <div class="btns"><button class="btn pri" id="s3-play" type="button">再生</button><button class="btn" id="s3-f2" type="button">F を 2 倍にして再生</button><button class="btn" id="s3-reset" type="button">既定値に戻す</button></div>
+      <div class="readout" id="s3-r"></div>
+      <p class="caption">図の見方：左端の破線の円が出発点、右の破線の円が止まる位置で、その間が距離 <var>s</var> です。緑の矢印は現在の速度（長さは目安で、速いほど長い）、赤の矢印は加える力 <var>F</var>（向きは運動と逆。長さは目安）です。再生すると、球は一定の割合で減速して止まります。距離 <var>s</var> の図上の長さは、<var>s</var> が短いときに見やすいよう縮尺を変えているので、下の目盛り棒で長さを読んでください。</p>
+    </div>
+  </div>
+  <h3>導き方</h3>
+  <ol class="steps">
+    <li>物体は −<var>F</var> の力を受けるので、加速度を −<var>a</var>（<var>a</var> は大きさ）として運動方程式は<div class="eq"><i>−F</i> = <i>m</i>(−<i>a</i>)<span class="no">(9.16)</span></div></li>
+    <li>−<var>a</var> の等加速度運動で、速度が <var>v</var> から 0 になるまでの距離 <var>s</var> を、基本式 <var>v</var>² − <var>v</var><sub>0</sub>² = 2<var>as</var> から求める。0 − <var>v</var>² = 2(−<var>a</var>)<var>s</var> より<div class="eq"><i>s</i> = <i>v</i>²/(2<i>a</i>)<span class="no">(9.17)</span></div></li>
+    <li>式(9.16) から <var>F</var> = <var>ma</var>、式(9.17) から <var>s</var> を式(9.15) に代入して<div class="eq"><i>W</i> = <i>mas</i> = <i>ma</i>·<i>v</i>²/(2<i>a</i>) = <i>mv</i>²/2<span class="no">(9.18)</span></div></li>
+    <li>速度 <var>v</var> で運動する質量 <var>m</var> の物体は、式(9.18) の仕事をする能力を持っているので、運動エネルギーは<div class="eq boxed"><span class="bx"><i>E</i><sub>k</sub> = <i>mv</i>²/2</span><span class="no">(9.19)</span></div></li>
+  </ol>
+  <p><strong>単位の確認</strong>：<var>mv</var>²/2 は kg·m²/s² = N·m = J。<var>E</var><sub>k</sub> は速さ <var>v</var> の 2 乗に比例します（速さを 2 倍にすると 4 倍）。力 <var>F</var> の大きさを変えても、止まるまでの距離 <var>s</var> が変わるだけで、物体のした仕事 <var>W</var> は変わりません。再生で確かめてください。</p>
+  <details class="think"><summary>既定から速さを <var>v</var> = 12.0 m/s にする（<var>F</var> は同じ 12 N）と、<var>s</var> と <var>W</var> はいくらか。</summary>
+    <div class="ans"><p><var>a</var> = <var>F</var>/<var>m</var> = 6.00 m/s² は変わらないので、<var>s</var> = 12.0²/(2 × 6.00) = <b>12.0 m</b>（3.00 m の<b>4 倍</b>）。<var>W</var> = <var>Fs</var> = 12 × 12.0 = <b>144 J</b>（36.0 J の<b>4 倍</b>）で、<var>mv</var>²/2 = 2.0 × 12.0²/2 = 144 J に一致します。</p></div>
+  </details>
+</section>
+<!-- ============================================================ 4 -->
+<section class="sec" id="s04" data-title="例題9.6（自動車）と例題9.7（くい打ち）">
+  <div class="sec-head"><span class="sec-no">4</span><h2>例題9.6・9.7 ― 運動エネルギーの計算（自動車・くい打ち）</h2></div>
+  <div class="meta"><span class="chip">教科書 例題9.6　p.175</span><span class="chip">教科書 例題9.7　図9.10　p.175〜176</span><button class="audio-btn" data-audio="s04" type="button" hidden></button></div>
+
+  <h3>例題9.6 ― 走行中の自動車</h3>
+  <div class="problem"><span class="t">例題9.6</span>質量 1.20×10³ kg の自動車が時速 72 km/h で走行している。運動エネルギー <var>E</var><sub>k</sub> を求めよ。（教科書は「72〔km〕」と書き、単位の「/h」が抜けています。）</div>
+  <p>時速は秒速に直してから式(9.19) に入れます。1 km = 1000 m、1 h = 3600 s なので、km/h の値を 3.6 で割れば m/s になります。</p>
+  <div class="eq"><i>v</i> = 72 × 1000/3600 = 20 m/s　　<i>E</i><sub>k</sub> = <i>mv</i>²/2 = 1200 × 20²/2 = 240000 N·m = <b>240 kJ</b></div>
+  <div class="lab" id="lab4a">
+    <div class="lab-h"><b>実験　自動車の運動エネルギー</b><span class="hint">スライダーを動かす／「例題9.6 の値」</span></div>
+    <div class="lab-body">
+      <svg id="s4a-sc" viewBox="0 0 680 300" role="img" aria-label="水平な道路を右へ速度vで走る自動車の略図。右に運動エネルギーE_kの棒グラフ。位置エネルギーE_pは0"></svg>
+      <div id="s4a-c"></div>
+      <div class="btns"><button class="btn pri" id="s4a-ex" type="button">例題9.6 の値</button></div>
+      <div class="readout" id="s4a-r"></div>
+      <p class="caption">図の見方：緑の矢印は速度 <var>v</var>（長さは <var>v</var> に比例）です。右の棒は運動エネルギー <var>E</var><sub>k</sub>（緑）で、水平な道路を高さ 0 の基準にとったので位置エネルギー <var>E</var><sub>p</sub> = 0、機械的エネルギー（力学的エネルギーとも呼びます）<var>E</var><sub>m</sub> は <var>E</var><sub>k</sub> と等しくなります。棒の縮尺は、質量を決めたとき 150 km/h の <var>E</var><sub>k</sub> が棒の高さいっぱいになるように決めてあります。</p>
+    </div>
+  </div>
+  <p><var>E</var><sub>k</sub> は <var>v</var> の 2 乗に比例します。時速を 2 倍にすると、運動エネルギーは 4 倍になります。</p>
+  <details class="think"><summary>時速を 72 km/h から 144 km/h（2 倍）にすると、<var>E</var><sub>k</sub> はいくらか。</summary>
+    <div class="ans"><p><var>v</var> = 144/3.6 = 40 m/s、<var>E</var><sub>k</sub> = 1200 × 40²/2 = 960000 J = <b>960 kJ</b>。240 kJ の <b>4 倍</b>です。スライダーを 144 km/h にして確かめてください。</p></div>
+  </details>
+
+  <h3>例題9.7 ― くい打ち（図9.10）</h3>
+  <div class="problem"><span class="t">例題9.7</span>図9.10 のように、質量 <var>M</var> のおもりを高さ <var>h</var> = 5 m から落とし、質量 <var>m</var> のくいを地面に <var>s</var> だけ押し込んだ。地面から受ける力 <var>R</var> はいくらか。衝突後は、おもりとくいは一緒に動くものとする。</div>
+  <p>この問題は、<strong>落下</strong>（機械的エネルギーが保存する）→ <strong>衝突</strong>（運動量が保存する）→ <strong>食い込み</strong>（運動方程式）の 3 つの段階に分けて解きます。教科書の流れを 4 段で書きます。</p>
+  <ol class="steps">
+    <li><strong>落下。</strong>高さ <var>h</var> で持っていた位置エネルギー <var>Mgh</var> がすべて運動エネルギーに変わるので、<var>Mgh</var> = (1/2)<var>Mv</var><sub>0</sub>²、よって <var>v</var><sub>0</sub> = √(2<var>gh</var>)。<var>h</var> = 5 m なら √(2 × 9.8 × 5) = √98 = 9.9 m/s です。</li>
+    <li><strong>衝突。</strong>衝突の直後の速度を <var>v</var> とすると、運動量保存の法則（式(8.5)）より <var>Mv</var><sub>0</sub> = (<var>m</var> + <var>M</var>)<var>v</var> …(a)。衝突の短い時間には、重力の力積を無視します。</li>
+    <li><strong>食い込み。</strong>地面に <var>s</var> だけ食い込んで止まったので、式(5.17) 0² − <var>v</var>² = 2<var>as</var> より <var>a</var> = −(1/2<var>s</var>)(<var>Mv</var><sub>0</sub>/(<var>M</var> + <var>m</var>))² …(b)。<var>a</var> が負なのは減速（上向きの加速度）を表します。</li>
+    <li><strong>力。</strong>おもりとくい（質量 <var>M</var> + <var>m</var>）の運動方程式から、くいに働く力は <var>F</var> = (<var>M</var> + <var>m</var>)<var>a</var> = (1/2<var>s</var>)(<var>Mv</var><sub>0</sub>)²/(<var>M</var> + <var>m</var>) …(c)。教科書は (c) で <var>a</var> の負の符号を落とし、<var>F</var> を大きさで書いています。地面から受ける力は、この <var>F</var> に重力を支えるぶんを加えて <var>R</var> = <var>F</var> + (<var>M</var> + <var>m</var>)<var>g</var> …(d) です。</li>
+  </ol>
+  <div class="note"><b>R と F は別の量</b>　<var>R</var> は<strong>地面から受ける力</strong>（これまでの「抗力」と同じ、鉛直上向き。教科書は「抵抗力」と書きます）。<var>F</var> は食い込む間に（<var>M</var> + <var>m</var>）が受ける<strong>合力</strong>（教科書は「くいに働く力」）で、上向きの <var>R</var> と下向きの重力 (<var>M</var> + <var>m</var>)<var>g</var> の差 <var>F</var> = <var>R</var> − (<var>M</var> + <var>m</var>)<var>g</var> です。次の図では、<var>R</var>（紫）と <var>F</var>（赤）を別の矢印で描き分けます。</div>
+  <p>次の数値例は教科書の例題そのものではなく、<strong>§9.3 に準拠した独自例題</strong>です。くい <var>m</var> = 100 kg は固定し、<var>M</var>、<var>h</var>、<var>s</var> を動かします。</p>
+  <div class="lab" id="lab4b">
+    <div class="lab-h"><b>実験　くい打ち（図9.10）― §9.3 に準拠した独自例題</b><span class="hint">スライダーを動かす／「再生」で落下から食い込みまで</span></div>
+    <div class="lab-body">
+      <svg id="s4b-sc" viewBox="0 0 680 450" role="img" aria-label="質量Mのおもりを高さhから落とし、質量mのくいに当てて一体でsだけ地面に食い込む略図。右に、食い込む間に一体に働く力として、地面から受ける力R、重力(M+m)g、合力Fを別の矢印で描く"></svg>
+      <div id="s4b-c"></div>
+      <div class="btns"><button class="btn pri" id="s4b-play" type="button">再生</button><button class="btn" id="s4b-ex" type="button">既定値に戻す</button></div>
+      <div class="legend" aria-label="矢印の凡例"><span><i style="background:var(--c-normal)"></i>R：地面から受ける力（抗力）</span><span><i class="app"></i>F：食い込む間の合力（くいに働く力）</span><span><i class="wt"></i>(M + m)g：重力</span></div>
+      <svg id="s4b-eb" viewBox="0 0 680 230" role="img" aria-label="エネルギーの棒グラフ。落とす前、衝突の直前、衝突の直後の3つの場面。衝突の直後の運動エネルギーは直前の M/(M+m) 倍"></svg>
+      <div class="readout" id="s4b-r"></div>
+      <div class="stepbox" id="s4b-steps"></div>
+      <p class="caption">図の見方：左はくい打ちの場面です。<strong>高さ <var>h</var> は 50 px/m、食い込み <var>s</var> は見やすいよう 400 px/m（8 倍）の縮尺</strong>で描き、<var>s</var> の破線は食い込んだ後の位置を示します。右は食い込む間に一体（<var>M</var> + <var>m</var>）が受ける力で、<strong>3 本の矢印は同じ縮尺</strong>（縮尺は右下）です。<var>R</var> と重力は同じ作用線上にあるため、重力の矢印を右にずらして描いています。<var>F</var> は <var>R</var> と重力の合力を別に描いたもので、実際に物体に加わる力は <var>R</var> と重力の 2 つです。下の棒は、位置エネルギーの基準をくいの頭の高さにとった <var>E</var><sub>p</sub>（青）、運動エネルギー <var>E</var><sub>k</sub>（緑）、合計 <var>E</var><sub>m</sub>（灰の破線枠）です。途中の値は丸めずに計算しています。</p>
+    </div>
+  </div>
+  <p>衝突の前後では、運動エネルギーは保存されません（衝突の直後は直前の <var>M</var>/(<var>M</var> + <var>m</var>) 倍になります。教科書はこの点に触れていません）。機械的エネルギー保存の法則が使えるのは、落下の間（衝突の前）だけです。衝突の瞬間は運動量保存、食い込みは運動方程式で解きます。</p>
+  <p><var>F</var> の表示に注意してください。既定値では <var>F</var> = 66150 N で、66.15 kN の端数は切り上げて 66.2 kN と書きます。</p>
+  <details class="think"><summary>既定値（<var>M</var> = 300 kg、<var>h</var> = 1.50 m）のまま、食い込み <var>s</var> を 0.100 m にすると、<var>a</var> と <var>R</var> はいくらか。</summary>
+    <div class="ans"><p><var>v</var>₀、<var>v</var> は変わらないので、<var>a</var> = <var>v</var>²/(2<var>s</var>) = 16.54/(2 × 0.100) = <b>82.7 m/s²</b>（<var>s</var> が 2 倍なので半分）。<var>F</var> = 400 × 82.69 = 33075 N、<var>R</var> = 33075 + 3920 = 36995 N ≈ <b>37.0 kN</b>。<var>s</var> が大きいほど、衝撃力は小さくなります。</p></div>
+  </details>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="sec" id="s05" data-title="回転運動エネルギー（式(9.20)(9.21)、図9.11）と例題9.9">
+  <div class="sec-head"><span class="sec-no">5</span><h2>回転運動エネルギー ― 式(9.20)(9.21)と例題9.9</h2></div>
+  <div class="meta"><span class="chip">教科書 §9.3.3　図9.11　p.176</span><span class="chip">教科書 例題9.9　p.178</span><button class="audio-btn" data-audio="s05" type="button" hidden></button></div>
+  <p>回転する物体の運動エネルギーを考えます。回転軸 O から <var>r</var> の位置にある微小要素（物体をごく小さく切り分けた一片）<var>dm</var> が、角速度 <var>ω</var> で回るとします（図9.11）。この要素の速さは <var>v</var> = <var>rω</var> なので、<var>dm</var> の運動エネルギーは</p>
+  <div class="eq"><i>dE</i><sub>k</sub> = <i>dm v</i>²/2 = <i>dm</i>(<i>rω</i>)²/2</div>
+  <p>物体全体では、これをすべての微小要素について足し合わせます（積分します）。</p>
+  <div class="eq boxed"><span class="bx"><i>E</i><sub>k</sub> = ∫ (1/2)(<i>rω</i>)² <i>dm</i> = (1/2)<i>ω</i>² ∫ <i>r</i>² <i>dm</i></span><span class="no">(9.20)</span></div>
+  <p>∫ <var>r</var>² <var>dm</var> は、第 3 回で学んだ慣性モーメント <var>I</var> の定義そのものです（<var>I</var> と <var>ω</var> は同じ軸に関する値）。したがって</p>
+  <div class="eq boxed"><span class="bx"><i>E</i><sub>k</sub> = (1/2)<i>Iω</i>²</span><span class="no">(9.21)</span></div>
+  <div class="law"><div class="t">教科書 p.176</div><q>この回転運動エネルギーの式(9.21) と並進運動エネルギーの式(9.19) を見比べてみると、質量 <var>m</var> に対応して慣性モーメント <var>I</var>、速度 <var>v</var> に対応して角速度 <var>ω</var> となっていることがわかる。</q></div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>並進運動</th><th></th><th>回転運動</th></tr></thead><tbody>
+    <tr><td>質量 <var>m</var> [kg]</td><td>↔</td><td>慣性モーメント <var>I</var> [kg·m²]</td></tr>
+    <tr><td>速度 <var>v</var> [m/s]</td><td>↔</td><td>角速度 <var>ω</var> [rad/s]</td></tr>
+    <tr><td><var>E</var><sub>k</sub> = <var>mv</var>²/2　(9.19)</td><td>↔</td><td><var>E</var><sub>k</sub> = <var>Iω</var>²/2　(9.21)</td></tr>
+  </tbody></table></div>
+  <p>回転数 <var>n</var> [rpm]（1 分間の回転数）からは、前回の式(9.12) と同じく <var>ω</var> = 2π<var>n</var>/60 [rad/s] と換算します。単位は kg·m²·(rad/s)² = kg·m²/s² = N·m = J で、並進運動エネルギーと同じです（rad は無次元量として扱います）。</p>
+  <div class="lab" id="lab5a">
+    <div class="lab-h"><b>実験　微小要素の運動エネルギー（図9.11）</b><span class="hint">スライダーを動かす</span></div>
+    <div class="lab-body">
+      <svg id="s5a-sc" viewBox="0 0 560 350" role="img" aria-label="回転軸Oのまわりに角速度ωで回る円板。軸から距離rの位置にある微小要素dmが、円の接線方向に速さv=rωで動く。矢印の長さは速さに比例"></svg>
+      <div id="s5a-c"></div>
+      <div class="btns"><button class="btn pri" id="s5a-ex" type="button">既定値に戻す</button></div>
+      <div class="readout" id="s5a-r"></div>
+      <p class="caption">図の見方：円板が軸 O（中心の白丸）のまわりに反時計回りに回っています（曲がった矢印が <var>ω</var>）。軸から距離 <var>r</var> にある小さな四角が微小要素 <var>dm</var> で、<var>dm</var> = 0.010 kg（固定）とします。緑の矢印は <var>dm</var> の速度 <var>v</var> = <var>rω</var>（円の接線方向、<strong>長さは <var>v</var> に比例</strong>）です。円板の大きさは一定に描き、<var>r</var> だけを動かしています。<var>r</var> を 2 倍にすると <var>v</var> が 2 倍、<var>dE</var><sub>k</sub> が 4 倍になります。</p>
+    </div>
+  </div>
+
+  <h3>例題9.9 ― はずみ車</h3>
+  <div class="problem"><span class="t">例題9.9</span>質量 600 kg、回転半径 600 mm のはずみ車が 300 rpm で回転運動をしている。運動エネルギー <var>E</var><sub>k</sub> を求めよ。</div>
+  <p>ここで <var>k</var> は<strong>回転半径</strong>（物体の質量がすべて軸から <var>k</var> の距離に集まっているとみなしたときの半径。第 3 回の表7.1）で、慣性モーメントは <var>I</var> = <var>mk</var>² です。式(9.14) のばね定数 <var>k</var> と同じ文字ですが、<strong>別の量</strong>です。この節の <var>k</var> は、すべて回転半径を表します。</p>
+  <div class="eq"><i>I</i> = <i>mk</i>² = 600 × 0.6² = 216 kg·m²　　<i>ω</i> = 2π × 300/60 = 10π rad/s = 31.4 rad/s</div>
+  <div class="eq"><i>E</i><sub>k</sub> = <i>Iω</i>²/2 = 216 × (10π)²/2 = 106.592 × 10³ N·m ≈ <b>107 kJ</b></div>
+  <div class="lab" id="lab5b">
+    <div class="lab-h"><b>実験　はずみ車（例題9.9）</b><span class="hint">スライダーを動かす／「例題9.9 の値」</span></div>
+    <div class="lab-body">
+      <svg id="s5b-sc" viewBox="0 0 680 330" role="img" aria-label="はずみ車の略図。破線の円が回転半径k。右に回転運動エネルギーE_kの棒グラフ（緑のハッチ）。kはばね定数ではなく回転半径"></svg>
+      <div id="s5b-c"></div>
+      <div class="btns"><button class="btn pri" id="s5b-spin" type="button">回す</button><button class="btn" id="s5b-ex" type="button">例題9.9 の値</button></div>
+      <div class="stepbox" id="s5b-steps"></div>
+      <p class="caption">図の見方：はずみ車の外形は一定の大きさで描き、<strong>破線の円（回転半径 <var>k</var>）だけを縮尺どおり</strong>に描いています（図の下にも <var>k</var> は回転半径でばね定数ではない、と書きました）。右の棒は回転運動エネルギー <var>E</var><sub>k</sub>（緑のハッチ）で、位置エネルギーは 0 なので <var>E</var><sub>m</sub> と等しくなります。棒の縮尺は 107 kJ ぶんで固定し、それを超えると自動で変わります。</p>
+    </div>
+  </div>
+
+  <h3>回転数と運動エネルギー</h3>
+  <p>次の図は、同じ式を小さな回転体で動かして確かめるものです（<strong>§9.3 に準拠した独自例題</strong>）。<var>n</var> を 2 倍にすると <var>ω</var> が 2 倍になり、<var>E</var><sub>k</sub> は 4 倍になります。</p>
+  <div class="lab" id="lab5c">
+    <div class="lab-h"><b>実験　回転体の運動エネルギー ― §9.3 に準拠した独自例題</b><span class="hint">スライダーを動かす</span></div>
+    <div class="lab-body">
+      <svg id="s5c-sc" viewBox="0 0 680 330" role="img" aria-label="回転体の略図。破線の円が回転半径k。右に回転運動エネルギーE_kの棒グラフ（緑のハッチ）。kはばね定数ではなく回転半径"></svg>
+      <div id="s5c-c"></div>
+      <div class="btns"><button class="btn pri" id="s5c-spin" type="button">回す</button><button class="btn" id="s5c-ex" type="button">既定値に戻す</button></div>
+      <div class="stepbox" id="s5c-steps"></div>
+      <p class="caption">図の見方：図の約束は上の図と同じです。<var>k</var> は回転半径（ばね定数ではありません）。棒の縮尺は <var>n</var> = 1200 rpm のとき棒がほぼいっぱいになるよう固定してあり、それを超えると自動で変わります。「回す」の回転の速さは見やすさのための表示で、<var>ω</var> に正確には比例しません。</p>
+    </div>
+  </div>
+  <details class="think"><summary>既定値（<var>m</var> = 4.0 kg、<var>k</var> = 0.50 m、<var>n</var> = 600 rpm）で、回転数 <var>n</var> を 1200 rpm にすると、<var>ω</var> と <var>E</var><sub>k</sub> はいくらか。</summary>
+    <div class="ans"><p><var>I</var> = <var>mk</var>² = 4.0 × 0.50² = 1.00 kg·m² は変わりません。<var>ω</var> = 2π × 1200/60 = <b>126 rad/s</b>（125.66）、<var>E</var><sub>k</sub> = 1.00 × 125.66²/2 = 7895.7 J ≈ <b>7.90 kJ</b>。既定値の 1.97 kJ の<b>4 倍</b>です。単位は kg·m²·(rad/s)² = kg·m²/s² = J になります。</p></div>
+  </details>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="sec" id="s06" data-title="例題9.8（斜面を転がる球）と例題9.12（電車）">
+  <div class="sec-head"><span class="sec-no">6</span><h2>例題9.8・9.12 ― 転がる球と電車の運動エネルギー</h2></div>
+  <div class="meta"><span class="chip">教科書 例題9.8　図9.12　p.177〜178</span><span class="chip">教科書 例題9.12　p.183</span><button class="audio-btn" data-audio="s06" type="button" hidden></button></div>
+
+  <h3>例題9.8 ― 斜面を転がる球</h3>
+  <div class="problem"><span class="t">例題9.8</span>図9.12 のような斜面を半径 <var>r</var>、質量 <var>m</var> の球が滑ることなく転がり落ちるものとして、(1) 球の並進運動の速度 <var>v</var> と回転運動の角速度 <var>ω</var>、(2) 高さ <var>h</var> だけ落下したときの速度 <var>v′</var> と角速度 <var>ω′</var>、(3) 球が滑らずに転がるために必要な摩擦係数 <var>μ</var><sub>0</sub> を求めよ。</div>
+  <p>教科書は書いていませんが、球は<strong>一様な中実球</strong>（中心を通る軸の慣性モーメント <var>I</var><sub>0</sub> = (2/5)<var>mr</var>²）とします。また、滑らずに転がるときは、接触点が斜面に対して動かないので、摩擦力は仕事をしません。</p>
+  <ol class="steps">
+    <li><strong>運動方程式 (1)。</strong>斜面に沿う並進は <var>ma</var> = <var>mg</var> sin<var>θ</var> − <var>f</var> …(a)（<var>f</var> は斜面との摩擦力）、中心 O まわりの回転は <var>I</var><sub>0</sub><var>α</var> = <var>fr</var> …(b)、滑らない条件は <var>a</var> = <var>rα</var> …(c)。<var>I</var><sub>0</sub> = (2/5)<var>mr</var>² を使うと <var>a</var> = (5/7)<var>g</var> sin<var>θ</var> …(d)、<var>α</var> = (5/(7<var>r</var>))<var>g</var> sin<var>θ</var> …(e)。したがって <var>v</var> = (5/7)<var>g</var> sin<var>θ</var>·<var>t</var> …(f)、<var>ω</var> = (5/(7<var>r</var>))<var>g</var> sin<var>θ</var>·<var>t</var> …(g)。</li>
+    <li><strong>エネルギー (2)。</strong>高さ <var>h</var> 落ちたときの運動エネルギー <var>E</var><sub>k</sub> = (1/2)<var>mv′</var>² + (1/2)<var>I</var><sub>0</sub><var>ω′</var>² …(h) が、重力のした仕事 <var>mgh</var> に等しいので、(1/2)<var>mv′</var>² + (1/2)(2/5)<var>mr</var>²(<var>v′</var>/<var>r</var>)² = <var>mgh</var> より <var>v′</var> = √(10<var>gh</var>/7) …(i)、<var>ω′</var> = (1/<var>r</var>)√(10<var>gh</var>/7) …(j)。</li>
+    <li><strong>滑らない条件 (3)。</strong>式(a)(d) より <var>f</var> = (2/7)<var>mg</var> sin<var>θ</var> …(k)。最大静止摩擦力は <var>f</var><sub>0</sub> = <var>μ</var><sub>0</sub><var>mg</var> cos<var>θ</var> …(l)（<var>mg</var> cos<var>θ</var> は斜面に垂直な力）。滑らないためには <var>f</var><sub>0</sub> ≥ <var>f</var>、すなわち (2/7)<var>mg</var> sin<var>θ</var> ≤ <var>μ</var><sub>0</sub><var>mg</var> cos<var>θ</var> より <var>μ</var><sub>0</sub> ≥ (2/7) tan<var>θ</var> …(m)。</li>
+  </ol>
+  <p><var>I</var><sub>0</sub> と <var>μ</var><sub>0</sub> の添字 0 は別の意味で、<var>I</var><sub>0</sub> は中心の軸まわりの慣性モーメント、<var>μ</var><sub>0</sub> は静止摩擦係数です。次の数値例は<strong>§9.3 に準拠した独自例題</strong>で、球の質量は <var>m</var> = 1.00 kg としたときのエネルギーを表示します。</p>
+  <div class="lab" id="lab6a">
+    <div class="lab-h"><b>実験　斜面を転がる球（図9.12）― §9.3 に準拠した独自例題</b><span class="hint">スライダーを動かす／「再生」で転がり落ちる</span></div>
+    <div class="lab-body">
+      <svg id="s6a-sc" viewBox="0 0 680 420" role="img" aria-label="傾角θの斜面を球が滑らずに転がり落ちる略図。球に働く重力mg、斜面に垂直な力mg cosθ、斜面に沿って上向きの摩擦力f。右に、滑らず転がる球と、摩擦なしで滑る質点の、位置エネルギーと運動エネルギーの棒グラフ"></svg>
+      <div id="s6a-c"></div>
+      <div class="btns"><button class="btn pri" id="s6a-play" type="button">再生</button><button class="btn" id="s6a-ex" type="button">既定値に戻す</button></div>
+      <div class="legend" aria-label="矢印と棒の凡例"><span><i class="wt"></i>mg：重力</span><span><i style="background:var(--c-normal)"></i>mg cosθ：斜面に垂直な力</span><span><i style="background:var(--c-fric)"></i>f：摩擦力（斜面に沿って上向き）</span><span><i class="ep"></i>E<sub>p</sub></span><span><i class="ek"></i>E<sub>k</sub>（並進）</span><span><i style="background:repeating-linear-gradient(45deg,var(--c-ek) 0 2px,var(--paper) 2px 5px);border:1px solid var(--c-ek);height:8px"></i>E<sub>k</sub>（回転）</span></div>
+      <div class="readout" id="s6a-r"></div>
+      <div class="stepbox" id="s6a-steps"></div>
+      <p class="caption">図の見方：左は斜面（傾角 <var>θ</var>）と、高さ <var>h</var> だけ落ちたあとの球です（破線の円が出発点）。<strong>斜面に沿う距離を 1 つの長さに合わせて描く</strong>ため、縮尺は <var>h</var>、<var>θ</var> によって変わります。球の大きさは一定に描き、半径 <var>r</var> は <var>ω′</var> の計算にだけ使います。力の矢印は<strong>同じ縮尺</strong>（<var>mg</var> を 80 px とする）で、重力と斜面に垂直な力は同じ作用線上にないので別の線として描き、摩擦力は接点に沿って斜面のすぐ下に描いています（<var>θ</var> が小さいと <var>f</var> は短く、5 px 未満のときは矢印を省いて記号だけを描きます）。右の棒は、<strong>上が滑らず転がる球、下が摩擦なしで滑る質点</strong>（同じ <var>m</var>、<var>h</var>）の高さ <var>h</var> を落ちたときの <var>E</var><sub>p</sub>、<var>E</var><sub>k</sub>（緑）、<var>E</var><sub>m</sub> で、どちらも合計は <var>mgh</var> です。球の <var>E</var><sub>k</sub> の上に積んだハッチが回転運動エネルギーです。</p>
+    </div>
+  </div>
+  <p>球の <var>E</var><sub>k</sub> のうち、回転が (1/5)<var>mv′</var>² ÷ (7/10)<var>mv′</var>² = <strong>2/7</strong> を占めます。摩擦なしで滑る質点は回転しないので、同じ高さを落ちると <var>E</var><sub>k</sub> のすべてが並進になり、速さは √(2<var>gh</var>) で、球の <var>v′</var> より速くなります（<var>v′</var>/√(2<var>gh</var>) = √(5/7) = 0.845）。</p>
+  <details class="think"><summary><var>θ</var> を 45°、10° にすると、滑らず転がるために必要な <var>μ</var><sub>0</sub> はいくらか。</summary>
+    <div class="ans"><p><var>μ</var><sub>0</sub> ≥ (2/7) tan<var>θ</var> より、<var>θ</var> = 45° では tan45° = 1 なので <b>0.286</b>（0.2857）、<var>θ</var> = 10° では (2/7) × 0.1763 = <b>0.0504</b>。斜面が急なほど、大きな摩擦係数が必要です。既定値の <var>θ</var> = 30° では 0.165（0.16496）です。</p></div>
+  </details>
+
+  <h3>例題9.12 ― 電車の全運動エネルギー</h3>
+  <div class="problem"><span class="t">例題9.12</span>電車 1 両の全質量を <var>m</var><sub>0</sub> とし、質量 <var>m</var><sub>1</sub> の車輪 4 個は <var>m</var><sub>0</sub> に含まれるものとする。車輪の半径は <var>R</var>、回転半径を <var>k</var> とするとき、この車両が <var>v</var> で走行するときの全運動エネルギー <var>E</var><sub>k</sub> を求めよ。</div>
+  <p>この例題の <var>R</var> は<strong>車輪の半径</strong>で、抗力ではありません。<var>k</var> は<strong>回転半径</strong>で、ばね定数ではありません。車両全体の並進運動エネルギーに、車輪 4 個の回転運動エネルギーを加えます。</p>
+  <div class="eq"><i>m</i><sub>0</sub><i>v</i>²/2　…(a)　　<i>ω</i> = <i>v</i>/<i>R</i>　…(b)　　4 × <i>Iω</i>²/2 = 4<i>m</i><sub>1</sub><i>k</i>²<i>v</i>²/(2<i>R</i>²)　…(c)</div>
+  <div class="eq boxed"><span class="bx"><i>E</i><sub>k</sub> = 4<i>m</i><sub>1</sub><i>k</i>²<i>v</i>²/(2<i>R</i>²) + <i>m</i><sub>0</sub><i>v</i>²/2 = (<i>v</i>²/2)(<i>m</i><sub>0</sub> + 4<i>m</i><sub>1</sub><i>k</i>²/<i>R</i>²)</span></div>
+  <p>車輪 1 個の慣性モーメントは <var>I</var> = <var>m</var><sub>1</sub><var>k</var>²、車輪がレール上を滑らずに回るので <var>ω</var> = <var>v</var>/<var>R</var> です。次の数値例は独自の数値です。</p>
+  <div class="lab" id="lab6b">
+    <div class="lab-h"><b>実験　電車の全運動エネルギー（例題9.12）</b><span class="hint">スライダーを動かす／「再生」で走らせる</span></div>
+    <div class="lab-body">
+      <svg id="s6b-sc" viewBox="0 0 680 320" role="img" aria-label="電車の略図。車輪4個、破線の円は回転半径k、Rは車輪の半径。右に、並進の運動エネルギーと車輪の回転の運動エネルギー（ハッチ）を積んだ棒グラフ"></svg>
+      <div id="s6b-c"></div>
+      <div class="btns"><button class="btn pri" id="s6b-play" type="button">再生</button><button class="btn" id="s6b-ex" type="button">既定値に戻す</button></div>
+      <div class="readout" id="s6b-r"></div>
+      <div class="stepbox" id="s6b-steps"></div>
+      <p class="caption">図の見方：左端の車輪に <var>R</var>（車輪の半径、抗力ではありません）と <var>k</var>（回転半径、ばね定数ではありません）を示しました。車輪の大きさは縮尺どおり（65 px/m）、破線の円が回転半径 <var>k</var> です。<var>k</var> は <var>R</var> を超えられないので、<var>R</var> を <var>k</var> より小さくすると <var>k</var> も <var>R</var> まで下がります。緑の矢印は速度 <var>v</var>（長さは <var>v</var> に比例）です。右の棒は並進運動エネルギー（緑）と、その上に積んだ車輪 4 個の回転運動エネルギー（ハッチ）で、棒の縮尺は全体の <var>E</var><sub>k</sub> に合わせて自動で変わります。</p>
+    </div>
+  </div>
+  <p>車輪の回転分は、<var>v</var> を変えても全体の約 6 % のまま変わりません（並進も回転も <var>v</var> の 2 乗に比例するからです）。</p>
+  <details class="think"><summary>既定値で <var>v</var> を 20.0 m/s にすると、全運動エネルギーと車輪の回転分の割合はいくらか。</summary>
+    <div class="ans"><p><var>v</var> が 2 倍なので、並進も回転も 4 倍になります。全 <var>E</var><sub>k</sub> = 531605 × 4 = 2126420 J ≈ <b>2.13 MJ</b>、回転分の割合は 31605/531605 = <b>5.95 %</b>（<var>v</var> = 10.0 m/s のときと同じ）です。</p></div>
+  </details>
+</section>
+<style>
+/* partC（s07〜s09）だけで使う補助の書式 */
+details.s7-adv{border:1px solid var(--line); border-radius:8px; background:var(--paper); margin:18px 0; padding:0}
+details.s7-adv summary{cursor:pointer; list-style:none; padding:10px 16px; font-weight:600; font-size:15px}
+details.s7-adv summary::-webkit-details-marker{display:none}
+details.s7-adv summary::before{content:"〈補説〉"; font-size:12px; font-weight:700; color:var(--accent-ink); background:var(--accent-soft); border-radius:4px; padding:1px 8px; margin-right:10px; letter-spacing:.06em}
+details.s7-adv summary::after{content:"式を 1 行ずつ追う"; float:right; font-size:12.5px; color:var(--faint); font-weight:400}
+details.s7-adv[open] summary::after{content:"閉じる"}
+details.s7-adv .in{padding:0 16px 12px; border-top:1px dashed var(--line); font-size:15px}
+details.s7-adv .ln{margin:10px 0 0}
+details.s7-adv .ln p{margin:2px 0 0; font-size:14.5px; color:var(--muted)}
+.s9-b{border-left:4px solid var(--stc); padding:2px 0 2px 12px; margin:12px 0}
+.s9-b .tag{font-size:12.5px; font-weight:700; color:var(--stc); letter-spacing:.04em}
+.s9-b .eq{margin:6px 0}
+.s9-st1{--stc:var(--c-mom)} .s9-st2{--stc:var(--c-fric)}
+.legend i.st1{background:var(--c-mom)} .legend i.st2{background:var(--c-fric)}
+.legend i.car{background:var(--ink); height:8px; width:8px; border-radius:50%}
+</style>
+
+<!-- ============================================================ 7 -->
+<section class="sec" id="s07" data-title="機械的エネルギー保存の法則（式(9.22)〜(9.26)、図9.13）と補説">
+  <div class="sec-head"><span class="sec-no">7</span><h2>機械的エネルギー保存の法則 ― 式(9.22)〜(9.26)と補説</h2></div>
+  <div class="meta"><span class="chip">教科書 §9.4　図9.13　p.179〜181</span><button class="audio-btn" data-audio="s07" type="button" hidden></button></div>
+  <p>図9.13 のように、基準面から高さ <var>h</var> の点 O で質量 <var>m</var> の物体を静かに放し、重力だけで落とします（自然落下）。途中の点 A（高さ <var>h</var><sub>A</sub>）での速さを <var>v</var><sub>A</sub>、点 B（高さ <var>h</var><sub>B</sub>）での速さを <var>v</var><sub>B</sub> とします。高さはすべて基準面から測るので、点 O から点 A までに落ちた距離は <var>h</var> − <var>h</var><sub>A</sub> です。</p>
+  <p>物体が点 A、B で持つ位置エネルギーと運動エネルギーの和を<strong>機械的エネルギー</strong> <var>E</var><sub>m</sub> といいます（力学的エネルギーとも呼びます。この教材では教科書の見出しに合わせて「機械的エネルギー」と書きます）。</p>
+  <div class="eq boxed"><span class="bx"><i>E</i><sub>mA</sub> = <i>mgh</i><sub>A</sub> + <i>mv</i><sub>A</sub>²/2</span><span class="no">(9.22)</span></div>
+  <div class="eq boxed"><span class="bx"><i>E</i><sub>mB</sub> = <i>mgh</i><sub>B</sub> + <i>mv</i><sub>B</sub>²/2</span><span class="no">(9.23)</span></div>
+  <p>自然落下は重力加速度 <var>g</var> の等加速度運動なので、点 O から落ちた距離 <var>h</var> − <var>h</var><sub>A</sub>、<var>h</var> − <var>h</var><sub>B</sub> を使って速さが決まります。</p>
+  <div class="eq boxed"><span class="bx"><i>v</i><sub>A</sub> = <span class="sqrt">2<i>g</i>(<i>h</i> − <i>h</i><sub>A</sub>)</span></span><span class="no">(9.24)</span></div>
+  <div class="eq boxed"><span class="bx"><i>v</i><sub>B</sub> = <span class="sqrt">2<i>g</i>(<i>h</i> − <i>h</i><sub>B</sub>)</span></span><span class="no">(9.25)</span></div>
+  <ol class="steps">
+    <li>式(9.24) の両辺を 2 乗した <var>v</var><sub>A</sub>² = 2<var>g</var>(<var>h</var> − <var>h</var><sub>A</sub>) を、式(9.22) の <var>v</var><sub>A</sub>² に代入します。</li>
+    <li><var>E</var><sub>mA</sub> = <var>mgh</var><sub>A</sub> + <var>m</var>·2<var>g</var>(<var>h</var> − <var>h</var><sub>A</sub>)/2 = <var>mgh</var><sub>A</sub> + <var>mg</var>(<var>h</var> − <var>h</var><sub>A</sub>) = <var>mgh</var> となり、<var>h</var><sub>A</sub> が消えます。</li>
+    <li>点 B も同じ計算で <var>E</var><sub>mB</sub> = <var>mgh</var> です。したがって <var>E</var><sub>mA</sub> = <var>E</var><sub>mB</sub> = <var>mgh</var>（一定）です。これは出発点 O での位置エネルギー <var>mgh</var>（このとき運動エネルギーは 0）に等しい値です。</li>
+  </ol>
+  <div class="law"><div class="t">教科書の記述（p.179〜180）</div>
+    <p style="margin:0"><q>経路の任意の 1 点での物体が持つ位置エネルギーと運動エネルギーの和はつねに一定である。</q></p>
+    <p style="margin:8px 0 0">同様なことはばねの復元力の場合にも成り立ちます。このように、<q>機械的エネルギーは、位置エネルギーと運動エネルギーがそれぞれ変化しても、外部に対して仕事をしていなければ、その総和はつねに一定である。</q></p>
+    <div class="eq boxed" style="margin-bottom:4px"><span class="bx"><i>E</i><sub>p</sub> + <i>E</i><sub>k</sub> = 一定</span><span class="no">(9.26)</span></div>
+    <p style="margin:0">このことを<strong>機械的エネルギー保存の法則</strong>（law of conservation of mechanical energy）といいます。</p>
+  </div>
+  <div class="note"><b>使える条件</b>　式(9.26) は<strong>外部に対して仕事をしていなければ</strong>成り立ちます。摩擦や空気抵抗が仕事をするとき（たとえば粗い斜面を滑り下りるとき）は、式(9.26) は使えません。教科書 p.181 も「摩擦等がなければ」と書いています。</div>
+  <div class="lab" id="lab7">
+    <div class="lab-h"><b>実験　自然落下と機械的エネルギー（図9.13）</b><span class="hint">スライダーを動かす／「再生」</span></div>
+    <div class="lab-body">
+      <div class="btns" style="margin:0 0 10px">
+        <button class="btn" id="s7-mfall" type="button" aria-pressed="true">重力で落下（図9.13）</button>
+        <button class="btn" id="s7-mspring" type="button" aria-pressed="false">ばねの復元力</button>
+      </div>
+      <svg id="s7-sc" viewBox="0 0 680 384" role="img" aria-label="左は物体の位置の図。落下では基準面から高さhの点Oで放した物体が点A、点Bを通って落ちる。ばねではばねにつないだ物体が自然の位置に向かって動く。右は位置エネルギー、運動エネルギー、機械的エネルギーの3本の棒グラフで、位置エネルギーと運動エネルギーの和は機械的エネルギーに等しい"></svg>
+      <div id="s7-c"></div>
+      <div id="s7-cs" style="display:none"></div>
+      <div class="btns">
+        <button class="btn pri" id="s7-play" type="button">再生</button>
+        <span style="align-self:center; font-size:13px; color:var(--muted)">止めたときの位置：</span>
+        <button class="btn" id="s7-pO" type="button" aria-pressed="false">出発点 O</button>
+        <button class="btn" id="s7-pA" type="button" aria-pressed="true">点 A</button>
+        <button class="btn" id="s7-pB" type="button" aria-pressed="false">点 B</button>
+        <button class="btn" id="s7-reset" type="button">既定値に戻す</button>
+      </div>
+      <div class="legend" aria-label="色の凡例">
+        <span><i class="ep"></i><var>E</var><sub>p</sub> 位置エネルギー（青）</span>
+        <span><i class="ek"></i><var>E</var><sub>k</sub> 運動エネルギー（緑）</span>
+        <span><i class="em"></i><var>E</var><sub>m</sub> = <var>E</var><sub>p</sub> + <var>E</var><sub>k</sub>（灰の破線の枠）</span>
+        <span><i class="vel"></i>速度 <var>v</var>（緑の矢印）</span>
+      </div>
+      <div class="readout" id="s7-r"></div>
+      <div class="readout" id="s7-rab"></div>
+      <p class="caption">図の見方：落下では、物体（球）の中心の高さを基準面から測ります。灰色の破線は出発点 O、点 A、点 B の高さです。速度の矢印は球の右に描き、長さは速さに比例します。右の 3 本の棒は同じ縮尺で、左の青が <var>E</var><sub>p</sub>、中央の緑が <var>E</var><sub>k</sub>、右が <var>E</var><sub>m</sub>（青と緑を積み、全体を破線で囲む）です。「再生」で落下（またはばねの運動）を時間を引き伸ばして再生します。<var>E</var><sub>p</sub> が減った分だけ <var>E</var><sub>k</sub> が増え、右の棒の高さは変わりません。ばねの場合は、ばね定数 <var>k</var>、自然の位置からの伸び <var>x</var> に対して <var>E</var><sub>p</sub> = (<var>k</var>/2)<var>x</var>² です。</p>
+    </div>
+  </div>
+  <p>棒の高さに注目してください。落下の途中で <var>E</var><sub>p</sub> と <var>E</var><sub>k</sub> は入れ替わりますが、足した <var>E</var><sub>m</sub> は動きません。点 A と点 B の値を表で見比べると、<var>E</var><sub>mA</sub> と <var>E</var><sub>mB</sub> は、<var>m</var> と <var>h</var> だけで決まる <var>mgh</var> に等しくなっています。</p>
+  <details class="think"><summary><var>h</var><sub>B</sub> を 0（基準面）にすると、点 B の速さ <var>v</var><sub>B</sub> と <var>E</var><sub>k</sub> はいくらか。基準面を別の高さに取り直すと何が変わるか。</summary>
+    <div class="ans"><p>既定（<var>m</var> = 2.0 kg、<var>h</var> = 10.0 m）で <var>h</var><sub>B</sub> = 0 にすると、<var>v</var><sub>B</sub> = √(2 × 9.80 × 10.0) = <b>14.0 m/s</b>、<var>E</var><sub>k</sub> = 2.0 × 14.0²/2 = <b>196 J</b>、<var>E</var><sub>p</sub> = 0 です。位置エネルギーのすべてが運動エネルギーに変わっています。</p>
+    <p>基準面を別の高さに取り直すと、<var>h</var> の値が変わるので <var>E</var><sub>m</sub> = <var>mgh</var> の値は変わります。ただし、落下の間 <var>E</var><sub>p</sub> + <var>E</var><sub>k</sub> が一定であることは変わりません。</p></div>
+  </details>
+  <details class="s7-adv"><summary>運動方程式とエネルギーの法則（式(9.27)〜(9.34)、教科書 p.180〜181）</summary>
+    <div class="in">
+      <p style="margin:10px 0 0">運動方程式から出発して、仕事と運動エネルギーの関係、そして式(9.26) を導きます。<var>s</var> は物体の位置（変位）、<var>F</var> は物体に働く力です。</p>
+      <div class="ln"><div class="eq"><i>F</i> = <i>m</i> <span class="frac"><span><i>d</i>²<i>s</i></span><span><i>dt</i>²</span></span><span class="no">(9.27)</span></div>
+        <p>運動方程式（質量 × 加速度 ＝ 力）です。</p></div>
+      <div class="ln"><div class="eq"><i>F</i> <span class="frac"><span><i>ds</i></span><span><i>dt</i></span></span> = <span class="frac"><span>1</span><span>2</span></span><i>m</i> <span class="frac"><span><i>d</i></span><span><i>dt</i></span></span><span style="font-size:1.25em">(</span><span class="frac"><span><i>ds</i></span><span><i>dt</i></span></span><span style="font-size:1.25em">)</span>²<span class="no">(9.28)</span></div>
+        <p>式(9.27) の両辺に速度 <var>ds</var>/<var>dt</var> を掛けます。右辺は、(<var>ds</var>/<var>dt</var>)² を <var>t</var> で微分すると 2(<var>ds</var>/<var>dt</var>)(<var>d</var>²<var>s</var>/<var>dt</var>²) になることから、<var>m</var>(<var>ds</var>/<var>dt</var>)(<var>d</var>²<var>s</var>/<var>dt</var>²) と書き換えたものです。</p></div>
+      <div class="ln"><div class="eq">∫<i>F</i> <span class="frac"><span><i>ds</i></span><span><i>dt</i></span></span><i>dt</i> + <i>C</i> = <span class="frac"><span>1</span><span>2</span></span><i>m</i>∫<span class="frac"><span><i>d</i></span><span><i>dt</i></span></span><span style="font-size:1.25em">(</span><span class="frac"><span><i>ds</i></span><span><i>dt</i></span></span><span style="font-size:1.25em">)</span>²<i>dt</i><span class="no">(9.29)</span></div>
+        <p>式(9.28) を <var>t</var> で積分します。<var>C</var> は積分定数です。</p></div>
+      <div class="ln"><div class="eq boxed"><span class="bx">∫<sub><i>s</i><sub>0</sub></sub><sup><i>s</i></sup> <i>F</i> <i>ds</i> = <span class="frac"><span>1</span><span>2</span></span><i>mv</i>² − <span class="frac"><span>1</span><span>2</span></span><i>mv</i><sub>0</sub>²</span><span class="no">(9.30)</span></div>
+        <p>変位が <var>s</var><sub>0</sub> のときの速度を <var>v</var><sub>0</sub>、<var>s</var> のときの速度を <var>v</var> とした式です。左辺は外力 <var>F</var> がした仕事、右辺第 1 項は仕事をした後の運動エネルギー、第 2 項は仕事をする前の運動エネルギーです。外力がした仕事の分だけ、物体の運動エネルギーが変化することを表しています。</p></div>
+      <p style="margin:14px 0 0">つぎに、重力による鉛直方向の運動を考えます。地表を原点に、鉛直上向きに <var>x</var> 軸をとります。</p>
+      <div class="ln"><div class="eq">−<i>mg</i> = <i>m</i> <span class="frac"><span><i>d</i>²<i>x</i></span><span><i>dt</i>²</span></span><span class="no">(9.31)</span></div>
+        <p>力は下向きの重力 −<var>mg</var> だけです。式(9.27) の <var>F</var> に −<var>mg</var>、<var>s</var> に <var>x</var> を入れた式です。</p></div>
+      <div class="ln"><div class="eq">−<i>mg</i> <span class="frac"><span><i>dx</i></span><span><i>dt</i></span></span> = <span class="frac"><span>1</span><span>2</span></span><i>m</i> <span class="frac"><span><i>d</i></span><span><i>dt</i></span></span><span style="font-size:1.25em">(</span><span class="frac"><span><i>dx</i></span><span><i>dt</i></span></span><span style="font-size:1.25em">)</span>²<span class="no">(9.32)</span></div>
+        <p>式(9.31) に <var>dx</var>/<var>dt</var> を掛けて、式(9.28) と同じ変形をします。</p></div>
+      <div class="ln"><div class="eq">−<i>mgx</i> + <i>C</i> = <span class="frac"><span>1</span><span>2</span></span><i>m</i><span style="font-size:1.25em">(</span><span class="frac"><span><i>dx</i></span><span><i>dt</i></span></span><span style="font-size:1.25em">)</span>²<span class="no">(9.33)</span></div>
+        <p>式(9.32) を <var>t</var> で積分します（左辺の積分は −<var>mgx</var>）。</p></div>
+      <div class="ln"><div class="eq boxed"><span class="bx"><i>mgx</i> + <span class="frac"><span>1</span><span>2</span></span><i>m</i><span style="font-size:1.25em">(</span><span class="frac"><span><i>dx</i></span><span><i>dt</i></span></span><span style="font-size:1.25em">)</span>² = <i>C</i></span><span class="no">(9.34)</span></div>
+        <p>−<var>mgx</var> を左辺へ移しました。第 1 項 <var>mgx</var> は高さ <var>x</var> での位置エネルギー、第 2 項は運動エネルギーで、和が定数 <var>C</var> です（<var>C</var> は初期条件で決まります）。教科書は「重力の場においては摩擦等がなければ、運動エネルギーと位置エネルギーの和、すなわち機械的エネルギーは保存される」と書いています。</p></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="sec" id="s08" data-title="例題9.10（宙返りするおもちゃ）">
+  <div class="sec-head"><span class="sec-no">8</span><h2>例題9.10 ― 宙返りするおもちゃ</h2></div>
+  <div class="meta"><span class="chip">教科書 例題9.10　図9.14　p.181〜182</span><button class="audio-btn" data-audio="s08" type="button" hidden></button></div>
+  <div class="problem"><span class="t">例題9.10</span>半径 <var>R</var> の円形レールを持つおもちゃで、質量 <var>m</var> の車を走らせ、レールの最高点 A で落下することなく 1 回転して通過させるには、いくら以上の高さ <var>h</var> が必要か。車の重心位置は <var>R</var> に比べて小さいので無視できるものとする。</div>
+  <div class="note"><b>記号の断り</b>　この例題の <var>R</var> は<strong>円形レールの半径</strong>です。この科目でふだん抗力に使う <var>R</var> とは別の量です。この例題の図には抗力（レールが車に及ぼす力）は描かれておらず、記号を付けません。</div>
+  <p>車は、高さ <var>h</var> から静かに出発して斜面を下り、円形レールの内側を回ります。最高点 A では、<strong>遠心力</strong> <var>F</var> = <var>mv</var>²/<var>R</var>（上向き。第 2 回で学んだ語です）が、下向きの重力 <var>mg</var> 以上であれば、車はレールから離れません。</p>
+  <ol class="steps">
+    <li><b>通過の条件。</b>点 A で遠心力が重力以上：<var>mv</var>²/<var>R</var> ≥ <var>mg</var>、すなわち <var>v</var>² ≥ <var>gR</var>　…(a)</li>
+    <li><b>点 A を基準面にとる。</b>出発点（高さ <var>h</var>、静止）の位置エネルギーは <var>E</var><sub>p</sub> = <var>mg</var>(<var>h</var> − 2<var>R</var>)　…(b)（出発点の運動エネルギーは 0。点 A は基準面から 2<var>R</var> の高さにあるので、出発点は点 A から <var>h</var> − 2<var>R</var> だけ高い位置です）</li>
+    <li><b>点 A での運動エネルギー。</b>点 A を通る速さを <var>v</var> とすると <var>E</var><sub>k</sub> = <var>mv</var>²/2　…(c)（点 A は基準面上なので、位置エネルギーは 0 です）</li>
+    <li><b>機械的エネルギー保存の法則。</b>出発点と点 A で <var>E</var><sub>p</sub> + <var>E</var><sub>k</sub> が等しく、出発点では <var>E</var><sub>k</sub> = 0、点 A では <var>E</var><sub>p</sub> = 0 なので、<var>mg</var>(<var>h</var> − 2<var>R</var>) = <var>mv</var>²/2。よって <var>v</var>² = 2<var>g</var>(<var>h</var> − 2<var>R</var>)　…(d)。式(d) と式(a) から 2<var>g</var>(<var>h</var> − 2<var>R</var>) ≥ <var>gR</var>、<strong><var>h</var> ≥ 5<var>R</var>/2</strong>　…(e)</li>
+  </ol>
+  <div class="lab" id="lab8">
+    <div class="lab-h"><b>実験　宙返りするおもちゃ（図9.14）</b><span class="hint">スライダーを動かす／「再生」</span></div>
+    <div class="lab-body">
+      <svg id="s8-sc" viewBox="0 0 720 400" role="img" aria-label="左の斜面の高さhから出た車が、半径Rの円形レールを回る。高さの物差しにhと最小の高さ5R/2の印を付ける。右の枠は最高点Aで車に働く重力mgと遠心力Fと速度vを示す。再生すると車が走り、通過できるか、途中でレールから離れるか、手前で止まるかが分かる"></svg>
+      <div id="s8-c"></div>
+      <div class="btns"><button class="btn pri" id="s8-play" type="button">再生</button><button class="btn" id="s8-reset" type="button">既定値に戻す</button></div>
+      <div class="legend" aria-label="色の凡例">
+        <span><i class="car"></i>車（点として描く）</span>
+        <span><i class="vel"></i>速度 <var>v</var>（緑）</span>
+        <span><i class="wt"></i>重力 <var>mg</var>（青）</span>
+        <span><i class="app"></i>遠心力 <var>F</var>（赤）</span>
+      </div>
+      <div class="readout" id="s8-r"></div>
+      <div class="stepbox" id="s8-steps"></div>
+      <svg id="s8-eb" viewBox="0 0 720 150" role="img" aria-label="車の質量を1.00キログラムとしたときの、位置エネルギー、運動エネルギー、機械的エネルギーの棒グラフ。基準面は地面"></svg>
+      <div class="legend" aria-label="棒グラフの凡例">
+        <span><i class="ep"></i><var>E</var><sub>p</sub>（青）</span>
+        <span><i class="ek"></i><var>E</var><sub>k</sub>（緑）</span>
+        <span><i class="em"></i><var>E</var><sub>m</sub>（灰の破線の枠）</span>
+      </div>
+      <p class="caption">図の見方：<strong><var>R</var> は円形レールの半径</strong>（O は円の中心）で、抗力ではありません。左の縦の物差し（0.5 m 刻み）に、出発点の高さ <var>h</var> の印（塗りの三角）と、最小の高さ <var>h</var><sub>min</sub> = 5<var>R</var>/2 の印（白抜きの三角と横の破線）を付けています。<var>h</var> の印が破線より上なら通過できます。右の枠は、点 A（最高点）で車に働く力です。<strong>重力 <var>mg</var>（青）と遠心力 <var>F</var>（赤）は同じ作用線上にあるため、見やすいように左右にずらして描いています</strong>。<var>mg</var> を 30 px として <var>F</var> も同じ縮尺で描き、長すぎるときは途中で切ります。再生では、緑の線が車の通った跡です。車を質量 <var>m</var> = 1.00 kg としたときのエネルギーの棒を下に示します（<var>m</var> は結果に影響しません）。再生の時間は引き伸ばしてあります。</p>
+    </div>
+  </div>
+  <p>通過できる最小の高さ <var>h</var><sub>min</sub> = 5<var>R</var>/2 は、点 A の高さ 2<var>R</var> より <var>R</var>/2 だけ高い値です。この <var>R</var>/2 は、点 A で <var>v</var>² = <var>gR</var> となる運動エネルギー <var>mv</var>²/2 = <var>mgR</var>/2 を、位置エネルギー <var>mg</var>(<var>h</var> − 2<var>R</var>) として準備するために必要な分です。</p>
+  <details class="think"><summary><var>R</var> = 0.50 m なら <var>h</var> はいくら以上必要か。<var>R</var> = 0.30 m で <var>h</var> = 0.60 m にするとどうなるか。</summary>
+    <div class="ans"><p><var>R</var> = 0.50 m のとき、<var>h</var> ≥ 5 × 0.50/2 = <b>1.25 m</b>。</p>
+    <p><var>R</var> = 0.30 m、<var>h</var> = 0.60 m のとき、<var>h</var> = 2<var>R</var> なので <var>v</var>² = 2<var>g</var>(<var>h</var> − 2<var>R</var>) = <b>0</b> で、条件 <var>v</var>² ≥ <var>gR</var> = 2.94 m²/s² を満たしません。<strong>通過できません</strong>（再生すると、車は点 A に届く前にレールから離れて落ちます）。</p></div>
+  </details>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="sec" id="s09" data-title="例題9.11（弾丸と鉛球の衝突）">
+  <div class="sec-head"><span class="sec-no">9</span><h2>例題9.11 ― 弾丸と鉛球の衝突</h2></div>
+  <div class="meta"><span class="chip">教科書 例題9.11　図9.15　p.182</span><button class="audio-btn" data-audio="s09" type="button" hidden></button></div>
+  <div class="problem"><span class="t">例題9.11</span>弾丸の初速度を測定する目的で、質量 <var>m</var><sub>1</sub> の鉛製の球をつるした図9.15 の装置をつくった。この鉛製の球に弾丸を撃ち込んだところ、弾丸は球にめりこみ、一体となって運動し、最大角 <var>θ</var> を得た。弾丸の質量を <var>m</var><sub>2</sub> とするとき、弾丸の初速度 <var>v</var><sub>0</sub> を求めよ。</div>
+  <p>この問題では、<strong>使う法則が 2 段階</strong>に分かれます。衝突の最中は運動量保存の法則、そのあとの振れ上がりは機械的エネルギー保存の法則です。衝突は完全非弾性衝突（第 8 回で学んだ、衝突後に一体となる衝突）で、運動エネルギーは保存されません。ひもの長さ <var>l</var> は、支点 O から球と弾丸の重心までの長さとみなします。</p>
+  <div class="s9-b s9-st1"><div class="tag">① 衝突（運動量保存の法則）</div>
+    <div class="eq"><i>m</i><sub>2</sub><i>v</i><sub>0</sub> = (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>v</i><sub>1</sub><span class="no">(a)</span></div>
+    <div class="eq"><i>v</i><sub>1</sub> = <span class="frac"><span><i>m</i><sub>2</sub><i>v</i><sub>0</sub></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span><span class="no">(b)</span></div>
+  </div>
+  <div class="s9-b s9-st2"><div class="tag">② 振れ上がり（機械的エネルギー保存の法則）</div>
+    <div class="eq"><i>E</i><sub>k</sub> = <span class="frac"><span>(<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>v</i><sub>1</sub>²</span><span>2</span></span><span class="no">(c)</span></div>
+    <div class="eq"><i>E</i><sub>p</sub> = (<i>m</i><sub>1</sub> + <i>m</i><sub>2</sub>)<i>gl</i>(1 − cos<i>θ</i>)<span class="no">(d)</span></div>
+    <div class="eq"><i>v</i><sub>1</sub> = <span class="sqrt">2<i>gl</i>(1 − cos<i>θ</i>)</span><span class="no">(e)</span></div>
+  </div>
+  <div class="s9-b s9-st1"><div class="tag">①の式(b) を <var>v</var><sub>0</sub> について解き、②の式(e) を代入</div>
+    <div class="eq boxed"><span class="bx"><i>v</i><sub>0</sub> = <span class="frac"><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span><span><i>m</i><sub>2</sub></span></span><span class="sqrt">2<i>gl</i>(1 − cos<i>θ</i>)</span></span><span class="no">(f)</span></div>
+  </div>
+  <p>式(c) は、衝突が終わって一体として動き始めたときの運動エネルギー、式(d) は最大角 <var>θ</var> まで振れ上がったとき（一瞬止まるので運動エネルギーは 0）の位置エネルギーです。(c) = (d) から式(e) が出ます。教科書は式(f) を「式(e) と式(a) より」と書いていますが、<var>v</var><sub>1</sub> を代入して解く式は(b) です。</p>
+  <div class="lab" id="lab9">
+    <div class="lab-h"><b>実験　弾丸の初速度の測定（図9.15）</b><span class="hint">スライダーを動かす／「再生」</span></div>
+    <div class="lab-body">
+      <svg id="s9-sc" viewBox="0 0 680 370" role="img" aria-label="天井の点Oから長さlのひもでつるした鉛球に、左から弾丸が速度v0で当たり、一体となって最大角θまで振れる。右上は衝突の前後の運動エネルギーの棒、右下は振れ上がりの位置エネルギー、運動エネルギー、機械的エネルギーの棒"></svg>
+      <div id="s9-c"></div>
+      <div class="btns"><button class="btn pri" id="s9-play" type="button">再生</button><button class="btn" id="s9-reset" type="button">既定値に戻す</button></div>
+      <div class="legend" aria-label="色の凡例">
+        <span><i class="sld st1"></i>① 衝突（運動量保存）</span>
+        <span><i class="sld st2"></i>② 振れ上がり（機械的エネルギー保存）</span>
+        <span><i class="vel"></i>速度（緑）</span>
+        <span><i class="ep"></i><var>E</var><sub>p</sub>（青）</span>
+        <span><i class="ek"></i><var>E</var><sub>k</sub>（緑）</span>
+        <span><i class="em"></i><var>E</var><sub>m</sub>（灰の破線の枠）</span>
+      </div>
+      <div class="readout" id="s9-r"></div>
+      <div class="stepbox" id="s9-steps"></div>
+      <p class="caption">図の見方：左は図9.15 の装置です。弾丸（小さな楕円）が左から速度 <var>v</var><sub>0</sub> で球に当たり（<strong>① 赤紫の破線の跡</strong>）、めり込んで一体になって振れ上がります（<strong>② 橙の破線の円弧</strong>）。球の薄い破線の輪郭は、最大角 <var>θ</var> の位置です。速度の矢印（緑）のうち <var>v</var><sub>1</sub> は振れ上がりの間の速さに比例し（最初が最長）、<var>v</var><sub>0</sub> と <var>v</var><sub>1</sub> の長さは比べられません（<var>v</var><sub>0</sub> は <var>v</var><sub>1</sub> の 100 倍前後です）。右上の 2 本の棒は、衝突の前後の運動エネルギーを<strong>同じ縮尺</strong>で並べたものです。衝突後の棒はとても短く、衝突で運動エネルギーが保存されないことが分かります。右下の棒は、衝突直後の運動エネルギー（= <var>E</var><sub>m</sub>）を全体の高さにとった別の縮尺で、振れ上がりの間 <var>E</var><sub>p</sub> + <var>E</var><sub>k</sub> が一定であることを示します。再生の時間は引き伸ばしてあります。</p>
+    </div>
+  </div>
+  <p>衝突で運動エネルギーが減るのは、弾丸が球にめり込む間に、運動量は保存されても運動エネルギーは保存されないからです。衝突後の運動エネルギーは、衝突前の <var>m</var><sub>2</sub>/(<var>m</var><sub>1</sub> + <var>m</var><sub>2</sub>) 倍になります。ここで機械的エネルギー保存の法則を衝突の前後にそのまま使うと、誤った答えになります。</p>
+  <details class="think"><summary><var>θ</var> を 60° にすると、<var>v</var><sub>1</sub> と <var>v</var><sub>0</sub> はいくらか。<var>θ</var> = 90° まで振れる場合はどうか。</summary>
+    <div class="ans"><p>既定（<var>m</var><sub>1</sub> = 1.00 kg、<var>m</var><sub>2</sub> = 0.010 kg、<var>l</var> = 0.80 m）で <var>θ</var> = 60° にすると、<var>v</var><sub>1</sub> = √(2 × 9.80 × 0.80 × (1 − cos60°)) = <b>2.80 m/s</b>、<var>v</var><sub>0</sub> = 101 × 2.80 = <b>283 m/s</b>（282.8）。</p>
+    <p><var>θ</var> = 90° では cos90° = 0 なので、<var>v</var><sub>1</sub> = √(2<var>gl</var>) = 3.96 m/s、<var>v</var><sub>0</sub> = 101 × 3.96 = 400 m/s です。弾丸の質量が球に比べて小さいほど、わずかな速さの球の振れから大きな <var>v</var><sub>0</sub> が求まります。</p></div>
+  </details>
+</section>
+<!-- ============================================================ 10 -->
+<section class="sec" id="s10" data-title="仮想仕事の原理（式(9.35)(9.36)、例題9.13・9.14）">
+  <div class="sec-head"><span class="sec-no">10</span><h2>仮想仕事の原理 ― 式(9.35)(9.36)、例題9.13・9.14</h2></div>
+  <div class="meta"><span class="chip">教科書 §9.5　図9.16〜9.18　p.183〜185</span><button class="audio-btn" data-audio="s10" type="button" hidden></button></div>
+  <p>最後の §9.5 は、釣り合っている物体に<strong>仮に</strong>小さな変位を与えて、力のする仕事を調べる方法です。教科書 p.183〜184 は次のように書いています。</p>
+  <div class="law"><div class="t">教科書 p.183〜184</div><q>図9.16 のようにいくつかの力 F₁, F₂, F₃, …（図の場合は 3 個の力）が働いて、釣り合っている物体を δS だけ微小変位させたと仮想すると、すべての力がなす仕事の総和 δW は、図より …　δS は実際に物体が変位したわけではなく想定したにすぎないので、これを仮想変位（virtual displacement）と呼ぶ。また、力と仮想変位との積を仮想仕事（virtual work）という。</q></div>
+  <p>仮想変位 <var>δS</var> は「実際には動かないが、動いたと想定した」変位で、δ（デルタ）は「ごく小さい」ことを表します。力 <var>F</var><sub><i>i</i></sub> のうち、<var>δS</var> の向きの成分は <var>F</var><sub><i>i</i></sub>cos<var>θ</var><sub><i>i</i></sub> です。ここで <var>θ</var><sub><i>i</i></sub> は、<var>δS</var> の向きから測った力 <var>F</var><sub><i>i</i></sub> の向きの角とします。</p>
+  <ol class="steps">
+    <li>各力が仮想変位でする仕事は、前回の式(9.2)（<var>W</var> = <var>Fs</var>cos<var>θ</var>）と同じ形で <var>F</var><sub><i>i</i></sub>cos<var>θ</var><sub><i>i</i></sub><var>δS</var>。</li>
+    <li>3 力の総和（図9.16）：<div class="eq"><i>δW</i> = <i>F</i><sub>1</sub>cos<i>θ</i><sub>1</sub><i>δS</i> + <i>F</i><sub>2</sub>cos<i>θ</i><sub>2</sub><i>δS</i> + <i>F</i><sub>3</sub>cos<i>θ</i><sub>3</sub><i>δS</i> = Σ<sub><i>i</i>=1</sub><sup>3</sup> <i>F</i><sub><i>i</i></sub><i>δS</i></div></li>
+    <li>力が <var>n</var> 個の場合に一般化すると（<var>F</var><sub><i>i</i></sub> は <var>δS</var> の向きの成分）<div class="eq boxed"><span class="bx"><i>δW</i> = (Σ<sub><i>i</i>=1</sub><sup><i>n</i></sup> <i>F</i><sub><i>i</i></sub>)<i>δS</i></span><span class="no">(9.35)</span></div>教科書はこれを「力と変位ベクトルのスカラー積」と呼びます（力と変位の向きの成分の積のことです）。</li>
+    <li>物体に働く力は釣り合っているので Σ<var>F</var><sub><i>i</i></sub> = 0（式(1.7)、式(2.6)）。したがって<div class="eq boxed"><span class="bx"><i>δW</i> = 0</span><span class="no">(9.36)</span></div></li>
+  </ol>
+  <p><strong>仮想仕事の原理</strong>：釣り合っているとき、どの向きに仮想変位を与えても、力が仮想変位でする仕事の総和 <var>δW</var> は 0 になります（式(9.36)）。逆に「<var>δW</var> = 0」を式にすれば、釣り合いの条件が得られます。以下、図9.16 → 例題9.13 → 例題9.14 の順に確かめます。</p>
+
+  <div class="lab" id="lab10a">
+    <div class="lab-h"><b>実験　釣り合う 3 力と仮想変位（図9.16）</b><span class="hint">スライダーで δS の向きと大きさを変える</span></div>
+    <div class="lab-body">
+      <svg id="s10-sc1" viewBox="0 0 680 340" role="img" aria-label="一点に働く釣り合った三つの力F1、F2、F3と、仮想変位δSの矢印。各力の矢先からδSの向きの直線へ下ろした点線が、δSの向きの成分を示す"></svg>
+      <div id="s10-c1"></div>
+      <div class="btns"><button class="btn" id="s10-ex1" type="button">既定値に戻す</button></div>
+      <div class="legend" aria-label="凡例"><span><i class="app"></i>力 <var>F</var><sub>1</sub>、<var>F</var><sub>2</sub>、<var>F</var><sub>3</sub>（赤）</span><span><i class="vel"></i>仮想変位 <var>δS</var>（緑）</span><span><i style="background:none;border-top:2px dashed var(--faint);height:0"></i>δS の向きの直線と、成分への点線</span></div>
+      <div class="readout" id="s10-r1"></div>
+      <p class="caption">図の見方：3 力は一点に働き、成分の和は (0, 0) です（右上の数値）。緑の矢印が仮想変位 <var>δS</var>（長さは <var>δS</var> に比例）で、<var>θ</var><sub><i>i</i></sub> は <var>δS</var> の向きから測った力の向きの角です。灰色の破線が <var>δS</var> の向きの直線で、各力の矢先から下ろした点線の足までが、その力の <var>δS</var> の向きの成分 <var>F</var><sub><i>i</i></sub>cos<var>θ</var><sub><i>i</i></sub> です。力は 1 N を 24 px の同じ縮尺で描いています。<var>θ</var><sub><i>i</i></sub> が 90° を超えると成分は負、つまり仕事は負です。<var>δS</var> の向きをどう変えても、3 つの仕事の和は 0 のままです。</p>
+    </div>
+  </div>
+  <details class="think"><summary>向きを <var>φ</var> = 90°（真上）にすると、3 つの仕事はそれぞれいくらか。和はいくらか。</summary>
+    <div class="ans"><p>真上の成分は <var>F</var><sub>1</sub> が 3.0 N、<var>F</var><sub>2</sub> が 2.0 N、<var>F</var><sub>3</sub> が −5.0 N です。<var>δS</var> = 0.050 m なら仕事は <b>+0.150 J、+0.100 J、−0.250 J</b>、和は <b>0</b>。どの向きでも、力の成分の和が 0 なので和も 0 になります。</p></div>
+  </details>
+
+  <h3>例題9.13 ― 床の上の物体が受ける反力</h3>
+  <div class="problem"><span class="t">例題9.13（図9.17）</span>質量 <var>m</var> の物体が床に載っている。物体が床から受ける反力 <var>R</var> を求めよ。</div>
+  <p>反力 <var>R</var> は、床から物体に上向きに働く力です（この科目の「抗力」と同じ力で、記号も <var>R</var>）。教科書は図9.17(b) で「重力と反力によって床が <var>δS</var> だけ変位した」と書いています。この教材では、物体が鉛直上向きに <var>δS</var> だけ動いたと仮想します。重力のする仕事は −<var>mgδS</var>、反力のする仕事は +<var>RδS</var> で、教科書の式(a) と同じ形になります。</p>
+  <ol class="steps">
+    <li>仕事の総和：<div class="eq">(−<i>mg</i> + <i>R</i>)<i>δS</i> = 0　<span class="no">(a)</span></div></li>
+    <li>釣り合っているので、<i>δS</i> を消せて<div class="eq">−<i>mg</i> + <i>R</i> = 0　<span class="no">(b)</span></div></li>
+    <li><div class="eq boxed"><span class="bx"><i>R</i> = <i>mg</i></span><span class="no">(c)</span></div></li>
+  </ol>
+  <div class="lab" id="lab10b">
+    <div class="lab-h"><b>実験　物体を <var>δS</var> だけ動かしたと仮想する（図9.17）</b><span class="hint">スライダー／「再生」</span></div>
+    <div class="lab-body">
+      <svg id="s10-sc2" viewBox="0 0 520 230" role="img" aria-label="床の上の物体に、重力mgが下向き、反力Rが上向きに働く。再生すると物体が鉛直上向きにδSだけ動いたと仮想した図になり、元の位置が破線で残る"></svg>
+      <div id="s10-c2"></div>
+      <div class="btns"><button class="btn pri" id="s10-play2" type="button">再生</button><button class="btn" id="s10-ex2" type="button">既定値に戻す</button></div>
+      <div class="readout" id="s10-r2"></div>
+      <div class="stepbox" id="s10-st2"></div>
+      <p class="caption">図の見方：重力 <var>mg</var>（青）と反力 <var>R</var>（紫）は同じ作用線上にあるので、重なって見えないよう左右にずらして描いています（実際は同じ線上）。長さが同じなのは <var>R</var> = <var>mg</var> を反映させた描き方で、結果（式(c)）が分かってからの絵です。「再生」で物体が <var>δS</var> だけ上へ動いたと仮想します（緑の矢印、元の位置は破線。動きは見やすいよう誇張）。<var>δS</var> のスライダーを変えても、仕事の和は 0 のままで、<var>R</var> は変わりません。</p>
+    </div>
+  </div>
+  <details class="think"><summary>既定の <var>m</var> = 3.0 kg のとき、<var>δS</var> = 0.020 m での重力の仕事、反力の仕事、<var>R</var> はそれぞれいくらか。</summary>
+    <div class="ans"><p><var>mg</var> = 3.0 × 9.80 = 29.4 N。重力の仕事 −<var>mgδS</var> = −29.4 × 0.020 = <b>−0.588 J</b>、反力の仕事 +<var>RδS</var> = <b>+0.588 J</b>、和は 0。したがって <var>R</var> = <b>29.4 N</b>（= <var>mg</var>）です。</p></div>
+  </details>
+
+  <h3>例題9.14 ― てこの釣り合い</h3>
+  <div class="problem"><span class="t">例題9.14（図9.18）</span>棒 AB を、てこ比 <var>a</var>/<var>b</var> で内分する点 O で支え、一端 A に外力 <var>F</var><sub>1</sub> が作用している。他端 B に加える力 <var>F</var><sub>2</sub> をいくらにすれば釣り合うか。</div>
+  <p><var>a</var>、<var>b</var> は支点 O から A、B までの距離です。釣り合っている状態から棒を傾け、A が下へ <var>δ</var><sub>1</sub>、B が上へ <var>δ</var><sub>2</sub> だけ動いたと仮想します（例題9.14 では仮想変位を <var>δ</var><sub>1</sub>、<var>δ</var><sub>2</sub> と書きます）。A は <var>F</var><sub>1</sub> の向きに動くので仕事は +<var>F</var><sub>1</sub><var>δ</var><sub>1</sub>、B は <var>F</var><sub>2</sub> と逆向きに動くので仕事は −<var>F</var><sub>2</sub><var>δ</var><sub>2</sub> です。A と B は O を中心に回るので、変位は O からの距離に比例します。</p>
+  <ol class="steps">
+    <li>仮想仕事の総和：<div class="eq"><i>F</i><sub>1</sub><i>δ</i><sub>1</sub> − <i>F</i><sub>2</sub><i>δ</i><sub>2</sub> = 0　<span class="no">(a)</span></div></li>
+    <li>変位とてこ比の関係：<div class="eq"><span class="frac"><span><i>a</i></span><span><i>b</i></span></span> = <span class="frac"><span><i>δ</i><sub>1</sub></span><span><i>δ</i><sub>2</sub></span></span>　<span class="no">(b)</span></div></li>
+    <li>(b) より <var>δ</var><sub>2</sub> = (<var>b</var>/<var>a</var>)<var>δ</var><sub>1</sub>。(a) に代入して<div class="eq"><i>F</i><sub>1</sub><i>δ</i><sub>1</sub> − <i>F</i><sub>2</sub><span class="frac"><span><i>b</i></span><span><i>a</i></span></span><i>δ</i><sub>1</sub> = (<i>F</i><sub>1</sub> − <i>F</i><sub>2</sub><span class="frac"><span><i>b</i></span><span><i>a</i></span></span>)<i>δ</i><sub>1</sub> = 0　<span class="no">(c)</span></div></li>
+    <li>釣り合っているので <var>δ</var><sub>1</sub> ≠ 0 でも成り立たねばならず、<var>F</var><sub>1</sub> − <var>F</var><sub>2</sub><var>b</var>/<var>a</var> = 0。したがって<div class="eq boxed"><span class="bx"><i>F</i><sub>2</sub> = <span class="frac"><span><i>a</i></span><span><i>b</i></span></span><i>F</i><sub>1</sub></span><span class="no">(d)</span></div></li>
+  </ol>
+  <p><strong>支点 O のまわりのモーメントの釣り合い</strong>（既習の方法）で解くと、<var>F</var><sub>1</sub><var>a</var> = <var>F</var><sub>2</sub><var>b</var> から同じ <var>F</var><sub>2</sub> = (<var>a</var>/<var>b</var>)<var>F</var><sub>1</sub> が得られます。仮想仕事で解いても、モーメントで解いても答えは一致します。</p>
+  <div class="lab" id="lab10c">
+    <div class="lab-h"><b>実験　てこの釣り合い（図9.18）</b><span class="hint">スライダー／「再生」で棒が傾く</span></div>
+    <div class="lab-body">
+      <svg id="s10-sc3" viewBox="0 0 680 270" role="img" aria-label="支点Oで支えた棒ABの左端Aに下向きの力F1、右端Bに下向きの力F2が働く。再生すると棒が傾き、Aが下へδ1、Bが上へδ2動く。元の位置は破線"></svg>
+      <div id="s10-c3"></div>
+      <div class="btns"><button class="btn pri" id="s10-play3" type="button">再生</button><button class="btn" id="s10-ex3" type="button">例題9.14 の独自例題の値</button></div>
+      <div class="legend" aria-label="凡例"><span><i class="app"></i>力 <var>F</var><sub>1</sub>、<var>F</var><sub>2</sub>（赤）</span><span><i class="vel"></i>仮想変位 <var>δ</var><sub>1</sub>、<var>δ</var><sub>2</sub>（緑）</span></div>
+      <div class="readout" id="s10-r3"></div>
+      <div class="stepbox" id="s10-st3"></div>
+      <p class="caption">図の見方：「§9.5 に準拠した独自例題」で、棒の長さは <var>a</var> + <var>b</var> が常に図の同じ幅になるよう描いています（寸法 <var>a</var>、<var>b</var> は元の位置）。力の矢印は <var>F</var><sub>1</sub>、<var>F</var><sub>2</sub> のうち大きいほうを 80 px とする<strong>同じ縮尺</strong>で、小さい力の矢印は短くなります。「再生」で棒が傾き、緑の矢印が <var>δ</var><sub>1</sub>（A、下向き）と <var>δ</var><sub>2</sub>（B、上向き）を表します。傾きは見やすいよう誇張しており、実際の仮想変位は <var>δ</var><sub>1</sub> = 20.0 mm で固定です。支点 O は動かないので、O で受ける力は仕事をしません（図では省略）。</p>
+    </div>
+  </div>
+  <details class="think"><summary><var>a</var> = 0.30 m、<var>b</var> = 0.60 m、<var>F</var><sub>1</sub> = 100 N にすると、<var>F</var><sub>2</sub> はいくらか。<var>a</var> = <var>b</var> のときは、<var>F</var><sub>2</sub> と <var>F</var><sub>1</sub> の関係はどうなるか。</summary>
+    <div class="ans"><p><var>F</var><sub>2</sub> = (0.30／0.60) × 100 = <b>50.0 N</b>。<var>a</var> &lt; <var>b</var> だと <var>F</var><sub>2</sub> は <var>F</var><sub>1</sub> より小さくなります（モーメントでも <var>F</var><sub>1</sub><var>a</var> = 100 × 0.30 = 30.0 N·m、<var>F</var><sub>2</sub><var>b</var> = 50.0 × 0.60 = 30.0 N·m で一致）。<var>a</var> = <var>b</var> のときは <var>a</var>/<var>b</var> = 1 なので <b><var>F</var><sub>2</sub> = <var>F</var><sub>1</sub></b>、変位も <var>δ</var><sub>2</sub> = <var>δ</var><sub>1</sub> で、棒は水平から対称に傾きます。</p></div>
+  </details>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="sec" id="s11" data-title="確認問題">
+  <div class="sec-head"><span class="sec-no">11</span><h2>確認問題</h2></div>
+  <div class="meta"><span class="chip">答えは「答えを見る」で開きます</span></div>
+  <p>課題（Eシラバス）に取り組む前の腕試しです。結果は成績には関係しません。まず自分で解いてから、答えを開いてください。重力加速度は <var>g</var> = 9.80 m/s² です。</p>
+  <div id="s11-quizArea"></div>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="sec" id="s12" data-title="まとめと次回">
+  <div class="sec-head"><span class="sec-no">12</span><h2>まとめと次回</h2></div>
+  <div class="meta"><button class="audio-btn" data-audio="s12" type="button" hidden></button></div>
+  <p>エネルギーは「仕事をなし得る能力」で、単位は仕事と同じ J です。式(9.13)〜(9.36) を節ごとにまとめます。</p>
+  <h3>§9.3 エネルギー</h3>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>式</th><th>内容</th></tr>
+    <tr><td>(9.13)</td><td>重力による位置エネルギー　<var>E</var><sub>p</sub> = <var>mgh</var>（<var>h</var> は基準の位置から測った高さ）</td></tr>
+    <tr><td>(9.14)</td><td>弾性エネルギー　<var>E</var><sub>p</sub> = (<var>k</var>/2)<var>x</var>²（<var>k</var> はばね定数、<var>x</var> は自然の状態からの伸び縮み）</td></tr>
+    <tr><td>(9.15)〜(9.18)</td><td>力 <var>F</var> で距離 <var>s</var> を動いて止まるまでの仕事 <var>W</var> = <var>Fs</var> = <var>mas</var> = <var>mv</var>²/2</td></tr>
+    <tr><td>(9.19)</td><td>運動エネルギー　<var>E</var><sub>k</sub> = <var>mv</var>²/2</td></tr>
+    <tr><td>(9.20)(9.21)</td><td>回転運動エネルギー　<var>E</var><sub>k</sub> = <var>Iω</var>²/2（<var>m</var> ↔ <var>I</var>、<var>v</var> ↔ <var>ω</var>）。<var>ω</var> = 2π<var>n</var>/60</td></tr>
+  </table></div>
+  <h3>§9.4 エネルギー保存の法則</h3>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>式</th><th>内容</th></tr>
+    <tr><td>(9.22)(9.23)</td><td>点 A、B の機械的エネルギー（力学的エネルギーとも呼ぶ）　<var>E</var><sub>mA</sub> = <var>mgh</var><sub>A</sub> + <var>mv</var><sub>A</sub>²/2、<var>E</var><sub>mB</sub> も同様</td></tr>
+    <tr><td>(9.24)(9.25)</td><td>自然落下の速さ　<var>v</var><sub>A</sub> = √(2<var>g</var>(<var>h</var> − <var>h</var><sub>A</sub>))、<var>v</var><sub>B</sub> = √(2<var>g</var>(<var>h</var> − <var>h</var><sub>B</sub>))</td></tr>
+    <tr><td>(9.26)</td><td>機械的エネルギー保存の法則　<var>E</var><sub>p</sub> + <var>E</var><sub>k</sub> = 一定（外部に対して仕事をしていなければ）</td></tr>
+    <tr><td>(9.27)〜(9.30)〈補説〉</td><td>運動方程式から、外力のした仕事の分だけ運動エネルギーが変わる：∫<var>F</var> d<var>s</var> = <var>mv</var>²/2 − <var>mv</var><sub>0</sub>²/2</td></tr>
+    <tr><td>(9.31)〜(9.34)〈補説〉</td><td>重力の場では <var>mgx</var> + <var>m</var>(d<var>x</var>/d<var>t</var>)²/2 = 一定</td></tr>
+  </table></div>
+  <h3>§9.5 仮想仕事の原理</h3>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>式</th><th>内容</th></tr>
+    <tr><td>(9.35)</td><td>仮想仕事　<var>δW</var> = (Σ<var>F</var><sub><i>i</i></sub>)<var>δS</var>（<var>δS</var> は仮想変位）</td></tr>
+    <tr><td>(9.36)</td><td>釣り合いのとき　<var>δW</var> = 0</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>E<sub>p</sub> + E<sub>k</sub> は、外部に対して仕事をしなければ一定</strong>。摩擦などで仕事をする場合は式(9.26) をそのまま使えません。</li>
+    <li><strong>使い分け</strong>：衝突の最中は<strong>運動量保存</strong>（例題9.7 の衝突、例題9.11 の弾丸が球に入る間）、そのあとの落下・振れ上がり・食い込みは<strong>機械的エネルギー保存</strong>。衝突の前後で運動エネルギーは保存されません。</li>
+    <li><strong>釣り合いのとき δW = 0</strong>。力が未知でも、仮想変位を考えれば求められます（例題9.13：<var>R</var> = <var>mg</var>、例題9.14：<var>F</var><sub>2</sub> = (<var>a</var>/<var>b</var>)<var>F</var><sub>1</sub>）。</li>
+    <li><strong>記号の意味</strong>：<var>R</var> は例題9.7・9.13 では力、例題9.10・9.12 では半径。<var>k</var> は式(9.14) ではばね定数、例題9.9・9.12 では回転半径。</li>
+  </ul>
+  <div class="note"><b>課題</b>　Eシラバスの「第11回課題」（選択式）に取り組んでください。提出期間は他の回と同じです（2026/12/15 11:05 〜 2027/01/19 23:59）。</div>
+  <div class="note"><b>挑戦したい人へ</b>　教科書 p.186〜188 の章末の演習問題の【14】と【16】は、例題9.8（斜面を転がる球）と例題9.11（弾丸と鉛球）と同じ型です。答えは教科書に載っていないので、解いたら質問に来てください。</div>
+  <div class="note"><b>次回　第12回（12/22 火、2限、教室）</b>　教科書 §10.1〜10.3「単振動・自由振動」。単振動の基本概念、自由振動と自由度、ばね振り子・単振り子・管中の液体の振動・弦の振動を扱います。第13回は 1/12（火）です。</div>
+</section>
+<footer>基礎力学Ⅱ（後期）第11回 自習用教材　／　教科書：吉村靖夫・米内山誠『工業力学（改訂版）』コロナ社　／　重力加速度 <span class="m">g</span> = 9.80 m/s²</footer>
+</main>
+</div>
+<script>
+(function(){
+"use strict";
+var G = 9.80;
+var NS = "http://www.w3.org/2000/svg";
+var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+/* 有効数字3桁（末尾の0も残す）: 0.4→0.400, 26.19→26.2, 612→612 */
+function sig3(x){
+  if (!isFinite(x)) return "—";
+  if (Math.abs(x) < 1e-9) return "0";
+  var d = 2 - Math.floor(Math.log10(Math.abs(x)));
+  if (d < 0){ var q = Math.pow(10, -d); return (Math.round(x/q)*q).toString().replace("-", "\u2212"); }
+  d = Math.max(0, Math.min(4, d));
+  var s = x.toFixed(d);
+  /* 丸めで桁が繰り上がった場合（9.996→10.00）に3桁へ戻す */
+  var d2 = 2 - Math.floor(Math.log10(Math.abs(Number(s))));
+  if (d2 < d) s = x.toFixed(Math.max(0, d2));
+  return s.replace("-", "\u2212");
+}
+function fx(x, d){ return (Math.abs(x) < 0.5*Math.pow(10,-d) ? 0 : x).toFixed(d); }
+
+/* ---------- SVG helpers ---------- */
+function E(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function clear(svg){ while (svg.firstChild) svg.removeChild(svg.firstChild); }
+/* 矢印: 先端がちょうど (x2,y2) に来る。cls は s-applied などの色クラス */
+function arrow(p, x1, y1, x2, y2, cls, w){
+  w = w || 2.6;
+  var g = E("g", {"class": cls}, p);
+  var dx = x2-x1, dy = y2-y1, L = Math.sqrt(dx*dx+dy*dy);
+  if (L < 0.5) return g;
+  var hl = Math.min(11 + w, L), hw = 4.5 + w*0.9;
+  var ux = dx/L, uy = dy/L;
+  var bx = x2 - ux*hl, by = y2 - uy*hl;
+  if (L > hl) E("line", {x1:x1, y1:y1, x2:bx+ux*0.5, y2:by+uy*0.5, "stroke-width":w, "stroke-linecap":"butt"}, g);
+  E("polygon", {points:[x2+","+y2, (bx-uy*hw)+","+(by+ux*hw), (bx+uy*hw)+","+(by-ux*hw)].join(" "), stroke:"none"}, g);
+  return g;
+}
+/* 物理記号ラベル: "F_1" → F(斜体)+1(下付き)。"^2" は上付き。和文・数字はそのまま */
+function lab(p, x, y, str, opt){
+  opt = opt || {};
+  var t = E("text", {x:x, y:y, "text-anchor":opt.anchor||"start", "dominant-baseline":opt.base||"middle", "class":opt.cls||""}, p);
+  if (opt.size) t.style.fontSize = opt.size + "px";
+  var i = 0, mode = null;
+  while (i < str.length){
+    var c = str[i];
+    if (c === "_" || c === "^"){
+      var ch = str[i+1] || "";
+      var ts = E("tspan", {"font-size":"0.72em", "dy": c === "_" ? "0.32em" : "-0.45em"}, t);
+      ts.textContent = ch;
+      var back = E("tspan", {"dy": c === "_" ? "-0.32em" : "0.45em"}, t);
+      back.textContent = "​";
+      i += 2; continue;
+    }
+    var isLatin = /[A-Za-zαμρθκωφ]/.test(c);
+    var span = E("tspan", {}, t);
+    if (isLatin){ span.setAttribute("font-family", "Times New Roman, serif"); span.setAttribute("font-style", "italic"); span.setAttribute("font-size", "1.12em"); }
+    span.textContent = c;
+    i++;
+  }
+  return t;
+}
+function txt(p, x, y, s, opt){
+  opt = opt || {};
+  var t = E("text", {x:x, y:y, "text-anchor":opt.anchor||"start", "dominant-baseline":opt.base||"middle", "class":opt.cls||""}, p);
+  if (opt.size) t.style.fontSize = opt.size + "px";
+  t.textContent = s; return t;
+}
+function groundLine(p, x1, x2, y, hatch){
+  E("line", {x1:x1, y1:y, x2:x2, y2:y, "class":"ground"}, p);
+  if (hatch !== false) for (var x = x1+6; x <= x2; x += 10) E("line", {x1:x, y1:y, x2:x-7, y2:y+7, "class":"hatch"}, p);
+}
+function bind(id, fn){ var e = document.getElementById(id); e.addEventListener("input", fn); return e; }
+function val(id){ return parseFloat(document.getElementById(id).value); }
+function setText(id, s){ document.getElementById(id).textContent = s; }
+
+/* ---------- 目次・進捗 ---------- */
+var secs = $$("section.sec");
+var tocList = $("#tocList"), tocSel = $("#tocSelect");
+secs.forEach(function(s, i){
+  var li = document.createElement("li");
+  var a = document.createElement("a"); a.href = "#" + s.id;
+  a.innerHTML = '<span class="n">' + (i+1) + '</span><span></span>';
+  a.lastChild.textContent = s.getAttribute("data-title");
+  li.appendChild(a); tocList.appendChild(li);
+  var o = document.createElement("option"); o.value = s.id; o.textContent = (i+1) + ". " + s.getAttribute("data-title"); tocSel.appendChild(o);
+});
+tocSel.addEventListener("change", function(){ document.getElementById(tocSel.value).scrollIntoView(); });
+var tocLinks = $$("#tocList a");
+function onScroll(){
+  var h = document.documentElement;
+  var r = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  $("#progress").style.width = (r*100).toFixed(1) + "%";
+  var cur = 0;
+  secs.forEach(function(s, i){ if (s.getBoundingClientRect().top < 140) cur = i; });
+  tocLinks.forEach(function(a, i){ a.classList.toggle("on", i === cur); });
+  if (tocSel.selectedIndex !== cur) tocSel.selectedIndex = cur;
+}
+window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* ---------- 表示テーマ ---------- */
+(function(){
+  var root = document.documentElement, key = "mech2-theme";
+  try { var saved = localStorage.getItem(key); if (saved) root.setAttribute("data-theme", saved); } catch(e){}
+  $("#themeBtn").addEventListener("click", function(){
+    var dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(key, next); } catch(e){}
+  });
+})();
+
+
+/* ---------- 音声解説 ---------- */
+(function(){
+  var icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 6h2.5L8 3v10L4.5 10H2z"/><path fill="none" stroke="currentColor" stroke-width="1.3" d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.3 3.6a6 6 0 0 1 0 8.8"/></svg>';
+  var current = null;
+  $$(".audio-btn").forEach(function(b){
+    var id = b.getAttribute("data-audio");
+    var au = new Audio(); au.preload = "metadata";
+    function label(){ b.innerHTML = icon + (au.paused ? "音声解説" : "一時停止") + (isFinite(au.duration) && au.paused ? '<span style="opacity:.7">（' + Math.floor(au.duration/60) + ":" + ("0"+Math.round(au.duration%60)).slice(-2) + '）</span>' : ""); }
+    au.addEventListener("loadedmetadata", function(){ b.hidden = false; label(); });
+    au.addEventListener("error", function(){ b.hidden = true; });
+    au.addEventListener("ended", label); au.addEventListener("pause", label); au.addEventListener("play", label);
+    b.addEventListener("click", function(){
+      if (au.paused){ if (current && current !== au) current.pause(); current = au; au.play(); } else au.pause();
+    });
+    au.src = "audio/" + id + ".mp3";
+  });
+})();
+
+/* ---------- アニメーション補助 ---------- */
+function Anim(step){ this.step = step; this.id = null; }
+Anim.prototype.start = function(){
+  var self = this; this.stop(); var t0 = null;
+  function f(ts){ if (t0 === null) t0 = ts; var more = self.step((ts - t0)/1000); if (more) self.id = requestAnimationFrame(f); else self.id = null; }
+  this.id = requestAnimationFrame(f);
+};
+Anim.prototype.stop = function(){ if (this.id) cancelAnimationFrame(this.id); this.id = null; };
+/* dt（秒）を渡す版。pause しても続きから再開できる */
+function Loop(fn){ this.fn = fn; this.id = null; this.last = null; }
+Loop.prototype.start = function(){
+  if (this.id) return;
+  var self = this; this.last = null;
+  function f(ts){ if (self.last === null) self.last = ts; var dt = Math.min(0.05, (ts - self.last)/1000); self.last = ts; var more = self.fn(dt); self.id = more ? requestAnimationFrame(f) : null; }
+  this.id = requestAnimationFrame(f);
+};
+Loop.prototype.stop = function(){ if (this.id) cancelAnimationFrame(this.id); this.id = null; };
+Loop.prototype.running = function(){ return this.id !== null; };
+
+/* ---------- 共通の小道具 ---------- */
+var D2R = Math.PI/180;
+function fnum(x){ return sig3(x); }
+function tick(x){ return String(+x.toPrecision(3)); }
+function sci(x){ var p = x.toExponential(2).split("e"), e = String(parseInt(p[1], 10)), m = {"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"}; return p[0] + "×10" + e.split("").map(function(ch){ return m[ch]; }).join(""); }
+function niceStep(range, n){
+  var raw = range/n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw/p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+}
+/* 目盛り付きの座標軸。B = {x0,y0,x1,y1}（y0 が下端）。X(), Y() を返す */
+function axes(svg, B, xmax, ymax, xl, yl, xs, ys){
+  xs = xs || niceStep(xmax, 6); ys = ys || niceStep(ymax, 5);
+  function X(v){ return B.x0 + (B.x1-B.x0)*v/xmax; }
+  function Y(v){ return B.y0 - (B.y0-B.y1)*v/ymax; }
+  for (var x = 0; x <= xmax + 1e-9; x += xs){ E("line", {x1:X(x), y1:B.y0, x2:X(x), y2:B.y1, "class":"gridl"}, svg); txt(svg, X(x), B.y0+14, tick(x), {anchor:"middle", cls:"small"}); }
+  for (var y = 0; y <= ymax + 1e-9; y += ys){ E("line", {x1:B.x0, y1:Y(y), x2:B.x1, y2:Y(y), "class":"gridl"}, svg); txt(svg, B.x0-8, Y(y), tick(y), {anchor:"end", cls:"small"}); }
+  E("path", {d:"M"+B.x0+","+B.y1+" V"+B.y0+" H"+B.x1, "class":"axis"}, svg);
+  txt(svg, B.x1, B.y0+32, xl, {anchor:"end", cls:"small"});
+  txt(svg, B.x0-48, B.y1-20, yl, {cls:"small"});
+  return {X:X, Y:Y};
+}
+function pressed(btns, pick){ btns.forEach(function(b){ b.setAttribute("aria-pressed", String(b === pick)); }); }
+function atanh(x){ return 0.5*Math.log((1+x)/(1-x)); }
+
+/* ---------- 円弧矢印（トルク・角加速度）。角度は数学の向き（反時計回りが正）、a2 が矢の先端 ---------- */
+function polar(cx, cy, r, deg){ return [cx + r*Math.cos(deg*D2R), cy - r*Math.sin(deg*D2R)]; }
+function arcArrow(p, cx, cy, r, a1, a2, cls, w){
+  w = w || 3;
+  var g = E("g", {"class": cls}, p);
+  if (Math.abs(a2 - a1) < 1) return g;
+  var sg = a2 > a1 ? 1 : -1, hl = 10 + w, da = hl/r/D2R;
+  var aEnd = a2 - sg*da*0.9;
+  var s = polar(cx, cy, r, a1), e = polar(cx, cy, r, aEnd), tip = polar(cx, cy, r, a2), b = polar(cx, cy, r, a2 - sg*da);
+  var large = Math.abs(aEnd - a1) > 180 ? 1 : 0, sweep = sg > 0 ? 0 : 1;
+  E("path", {d:"M"+s[0]+","+s[1]+" A"+r+","+r+" 0 "+large+","+sweep+" "+e[0]+","+e[1], style:"fill:none", "stroke-width":w, "stroke-linecap":"butt"}, g);
+  var dx = tip[0]-b[0], dy = tip[1]-b[1], L = Math.sqrt(dx*dx+dy*dy) || 1, hw = 4.5 + w*0.9, ux = dx/L, uy = dy/L;
+  E("polygon", {points:tip[0]+","+tip[1]+" "+(b[0]-uy*hw)+","+(b[1]+ux*hw)+" "+(b[0]+uy*hw)+","+(b[1]-ux*hw), stroke:"none"}, g);
+  return g;
+}
+/* 回転台の円盤（扇形で回転が見える） */
+function wheelDisc(p, cx, cy, R, phiRad){
+  var g = E("g", {transform:"rotate("+(-phiRad/D2R)+" "+cx+" "+cy+")"}, p);
+  E("circle", {cx:cx, cy:cy, r:R, "class":"bodyfill"}, g);
+  for (var i = 0; i < 8; i += 2){
+    var a1 = i*45, a2 = (i+1)*45, s = polar(cx, cy, R, a1), e = polar(cx, cy, R, a2);
+    E("path", {d:"M"+cx+","+cy+" L"+s[0]+","+s[1]+" A"+R+","+R+" 0 0,0 "+e[0]+","+e[1]+" Z", fill:"var(--body2)", stroke:"none"}, g);
+  }
+  E("circle", {cx:cx, cy:cy, r:R, fill:"none", stroke:"var(--ink)", "stroke-width":1.4}, g);
+  var m1 = polar(cx, cy, R*0.93, 22.5);
+  E("line", {x1:cx, y1:cy, x2:m1[0], y2:m1[1], stroke:"var(--accent)", "stroke-width":3, "stroke-linecap":"round"}, g);
+  return g;
+}
+function hub(p, cx, cy){ E("circle", {cx:cx, cy:cy, r:7, fill:"var(--paper)", stroke:"var(--ink)", "stroke-width":1.6}, p); E("circle", {cx:cx, cy:cy, r:2.2, fill:"var(--ink)"}, p); }
+function dimH(p, x1, x2, y, label, up){
+  E("line", {x1:x1, y1:y, x2:x2, y2:y, "class":"dim"}, p);
+  E("line", {x1:x1, y1:y-4, x2:x1, y2:y+4, "class":"dim"}, p); E("line", {x1:x2, y1:y-4, x2:x2, y2:y+4, "class":"dim"}, p);
+  lab(p, (x1+x2)/2, y + (up ? -11 : 12), label, {anchor:"middle"});
+}
+function nice(x){ return fnum(x); }
+
+/* ===== partA.js: 共通の道具と s02〜s05 ===== */
+var RHO = 1000;
+/* 四捨五入（端数5が浮動小数点で切り下がらないよう小さな補正を入れる） */
+function rd(x, d){ var k = Math.pow(10, d), s = x < 0 ? -1 : 1; return s*Math.floor(Math.abs(x)*k + 0.5 + 1e-7)/k; }
+function fm(x, d){ var y = rd(x, d); if (y === 0) y = 0; return y.toFixed(d).replace("-", "−"); }
+/* 有効数字3桁 */
+function s3(x){
+  if (!isFinite(x)) return "—";
+  if (Math.abs(x) < 1e-9) return "0";
+  var a = Math.abs(x), e = Math.floor(Math.log10(a) + 1e-12), d = 2 - e;
+  if (d < 0){ var q = Math.pow(10, -d); return (x < 0 ? "−" : "") + (Math.floor(a/q + 0.5 + 1e-7)*q); }
+  var y = rd(x, d), e2 = Math.floor(Math.log10(Math.abs(y)) + 1e-12);
+  if (e2 > e) d = Math.max(0, 2 - e2);
+  return fm(x, d);
+}
+/* 力の表示（0 は 0.0） */
+function fN(x){ return Math.abs(x) < 1e-9 ? "0.0" : s3(x); }
+function V(s, n){ return '<var>' + s + '</var>' + (n !== undefined && n !== "" ? '<sub>' + n + '</sub>' : ""); }
+function roOut(id, items){ document.getElementById(id).innerHTML = items.map(function(it){ return "<div>" + it[0] + "<span>" + it[1] + "</span></div>"; }).join(""); }
+function dot(p, x1, y1, x2, y2){ return E("line", {x1:x1, y1:y1, x2:x2, y2:y2, "class":"dim", "stroke-dasharray":"4 4"}, p); }
+
+/* 記号ラベル。"F_x" "F_{x1}" "v_1" のように _ で下付き、^ で上付き。ラテン文字は斜体、和文はそのまま */
+function L(p, x, y, str, opt){
+  opt = opt || {};
+  var t = E("text", {x:x, y:y, "text-anchor":opt.anchor || "start", "dominant-baseline":"middle", "class":opt.cls || ""}, p);
+  if (opt.size) t.style.fontSize = opt.size + "px";
+  var i = 0, plain = false;
+  while (i < str.length){
+    var c = str[i];
+    if (c === "`"){ plain = !plain; i++; continue; }
+    if (c === "_" || c === "^"){
+      var sub, up = (c === "^");
+      if (str[i+1] === "{"){ var j = str.indexOf("}", i); sub = str.slice(i+2, j); i = j + 1; }
+      else { sub = str[i+1]; i += 2; }
+      var ts = E("tspan", {"font-size":"0.72em", dy: up ? "-0.45em" : "0.32em"}, t); ts.textContent = sub;
+      var bk = E("tspan", {dy: up ? "0.45em" : "-0.32em"}, t); bk.textContent = "​";
+      continue;
+    }
+    var sp = E("tspan", {}, t);
+    if (!plain && /[A-Za-zρθφ]/.test(c)){ sp.setAttribute("font-family", "Times New Roman, serif"); sp.setAttribute("font-style", "italic"); sp.setAttribute("font-size", "1.12em"); }
+    sp.textContent = c; i++;
+  }
+  return t;
+}
+
+/* スライダー群。specs: [{k,label,min,max,step,v,dec,unit}]。要素 id は 容器id-k */
+var CT = {};
+function mkCtl(id, specs, onChange){
+  var c = document.getElementById(id); c.className = "controls"; CT[id] = specs;
+  specs.forEach(function(s){
+    var d = document.createElement("div"); d.className = "ctl";
+    d.innerHTML = '<label><span>' + s.label + '</span><output id="' + id + '-' + s.k + 'o"></output></label><input id="' + id + '-' + s.k + '" type="range" min="' + s.min + '" max="' + s.max + '" step="' + s.step + '" value="' + s.v + '">';
+    c.appendChild(d);
+    d.querySelector("input").addEventListener("input", function(){ ctlSync(id); onChange(); });
+  });
+  ctlSync(id);
+}
+function ctlSync(id){ CT[id].forEach(function(s){ document.getElementById(id + "-" + s.k + "o").textContent = fm(cg(id, s.k), s.dec) + (s.unit ? " " + s.unit : ""); }); }
+function cg(id, k){ return parseFloat(document.getElementById(id + "-" + k).value); }
+function cp(id, k, v){ document.getElementById(id + "-" + k).value = v; }
+function ctlReset(id){ CT[id].forEach(function(s){ var e = document.getElementById(id + "-" + s.k); e.max = s.max; e.value = s.v; }); ctlSync(id); }
+
+/* 再生コントローラ。draw(f): f は null（停止中）か 0..1 */
+function player(btnId, D, draw){
+  var b = document.getElementById(btnId), playing = false, e = 0;
+  var loop = new Loop(function(dt){
+    e += dt; var f = Math.min(1, e/D); draw(f);
+    if (f >= 1){ playing = false; b.textContent = "もう一度再生"; return false; }
+    return true;
+  });
+  function show(){ loop.stop(); playing = false; e = 0; b.textContent = "再生"; draw(null); }
+  b.addEventListener("click", function(){
+    if (playing){ loop.stop(); playing = false; b.textContent = "再開"; return; }
+    if (reduceMotion){ e = D; draw(1); b.textContent = "もう一度再生"; return; }
+    if (!(e > 0 && e < D)) e = 0;
+    playing = true; b.textContent = "一時停止"; loop.start();
+  });
+  return show;
+}
+
+/* 流体の水色（帯の塗り）と縁 */
+var WATER = "fill:var(--body2); fill-opacity:.8; stroke:none";
+function edge(p, d){ return E("path", {d:d, style:"fill:none; stroke:var(--accent); stroke-width:1.6"}, p); }
+
+/* ---------- 力のベクトル図（分力 Fx, Fy と合力 F、水平となす角 φ）。Fy < 0 は下向き ---------- */
+function forceVec(svg, O, Fx, Fy, sc, phi){
+  var ex = O.x + Fx*sc, ey = O.y - Fy*sc, ax = Math.abs(Fx*sc), ay = Math.abs(Fy*sc);
+  var showX = ax >= 18, showY = ay >= 18, Fm = Math.hypot(Fx, Fy);
+  if (Fm*sc < 1) { L(svg, O.x + 14, O.y, "F = 0", {cls:"t-applied halo"}); return; }
+  if (showX && showY){
+    dot(svg, ex, O.y, ex, ey); dot(svg, O.x, ey, ex, ey);
+    arrow(svg, O.x, O.y, ex, O.y, "s-applied", 2.2);
+    L(svg, (O.x + ex)/2, O.y - 12, "F_x", {anchor:"middle", cls:"t-applied halo"});
+    arrow(svg, O.x, O.y, O.x, ey, "s-applied", 2.2);
+    L(svg, O.x + (Fx < 0 ? 8 : -8), (O.y + ey)/2, "F_y", {anchor: Fx < 0 ? "start" : "end", cls:"t-applied halo"});
+  }
+  arrow(svg, O.x, O.y, ex, ey, "s-applied", 4);
+  var lbl = "F";
+  if (showX && !showY) lbl = "F = F_x"; else if (showY && !showX) lbl = "F = F_y";
+  L(svg, ex + (Fx >= 0 ? 9 : -9), ey + (Fy <= 0 ? 13 : -13), lbl, {anchor: Fx >= 0 ? "start" : "end", cls:"t-applied halo"});
+  if (phi && showX && showY && Fx > 0 && Math.abs(Fy) > 0){
+    var ph = Math.atan2(Fy, Fx)/D2R;
+    if (Math.abs(ph) > 12){
+      var a = polar(O.x, O.y, 30, 0), b = polar(O.x, O.y, 30, ph);
+      E("path", {d:"M"+a[0]+","+a[1]+" A30,30 0 0,"+(ph < 0 ? 1 : 0)+" "+b[0]+","+b[1], style:"fill:none; stroke:var(--ink); stroke-width:1.2"}, svg);
+      var m = polar(O.x, O.y, Math.abs(ph) < 35 ? 66 : 46, ph/2); L(svg, m[0], m[1], "φ", {anchor:"middle", cls:"halo"});
+    }
+  }
+}
+
+
+/* ---------- 第11回の共通：エネルギーの棒グラフ ----------
+   energyBars(svg, o)  o = {id, x, y, w, h, Emax, ep, ek, ekr}
+   x,y = 左下（基準線）の座標、w = 全体幅、h = Emax に対応する棒の高さ(px)。
+   3本の棒：E_p（青）、E_k（緑。ekr があれば回転分を緑ハッチで上に積む）、E_m（灰の破線の外枠に E_p と E_k を積む）。
+   E_m = ep + ek + ekr。値は J で棒の上に s3 で表示。id は svg 内のパターン ID を一意にするために使う。 */
+function energyBars(svg, o){
+  var ekr = o.ekr || 0, tot = o.ep + o.ek + ekr, sc = o.h/o.Emax, bw = o.w/4.2, gap = bw*0.4;
+  var pid = "hatchEk-" + o.id;
+  var defs = E("defs", {}, svg), pat = E("pattern", {id:pid, width:6, height:6, patternUnits:"userSpaceOnUse", patternTransform:"rotate(45)"}, defs);
+  E("rect", {width:6, height:6, style:"fill:var(--paper)"}, pat); E("line", {x1:0, y1:0, x2:0, y2:6, style:"stroke:var(--c-ek); stroke-width:2.2"}, pat);
+  function rect(x, ytop, hh, cls, fill){ if (hh < 0.4) return; var r = E("rect", {x:x, y:ytop, width:bw, height:hh, "class":cls}, svg); if (fill) r.style.fill = fill; return r; }
+  var x0 = o.x, x1 = o.x + bw + gap, x2 = o.x + 2*(bw + gap);
+  /* E_p */
+  rect(x0, o.y - o.ep*sc, o.ep*sc, "bar-ep");
+  /* E_k（並進）と回転分 */
+  rect(x1, o.y - o.ek*sc, o.ek*sc, "bar-ek");
+  if (ekr > 0) rect(x1, o.y - (o.ek + ekr)*sc, ekr*sc, "bar-ekr", "url(#" + pid + ")");
+  /* E_m：E_p と E_k を積んで、破線の枠で合計を示す */
+  rect(x2, o.y - o.ep*sc, o.ep*sc, "bar-ep");
+  rect(x2, o.y - (o.ep + o.ek)*sc, o.ek*sc, "bar-ek");
+  if (ekr > 0) rect(x2, o.y - tot*sc, ekr*sc, "bar-ekr", "url(#" + pid + ")");
+  E("rect", {x:x2 - 2, y:o.y - tot*sc - 2, width:bw + 4, height:Math.max(tot*sc, 0) + 4, "class":"bar-em", rx:2}, svg);
+  E("line", {x1:o.x - 8, y1:o.y, x2:o.x + o.w, y2:o.y, "class":"ground"}, svg);
+  /* 値ラベル（棒の上）と記号ラベル（基準線の下） */
+  function vl(x, top, v){ txt(svg, x + bw/2, top - 9, (v >= 1000 ? s3(v/1000) + " kJ" : s3(v) + " J"), {anchor:"middle", cls:"halo", size:12}); }
+  vl(x0, o.y - o.ep*sc, o.ep); vl(x1, o.y - (o.ek + ekr)*sc, o.ek + ekr); vl(x2, o.y - tot*sc - 4, tot);
+  L(svg, x0 + bw/2, o.y + 14, "E_p", {anchor:"middle", cls:"t-ep"});
+  L(svg, x1 + bw/2, o.y + 14, "E_k", {anchor:"middle", cls:"t-ek"});
+  L(svg, x2 + bw/2, o.y + 14, "E_m", {anchor:"middle", cls:"t-em"});
+  return tot;
+}
+/* ===== partA.js: s02（位置エネルギー）・s03（運動エネルギー） ===== */
+
+/* ---------- s02 ---------- */
+(function(){
+  var svg = document.getElementById("s2-sc"), idg = "s2-cg", ids = "s2-cs";
+  var mode = "g", bG = document.getElementById("s2-mg"), bS = document.getElementById("s2-ms");
+  var GY = 260;                       /* 地面（基準線の目盛り 0 m）の y 座標 */
+  var PPM = 40;                       /* 高さの縮尺 40 px/m（5.0 m で 200 px） */
+  var RX = 60;                        /* 目盛りの x */
+
+  function drawG(){
+    var m = cg(idg, "m"), h = cg(idg, "h"), b = cg(idg, "b");
+    var yb = GY - h*PPM, yr = GY - b*PPM, ep = m*G*(h - b);
+    clear(svg);
+    /* 高さの目盛り */
+    E("line", {x1:RX, y1:GY, x2:RX, y2:GY - 5*PPM, "class":"axis"}, svg);
+    for (var k = 0; k <= 5; k++){
+      E("line", {x1:RX - 5, y1:GY - k*PPM, x2:RX, y2:GY - k*PPM, "class":"axis"}, svg);
+      txt(svg, RX - 9, GY - k*PPM, String(k), {anchor:"end", cls:"small"});
+    }
+    txt(svg, RX, GY - 5*PPM - 22, "地面からの高さ [m]", {anchor:"middle", cls:"small"});
+    groundLine(svg, RX - 10, 345, GY);
+    txt(svg, 345, GY + 18, "地面", {anchor:"end", cls:"small"});
+    /* 基準線 */
+    E("line", {x1:RX, y1:yr, x2:345, y2:yr, style:"stroke:var(--c-ep); stroke-width:1.8; stroke-dasharray:7 4"}, svg);
+    L(svg, 345, yr - 12, "基準線（E_p = 0）", {anchor:"end", cls:"t-ep halo"});
+    /* 物体の高さを目盛りに移す点線 */
+    if (h > 0.04) dot(svg, RX, yb, 150, yb);
+    E("rect", {x:150, y:yb - 36, width:36, height:36, "class":"bodyfill"}, svg);
+    L(svg, 168, yb - 18, "m", {anchor:"middle"});
+    energyBars(svg, {id:"s2", x:400, y:GY, w:260, h:190, Emax:500, ep:ep, ek:0});
+    return {m:m, h:h, b:b, ep:ep};
+  }
+
+  function drawS(){
+    var k = cg(ids, "k"), x = cg(ids, "x"), ep = 0.5*k*x*x;
+    var wx = 52, xn = 182, xb = xn + x*250, cy = GY - 20;
+    clear(svg);
+    groundLine(svg, 30, 345, GY);
+    txt(svg, xn, GY + 18, "自然の状態", {anchor:"middle", cls:"small"});
+    /* 壁 */
+    E("rect", {x:wx - 12, y:GY - 70, width:12, height:70, "class":"bodyfill"}, svg);
+    /* 自然の長さの位置 */
+    E("line", {x1:xn, y1:GY - 62, x2:xn, y2:GY + 4, "class":"dim", "stroke-dasharray":"4 4"}, svg);
+    /* ばね（ジグザグ） */
+    var pts = [[wx, cy], [wx + 10, cy]], N = 12, x0 = wx + 10, x1 = xb - 10;
+    for (var i = 0; i < N; i++) pts.push([x0 + (x1 - x0)*(i + 0.5)/N, cy + (i % 2 ? 8 : -8)]);
+    pts.push([x1, cy]); pts.push([xb, cy]);
+    E("path", {d:pts.map(function(p, j){ return (j ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "), style:"fill:none; stroke:var(--ink); stroke-width:2"}, svg);
+    E("rect", {x:xb, y:GY - 40, width:40, height:40, "class":"bodyfill"}, svg);
+    /* 伸びの寸法 */
+    if (x > 0.004){
+      E("line", {x1:xn, y1:GY - 60, x2:xb, y2:GY - 60, "class":"dim"}, svg);
+      E("line", {x1:xn, y1:GY - 64, x2:xn, y2:GY - 56, "class":"dim"}, svg);
+      E("line", {x1:xb, y1:GY - 64, x2:xb, y2:GY - 56, "class":"dim"}, svg);
+      L(svg, (xn + xb)/2, GY - 74, "x = " + fm(x, 2) + " `m`", {anchor:"middle", cls:"halo"});
+    } else L(svg, xn, GY - 74, "x = 0", {anchor:"middle", cls:"halo"});
+    L(svg, (wx + xn)/2 + 4, GY - 44, "ばね定数 k", {anchor:"middle", size:13});
+    energyBars(svg, {id:"s2", x:400, y:GY, w:260, h:190, Emax:80, ep:ep, ek:0});
+    return {k:k, x:x, ep:ep};
+  }
+
+  function upd(){
+    var r;
+    if (mode === "g"){
+      var hv = cg(idg, "h"), bi = document.getElementById(idg + "-b");
+      bi.max = hv; if (parseFloat(bi.value) > hv) bi.value = hv;
+      ctlSync(idg);
+      r = drawG();
+      roOut("s2-r", [
+        ["重力 " + V("mg"), fN(r.m*G) + " N"],
+        ["基準線からの高さ " + V("h") + " − " + V("h", "0"), fm(r.h - r.b, 2) + " m"],
+        [V("E", "p") + " = " + V("mg") + "(" + V("h") + " − " + V("h", "0") + ")", s3(r.ep) + " J"],
+        [V("E", "k"), "0 J"],
+        [V("E", "m") + " = " + V("E", "p") + " + " + V("E", "k"), s3(r.ep) + " J"]
+      ]);
+    } else {
+      r = drawS();
+      roOut("s2-r", [
+        ["ばねの復元力 " + V("kx"), fN(r.k*r.x) + " N"],
+        [V("E", "p") + " = (" + V("k") + "/2)" + V("x") + "²", s3(r.ep) + " J"],
+        [V("E", "k"), "0 J"],
+        [V("E", "m") + " = " + V("E", "p") + " + " + V("E", "k"), s3(r.ep) + " J"]
+      ]);
+    }
+  }
+  function setMode(m){
+    mode = m; pressed([bG, bS], m === "g" ? bG : bS);
+    document.getElementById(idg).style.display = (m !== "g") ? "none" : ""; document.getElementById(ids).style.display = (m !== "s") ? "none" : "";
+    upd();
+  }
+  mkCtl(idg, [
+    {k:"m", label:V("m") + "（質量）", min:0.5, max:10, step:0.5, v:3, dec:1, unit:"kg"},
+    {k:"h", label:V("h") + "（物体の地面からの高さ）", min:0, max:5, step:0.1, v:2, dec:1, unit:"m"},
+    {k:"b", label:"基準線の高さ " + V("h", "0") + "（地面から）", min:0, max:5, step:0.1, v:0, dec:1, unit:"m"}
+  ], upd);
+  mkCtl(ids, [
+    {k:"k", label:V("k") + "（ばね定数）", min:100, max:1000, step:50, v:500, dec:0, unit:"N/m"},
+    {k:"x", label:V("x") + "（自然の状態からの伸び）", min:0, max:0.4, step:0.01, v:0.2, dec:2, unit:"m"}
+  ], upd);
+  bG.addEventListener("click", function(){ setMode("g"); });
+  bS.addEventListener("click", function(){ setMode("s"); });
+  document.getElementById("s2-reset").addEventListener("click", function(){
+    ctlReset(idg); ctlReset(ids); upd();
+  });
+  setMode("g");
+})();
+
+/* ---------- s03 ---------- */
+(function(){
+  var svg = document.getElementById("s3-sc"), id = "s3-c";
+  var GY = 170, R = 16, X0 = 60;
+  function vals(){
+    var m = cg(id, "m"), v = cg(id, "v"), F = cg(id, "F"), a = F/m, s = v*v/(2*a);
+    return {m:m, v:v, F:F, a:a, s:s, W:F*s, Ek:0.5*m*v*v};
+  }
+  function draw(f){
+    var q = vals(), tau = (f === null ? 0 : f);
+    var ppm = Math.min(Math.max(16, 110/q.s), 450/q.s), travel = q.s*ppm;
+    var pos = X0 + travel*(1 - (1 - tau)*(1 - tau)), vn = q.v*(1 - tau), xe = X0 + travel;
+    clear(svg);
+    groundLine(svg, 30, 650, GY);
+    /* 出発点・停止点（破線の円）と見出し */
+    [X0, xe].forEach(function(cx){ E("circle", {cx:cx, cy:GY - R, r:R, style:"fill:none; stroke:var(--muted); stroke-width:1.4; stroke-dasharray:4 3"}, svg); });
+    txt(svg, X0, 188, "出発点", {anchor:"middle", cls:"small"});
+    L(svg, xe, 188, "v = 0", {anchor:"middle", cls:"small"});
+    /* 球 */
+    E("circle", {cx:pos, cy:GY - R, r:R, "class":"bodyfill"}, svg);
+    /* 速度（緑）：長さは現在の速さに比例（5 px per m/s） */
+    if (vn > 0.05){
+      arrow(svg, pos, 100, pos + 14 + 6*vn, 100, "s-acc", 3);
+      L(svg, pos, 82, "v = " + fm(vn, 1) + " `m/s`", {cls:"t-acc halo"});
+    } else L(svg, pos, 82, "v = 0", {cls:"t-acc halo"});
+    /* 加える力 F（赤）：向きは左。長さは目安 */
+    var lf = Math.max(14, Math.min(16 + q.F, 0.4*travel));
+    arrow(svg, pos + R + lf, GY - R, pos + R, GY - R, "s-applied", 3.2);
+    L(svg, pos + R + lf + 9, GY - R, "F", {anchor:"start", cls:"t-applied halo"});
+    /* 距離 s の寸法 */
+    var y = 204;
+    E("line", {x1:X0, y1:y, x2:xe, y2:y, "class":"dim"}, svg);
+    E("line", {x1:X0, y1:y - 4, x2:X0, y2:y + 4, "class":"dim"}, svg); E("line", {x1:xe, y1:y - 4, x2:xe, y2:y + 4, "class":"dim"}, svg);
+    L(svg, (X0 + xe)/2, y + 16, "距離 s = " + s3(q.s) + " `m`", {anchor:"middle"});
+    /* 目盛り棒：長さ n [m]（160 px 以内で最大の 1, 2, 5 × 10^k） */
+    var n = 1, best = 0, p, c;
+    for (p = -4; p <= 2; p++) [1, 2, 5].forEach(function(u){ c = u*Math.pow(10, p); if (c*ppm <= 160 && c > best) best = c; });
+    n = best; var yb = 252;
+    E("line", {x1:X0, y1:yb, x2:X0 + n*ppm, y2:yb, style:"stroke:var(--ink); stroke-width:2.5"}, svg);
+    E("line", {x1:X0, y1:yb - 4, x2:X0, y2:yb + 4, "class":"dim"}, svg); E("line", {x1:X0 + n*ppm, y1:yb - 4, x2:X0 + n*ppm, y2:yb + 4, "class":"dim"}, svg);
+    txt(svg, X0 + n*ppm + 10, yb, "目盛り棒の長さ " + s3(n) + " m", {cls:"small"});
+  }
+  var show = player("s3-play", 2.5, draw);
+  function upd(){
+    show();
+    var q = vals();
+    roOut("s3-r", [
+      ["加速度の大きさ " + V("a") + " = " + V("F") + "/" + V("m"), s3(q.a) + " m/s²"],
+      ["止まるまでの距離 " + V("s") + " = " + V("v") + "²/(2" + V("a") + ")", s3(q.s) + " m"],
+      ["仕事 " + V("W") + " = " + V("Fs"), s3(q.W) + " J"],
+      [V("mv") + "²/2", s3(q.Ek) + " J"]
+    ]);
+  }
+  mkCtl(id, [
+    {k:"m", label:V("m") + "（質量）", min:0.5, max:10, step:0.5, v:2, dec:1, unit:"kg"},
+    {k:"v", label:V("v") + "（初速度）", min:1, max:15, step:0.5, v:6, dec:1, unit:"m/s"},
+    {k:"F", label:V("F") + "（運動と逆向きの力）", min:2, max:50, step:1, v:12, dec:0, unit:"N"}
+  ], upd);
+  document.getElementById("s3-reset").addEventListener("click", function(){ ctlReset(id); upd(); });
+  document.getElementById("s3-f2").addEventListener("click", function(){
+    cp(id, "F", Math.min(50, 2*cg(id, "F"))); ctlSync(id); upd();
+    document.getElementById("s3-play").click();
+  });
+  upd();
+})();
+/* ===== partB.js (X=B): s04 例題9.6・9.7 / s05 回転運動エネルギー・例題9.9 / s06 例題9.8・9.12 ===== */
+
+/* ---------- s04a: 例題9.6 自動車 ---------- */
+(function(){
+  var svg = document.getElementById("s4a-sc"), id = "s4a-c", VMAX = 150/3.6;
+  function upd(){
+    var vk = cg(id, "v"), m = cg(id, "m"), v = vk/3.6, Ek = 0.5*m*v*v, Emax = 0.5*m*VMAX*VMAX;
+    clear(svg);
+    groundLine(svg, 20, 420, 235, false);
+    E("rect", {x:50, y:150, width:200, height:55, rx:10, "class":"bodyfill"}, svg);
+    E("path", {d:"M95,150 L115,118 L190,118 L215,150 Z", "class":"bodyfill"}, svg);
+    [95, 205].forEach(function(cx){ E("circle", {cx:cx, cy:213, r:22, style:"fill:var(--ink)"}, svg); E("circle", {cx:cx, cy:213, r:8, style:"fill:var(--paper)"}, svg); });
+    L(svg, 150, 183, "m` = " + fm(m, 0) + " kg`", {anchor:"middle"});
+    if (v > 0.05){
+      arrow(svg, 258, 178, 258 + v*3, 178, "s-acc", 3);
+      L(svg, 258, 150, "v` = " + fm(v, 1) + " m/s`", {cls:"t-acc halo"});
+    } else L(svg, 258, 150, "v` = 0`", {cls:"t-acc halo"});
+    txt(svg, 450, 34, "運動エネルギー", {cls:"small"});
+    energyBars(svg, {id:"s4a", x:450, y:250, w:200, h:170, Emax:Emax, ep:0, ek:Ek, ekr:0});
+    L(svg, 450, 286, "E_p` = 0（水平な道路を基準にとる）`", {cls:"small"});
+    roOut("s4a-r", [[V("v") + "（秒速）", fm(v, 1) + " m/s"], [V("E", "k"), fm(Ek, 0) + " J"], [V("E", "k") + "（kJ）", s3(Ek/1000) + " kJ"]]);
+  }
+  mkCtl(id, [
+    {k:"v", label:V("v") + "（時速）", min:0, max:150, step:1, v:72, dec:0, unit:"km/h"},
+    {k:"m", label:V("m") + "（質量）", min:200, max:2000, step:50, v:1200, dec:0, unit:"kg"}
+  ], upd);
+  document.getElementById("s4a-ex").addEventListener("click", function(){ ctlReset(id); upd(); });
+  upd();
+})();
+
+/* ---------- s04b: 例題9.7 くい打ち（独自数値） ---------- */
+(function(){
+  var svg = document.getElementById("s4b-sc"), esv = document.getElementById("s4b-eb"), id = "s4b-c", mP = 100, show;
+  var YG = 380, Y0 = 280, PH = 50, PS = 400, T1 = 0.6;
+  function calc(){
+    var M = cg(id, "M"), h = cg(id, "h"), s = cg(id, "s"), mt = M + mP, v0 = Math.sqrt(2*G*h), v = M*v0/mt, a = v*v/(2*s), F = mt*a, W = mt*G;
+    return {M:M, h:h, s:s, mt:mt, v0:v0, v:v, a:a, F:F, W:W, R:F + W, Ei:M*G*h, Ef:0.5*mt*v*v};
+  }
+  function scene(c, f){
+    clear(svg);
+    var defs = E("defs", {}, svg), cpth = E("clipPath", {id:"s4b-clip"}, defs); E("rect", {x:0, y:0, width:420, height:450}, cpth);
+    var g = E("g", {"clip-path":"url(#s4b-clip)"}, svg);
+    var hy = c.h*PH, sy = c.s*PS, yP = Y0, yR;
+    if (f === null) yR = Y0 - hy;
+    else if (f < T1){ var u = f/T1; yR = Y0 - hy*(1 - u*u); }
+    else { var w = (f - T1)/(1 - T1); yP = Y0 + sy*(1 - (1 - w)*(1 - w)); yR = yP; }
+    E("rect", {x:20, y:YG, width:380, height:70, style:"fill:var(--line2)"}, g);
+    groundLine(g, 20, 400, YG, true);
+    E("rect", {x:180, y:yP, width:40, height:160, "class":"body2"}, g);
+    E("rect", {x:155, y:yR - 36, width:90, height:36, "class":"body3"}, g);
+    L(g, 200, yR - 18, "M", {anchor:"middle"});
+    L(g, 228, yP + 40, "くい m", {});
+    /* h と s の寸法 */
+    dot(g, 245, Y0 - hy, 290, Y0 - hy); dot(g, 220, Y0, 290, Y0);
+    E("line", {x1:290, y1:Y0 - hy, x2:290, y2:Y0, "class":"dim"}, g);
+    E("line", {x1:285, y1:Y0 - hy, x2:295, y2:Y0 - hy, "class":"dim"}, g); E("line", {x1:285, y1:Y0, x2:295, y2:Y0, "class":"dim"}, g);
+    L(g, 300, Y0 - hy/2, "h", {});
+    dot(g, 125, Y0 + sy, 180, Y0 + sy); dot(g, 125, Y0, 180, Y0);
+    E("line", {x1:125, y1:Y0, x2:125, y2:Y0 + sy, "class":"dim"}, g);
+    E("line", {x1:120, y1:Y0, x2:130, y2:Y0, "class":"dim"}, g); E("line", {x1:120, y1:Y0 + sy, x2:130, y2:Y0 + sy, "class":"dim"}, g);
+    L(g, 115, Y0 + sy/2, "s", {anchor:"end"});
+    /* 右：食い込む間の力 */
+    var sc = 120/c.R, bx = 500, by = 228, LR = c.R*sc, Wp = c.W*sc, LF = c.F*sc;
+    L(svg, 440, 40, "食い込む間に M+m が受ける力", {cls:"small"});
+    E("rect", {x:bx, y:by, width:90, height:44, "class":"body3"}, svg);
+    L(svg, bx + 45, by + 22, "M+m", {anchor:"middle"});
+    arrow(svg, 520, 272 + LR, 520, 272, "s-normal", 3.2);
+    L(svg, 510, 272 + LR/2, "R", {anchor:"end", cls:"t-normal halo"});
+    arrow(svg, 566, 272, 566, 272 + Wp, "s-weight", 3.2);
+    L(svg, 574, 272 + Wp + 14, "(M+m)g", {cls:"t-weight halo"});
+    arrow(svg, 628, 250, 628, 250 - LF, "s-applied", 3.2);
+    L(svg, 638, 250 - LF/2, "F", {cls:"t-applied halo"});
+    E("line", {x1:440, y1:430, x2:490, y2:430, style:"stroke:var(--ink); stroke-width:2"}, svg);
+    E("line", {x1:440, y1:425, x2:440, y2:435, style:"stroke:var(--ink); stroke-width:1.5"}, svg); E("line", {x1:490, y1:425, x2:490, y2:435, style:"stroke:var(--ink); stroke-width:1.5"}, svg);
+    txt(svg, 498, 430, "縮尺：この長さ = " + s3(50/sc) + " N", {cls:"small"});
+  }
+  function bars(c){
+    clear(esv);
+    var o = {w:170, y:165, h:105, Emax:c.Ei};
+    energyBars(esv, {id:"s4b1", x:20, y:o.y, w:o.w, h:o.h, Emax:o.Emax, ep:c.Ei, ek:0});
+    energyBars(esv, {id:"s4b2", x:240, y:o.y, w:o.w, h:o.h, Emax:o.Emax, ep:0, ek:c.Ei});
+    energyBars(esv, {id:"s4b3", x:460, y:o.y, w:o.w, h:o.h, Emax:o.Emax, ep:0, ek:c.Ef});
+    txt(esv, 105, 205, "① 落とす前（高さ h）", {anchor:"middle"}); txt(esv, 325, 205, "② 衝突の直前", {anchor:"middle"}); txt(esv, 545, 205, "③ 衝突の直後", {anchor:"middle"});
+    arrow(esv, 185, 125, 228, 125, "s-ink", 2); txt(esv, 206, 108, "落下", {anchor:"middle", cls:"small"});
+    arrow(esv, 405, 125, 450, 125, "s-ink", 2); txt(esv, 427, 108, "衝突", {anchor:"middle", cls:"small"});
+  }
+  function upd(){
+    var c = calc();
+    show();
+    bars(c);
+    roOut("s4b-r", [
+      [V("v", "0") + "（衝突の直前）", fm(c.v0, 2) + " m/s"], [V("v") + "（衝突の直後）", fm(c.v, 2) + " m/s"], [V("a") + "（減速）", s3(c.a) + " m/s²"],
+      [V("F"), fm(c.F, 0) + " N（" + fm(c.F/1000, 1) + " kN）"], ["(" + V("M") + " + " + V("m") + ")" + V("g"), fm(c.W/1000, 2) + " kN"], [V("R"), fm(c.R, 0) + " N（" + fm(c.R/1000, 1) + " kN）"],
+      [V("Mgh") + "（落下の前）", fm(c.Ei, 0) + " J"], ["(" + V("M") + " + " + V("m") + ")" + V("v") + "²/2（衝突の直後）", fm(c.Ef, 0) + " J"]
+    ]);
+    document.getElementById("s4b-steps").innerHTML =
+      '<div class="st"><b class="n">①</b>' + V("v", "0") + ' = √(2' + V("gh") + ') = √(2 × 9.80 × ' + fm(c.h, 2) + ') = <b>' + fm(c.v0, 3) + ' m/s</b></div>' +
+      '<div class="st"><b class="n">②</b>' + V("v") + ' = ' + V("Mv", "0") + '/(' + V("M") + ' + ' + V("m") + ') = ' + fm(c.M, 0) + ' × ' + fm(c.v0, 3) + '/' + fm(c.mt, 0) + ' = <b>' + fm(c.v, 3) + ' m/s</b></div>' +
+      '<div class="st"><b class="n">③</b>' + V("a") + ' = ' + V("v") + '²/(2' + V("s") + ') = ' + fm(c.v, 3) + '²/(2 × ' + fm(c.s, 3) + ') = <b>' + fm(c.a, 3) + ' m/s²</b>（減速。0 − ' + V("v") + '² = 2' + V("as") + ' の ' + V("a") + ' は負）</div>' +
+      '<div class="st"><b class="n">④</b>' + V("F") + ' = (' + V("M") + ' + ' + V("m") + ')' + V("a") + ' = ' + fm(c.mt, 0) + ' × ' + fm(c.a, 3) + ' = <b>' + fm(c.F, 0) + ' N</b>、' + V("R") + ' = ' + V("F") + ' + (' + V("M") + ' + ' + V("m") + ')' + V("g") + ' = ' + fm(c.F, 0) + ' + ' + fm(c.W, 0) + ' = <b>' + fm(c.R, 0) + ' N</b></div>' +
+      '<div class="st"><b class="n">⑤</b>衝突の前後の運動エネルギー：' + fm(c.Ei, 0) + ' J → ' + fm(c.Ef, 0) + ' J（' + V("M") + '/(' + V("M") + ' + ' + V("m") + ') = ' + fm(c.M/c.mt, 3) + ' 倍）。保存されない。</div>';
+  }
+  mkCtl(id, [
+    {k:"M", label:V("M") + "（おもりの質量）", min:100, max:500, step:10, v:300, dec:0, unit:"kg"},
+    {k:"h", label:V("h") + "（落とす高さ）", min:0.5, max:3.0, step:0.1, v:1.5, dec:2, unit:"m"},
+    {k:"s", label:V("s") + "（食い込み）", min:0.02, max:0.20, step:0.005, v:0.05, dec:3, unit:"m"}
+  ], upd);
+  show = player("s4b-play", 2.8, function(f){ scene(calc(), f); });
+  document.getElementById("s4b-ex").addEventListener("click", function(){ ctlReset("s4b-c"); upd(); });
+  upd();
+})();
+
+/* ---------- s05a: 図9.11 微小要素 ---------- */
+(function(){
+  var svg = document.getElementById("s5a-sc"), id = "s5a-c", DM = 0.010;
+  function upd(){
+    var r = cg(id, "r"), w = cg(id, "w"), v = r*w, dE = 0.5*DM*v*v;
+    clear(svg);
+    var cx = 280, cy = 175, RD = 140, rp = r*250, ph = 25, p = polar(cx, cy, rp, ph);
+    E("circle", {cx:cx, cy:cy, r:RD, "class":"bodyfill"}, svg);
+    E("circle", {cx:cx, cy:cy, r:rp, style:"fill:none; stroke:var(--muted); stroke-width:1; stroke-dasharray:4 4"}, svg);
+    E("line", {x1:cx, y1:cy, x2:p[0], y2:p[1], "class":"thin"}, svg);
+    hub(svg, cx, cy);
+    arcArrow(svg, cx, cy, 30, 210, 330, "s-ink", 2.2);
+    L(svg, cx, cy + 50, "ω", {anchor:"middle"});
+    L(svg, cx - 14, cy - 18, "O", {anchor:"end"});
+    var mx = (cx + p[0])/2 + 12*0.42, my = (cy + p[1])/2 + 12*0.9;
+    L(svg, mx, my, "r", {cls:"halo"});
+    E("rect", {x:p[0] - 6, y:p[1] - 6, width:12, height:12, style:"fill:var(--accent); stroke:var(--ink); stroke-width:1.2"}, svg);
+    L(svg, p[0] + 11, p[1] + 5, "dm", {cls:"halo"});
+    var t = [-Math.sin(ph*D2R), -Math.cos(ph*D2R)], Lv = v*4.5, o0 = 8;
+    arrow(svg, p[0] + t[0]*o0, p[1] + t[1]*o0, p[0] + t[0]*(o0 + Lv), p[1] + t[1]*(o0 + Lv), "s-acc", 3);
+    L(svg, p[0] + t[0]*(Lv + o0 + 12) + 6, p[1] + t[1]*(Lv + o0 + 12) - 2, "v` = `rω", {cls:"t-acc halo"});
+    roOut("s5a-r", [[V("r"), fm(r, 2) + " m"], [V("ω"), fm(w, 0) + " rad/s"], [V("v") + " = " + V("rω"), fm(v, 2) + " m/s"], [V("dE", "k") + " = " + V("dm") + V("v") + "²/2", s3(dE) + " J"]]);
+  }
+  mkCtl(id, [
+    {k:"r", label:V("r") + "（軸からの距離）", min:0.05, max:0.50, step:0.01, v:0.30, dec:2, unit:"m"},
+    {k:"w", label:V("ω") + "（角速度）", min:5, max:50, step:1, v:20, dec:0, unit:"rad/s"}
+  ], upd);
+  document.getElementById("s5a-ex").addEventListener("click", function(){ ctlReset(id); upd(); });
+  upd();
+})();
+
+/* ---------- s05b・s05c: 回転体の運動エネルギー ---------- */
+function s05_wheelLab(P, specs, Efix){
+  var svg = document.getElementById(P + "-sc"), id = P + "-c", ang = 0, spinning = false;
+  function calc(){ var m = cg(id, "m"), k = cg(id, "k"), n = cg(id, "n"), I = m*k*k, w = 2*Math.PI*n/60; return {m:m, k:k, n:n, I:I, w:w, E:0.5*I*w*w}; }
+  function draw(){
+    var c = calc(), cx = 170, cy = 165, RW = 125, kp = c.k*110;
+    clear(svg);
+    wheelDisc(svg, cx, cy, RW, ang);
+    E("circle", {cx:cx, cy:cy, r:kp, style:"fill:none; stroke:var(--accent); stroke-width:2.2; stroke-dasharray:6 4"}, svg);
+    var pk = polar(cx, cy, kp, -50);
+    E("line", {x1:cx, y1:cy, x2:pk[0], y2:pk[1], style:"stroke:var(--accent); stroke-width:2"}, svg);
+    hub(svg, cx, cy);
+    var lp = polar(cx, cy, kp/2 + 6, -50);
+    L(svg, lp[0] + 12, lp[1] + 10, "k", {cls:"halo", size:18});
+    arcArrow(svg, cx, cy, RW + 16, 110, 160, "s-ink", 2.4);
+    L(svg, cx - (RW + 34)*0.7, cy - (RW + 34)*0.7 + 4, "ω", {anchor:"middle"});
+    txt(svg, cx, cy + RW + 24, "k：回転半径（ばね定数ではない）", {anchor:"middle", cls:"small"});
+    txt(svg, 380, 34, "回転運動エネルギー（ハッチ）", {cls:"small"});
+    energyBars(svg, {id:P, x:390, y:250, w:240, h:170, Emax:Math.max(Efix, c.E*1.05), ep:0, ek:0, ekr:c.E});
+    var wp = Math.round(c.n/30);
+    document.getElementById(P + "-steps").innerHTML =
+      '<div class="st"><b class="n">①</b>' + V("I") + ' = ' + V("mk") + '² = ' + (c.m >= 100 ? fm(c.m, 0) : fm(c.m, 1)) + ' × ' + fm(c.k, 2) + '² = <b>' + s3(c.I) + ' kg·m²</b>（' + V("k") + ' は回転半径）</div>' +
+      '<div class="st"><b class="n">②</b>' + V("ω") + ' = 2π' + V("n") + '/60 = 2π × ' + fm(c.n, 0) + '/60 = <b>' + s3(c.w) + ' rad/s</b>' + (Math.abs(c.n/30 - wp) < 1e-9 ? '（= ' + wp + 'π）' : '') + '</div>' +
+      '<div class="st"><b class="n">③</b>' + V("E", "k") + ' = ' + V("Iω") + '²/2 = ½ × ' + fm(c.I, 2) + ' × ' + fm(c.w*c.w, 2) + ' = <b>' + fm(c.E, 0) + ' J</b> = <b>' + s3(c.E/1000) + ' kJ</b>（丸めずに計算）</div>';
+  }
+  var loop = new Loop(function(dt){ var c = calc(); ang -= Math.min(6, Math.max(0.5, c.w/10))*dt; draw(); return spinning; });
+  var sb = document.getElementById(P + "-spin");
+  sb.addEventListener("click", function(){
+    if (reduceMotion){ ang -= 0.6; draw(); return; }
+    spinning = !spinning; sb.textContent = spinning ? "止める" : "回す";
+    if (spinning) loop.start(); else loop.stop();
+  });
+  mkCtl(id, specs, draw);
+  document.getElementById(P + "-ex").addEventListener("click", function(){ ctlReset(id); draw(); });
+  draw();
+}
+s05_wheelLab("s5b", [
+  {k:"m", label:V("m") + "（質量）", min:100, max:1000, step:50, v:600, dec:0, unit:"kg"},
+  {k:"k", label:V("k") + "（回転半径）", min:0.20, max:1.00, step:0.05, v:0.60, dec:2, unit:"m"},
+  {k:"n", label:V("n") + "（回転数）", min:60, max:600, step:30, v:300, dec:0, unit:"rpm"}
+], 106592);
+s05_wheelLab("s5c", [
+  {k:"m", label:V("m") + "（質量）", min:1, max:10, step:0.5, v:4.0, dec:1, unit:"kg"},
+  {k:"k", label:V("k") + "（回転半径）", min:0.10, max:1.00, step:0.05, v:0.50, dec:2, unit:"m"},
+  {k:"n", label:V("n") + "（回転数）", min:60, max:3000, step:60, v:600, dec:0, unit:"rpm"}
+], 7896*1.0);
+
+/* ---------- s06a: 例題9.8 斜面を転がる球 ---------- */
+(function(){
+  var svg = document.getElementById("s6a-sc"), id = "s6a-c", show;
+  var P0 = {x:90, y:370}, LS = 310, RB = 16, TS = 285, DD = 185, MM = 1.0, T1 = 0;
+  function calc(){
+    var th = cg(id, "th"), h = cg(id, "h"), r = cg(id, "r"), t = th*D2R, vp = Math.sqrt(10*G*h/7);
+    return {th:th, h:h, r:r, t:t, a:5/7*G*Math.sin(t), vp:vp, wp:vp/r, vq:Math.sqrt(2*G*h), fr:2/7*Math.sin(t), mu:2/7*Math.tan(t), mgh:MM*G*h};
+  }
+  function scene(c, f){
+    clear(svg);
+    var q = f === null ? 1 : f*f, u = [Math.cos(c.t), -Math.sin(c.t)], n = [-Math.sin(c.t), -Math.cos(c.t)];
+    function pos(tt){ return {x:P0.x + tt*u[0] + RB*n[0], y:P0.y + tt*u[1] + RB*n[1]}; }
+    var top = {x:P0.x + LS*u[0], y:P0.y + LS*u[1]};
+    E("polygon", {points:P0.x + "," + P0.y + " " + top.x + "," + top.y + " " + top.x + "," + P0.y, style:"fill:var(--line2); stroke:var(--ground); stroke-width:1.6; stroke-linejoin:round"}, svg);
+    /* 角 θ */
+    var a0 = polar(P0.x, P0.y, 52, 0), a1 = polar(P0.x, P0.y, 52, c.th);
+    E("path", {d:"M" + a0[0] + "," + a0[1] + " A52,52 0 0,0 " + a1[0] + "," + a1[1], style:"fill:none; stroke:var(--ink); stroke-width:1.3"}, svg);
+    if (c.th >= 15){ var tl = polar(P0.x, P0.y, 72, c.th/2); L(svg, tl[0], tl[1], "θ", {anchor:"middle", cls:"halo"}); }
+    else L(svg, P0.x + 66, P0.y + 14, "θ", {anchor:"middle"});
+    var S = pos(TS), Ee = pos(TS - DD), cc = pos(TS - DD*q);
+    /* h の寸法（右側） */
+    var dx = S.x + 40;
+    dot(svg, S.x, S.y, dx, S.y); dot(svg, Ee.x, Ee.y, dx, Ee.y);
+    E("line", {x1:dx, y1:S.y, x2:dx, y2:Ee.y, "class":"dim"}, svg);
+    E("line", {x1:dx - 5, y1:S.y, x2:dx + 5, y2:S.y, "class":"dim"}, svg); E("line", {x1:dx - 5, y1:Ee.y, x2:dx + 5, y2:Ee.y, "class":"dim"}, svg);
+    L(svg, dx + 9, (S.y + Ee.y)/2, "h", {});
+    /* 出発点の破線 */
+    E("circle", {cx:S.x, cy:S.y, r:RB, style:"fill:none; stroke:var(--muted); stroke-width:1.2; stroke-dasharray:4 3"}, svg);
+    /* 球 */
+    E("circle", {cx:cc.x, cy:cc.y, r:RB, "class":"body2"}, svg);
+    var sp = polar(cc.x, cc.y, RB - 3, 90 + DD*q/RB/D2R);
+    E("line", {x1:cc.x, y1:cc.y, x2:sp[0], y2:sp[1], style:"stroke:var(--accent); stroke-width:2.4; stroke-linecap:round"}, svg);
+    /* 力 */
+    var kF = 80;
+    arrow(svg, cc.x, cc.y, cc.x, cc.y + kF, "s-weight", 2.6);
+    L(svg, cc.x + 9, cc.y + kF - 2, "mg", {cls:"t-weight halo"});
+    var Ln = kF*Math.cos(c.t), nt = {x:cc.x + n[0]*Ln, y:cc.y + n[1]*Ln};
+    arrow(svg, cc.x, cc.y, nt.x, nt.y, "s-normal", 2.6);
+    L(svg, nt.x - 6, nt.y - 8, "mg `cos`θ", {anchor:"end", cls:"t-normal halo"});
+    var Lf = kF*c.fr, st = {x:cc.x - (RB + 5)*n[0], y:cc.y - (RB + 5)*n[1]};
+    if (Lf >= 5) arrow(svg, st.x, st.y, st.x + u[0]*Lf, st.y + u[1]*Lf, "s-fric", 2.6);
+    L(svg, st.x + u[0]*(Math.max(Lf, 5) + 12) - n[0]*9, st.y + u[1]*(Math.max(Lf, 5) + 12) - n[1]*9, "f", {anchor:"middle", cls:"t-fric halo"});
+    /* 棒 */
+    var ep = c.mgh*(1 - q);
+    L(svg, 450, 30, "滑らず転がる球", {});
+    energyBars(svg, {id:"s6a1", x:450, y:165, w:210, h:95, Emax:c.mgh, ep:ep, ek:5/7*c.mgh*q, ekr:2/7*c.mgh*q});
+    L(svg, 450, 208, "摩擦なしで滑る質点", {});
+    energyBars(svg, {id:"s6a2", x:450, y:345, w:210, h:95, Emax:c.mgh, ep:ep, ek:c.mgh*q, ekr:0});
+    L(svg, 450, 404, "m` = 1.00 kg とした値`", {cls:"small"});
+  }
+  function upd(){
+    var c = calc(); show();
+    roOut("s6a-r", [
+      [V("a"), s3(c.a) + " m/s²"], [V("v′") + "（球）", s3(c.vp) + " m/s"], [V("ω′"), s3(c.wp) + " rad/s"], [V("v") + "（滑る質点）= √(2" + V("gh") + ")", s3(c.vq) + " m/s"],
+      [V("f") + "/" + V("mg"), s3(c.fr)], [V("μ", "0") + " ≥ (2/7)tan" + V("θ"), s3(c.mu)], ["回転分の割合", "2/7 = " + fm(2/7, 3)], ["比 " + V("v′") + "/" + V("v"), s3(Math.sqrt(5/7))]
+    ]);
+    document.getElementById("s6a-steps").innerHTML =
+      '<div class="st"><b class="n">①</b>' + V("a") + ' = (5/7)' + V("g") + ' sin' + V("θ") + ' = (5/7) × 9.80 × sin' + fm(c.th, 0) + '° = <b>' + s3(c.a) + ' m/s²</b>、' + V("f") + ' = (2/7)' + V("mg") + ' sin' + V("θ") + '（' + V("f") + '/' + V("mg") + ' = <b>' + s3(c.fr) + '</b>）</div>' +
+      '<div class="st"><b class="n">②</b>' + V("v′") + ' = √(10' + V("gh") + '/7) = √(10 × 9.80 × ' + fm(c.h, 2) + '/7) = <b>' + s3(c.vp) + ' m/s</b>、' + V("ω′") + ' = ' + V("v′") + '/' + V("r") + ' = ' + s3(c.vp) + '/' + fm(c.r, 3) + ' = <b>' + s3(c.wp) + ' rad/s</b></div>' +
+      '<div class="st"><b class="n">③</b>' + V("μ", "0") + ' ≥ (2/7)tan' + V("θ") + ' = (2/7) × tan' + fm(c.th, 0) + '° = <b>' + s3(c.mu) + '</b></div>' +
+      '<div class="st"><b class="n">④</b>摩擦なしの質点：' + V("v") + ' = √(2' + V("gh") + ') = <b>' + s3(c.vq) + ' m/s</b>。球の ' + V("E", "k") + ' = ' + fm(c.mgh, 2) + ' J のうち回転分は 2/7 = ' + fm(2/7*c.mgh, 2) + ' J、並進分は ' + fm(5/7*c.mgh, 2) + ' J。</div>';
+  }
+  mkCtl(id, [
+    {k:"th", label:V("θ") + "（斜面の傾き）", min:5, max:45, step:5, v:30, dec:0, unit:"°"},
+    {k:"h", label:V("h") + "（落ちる高さ）", min:0.1, max:2.0, step:0.05, v:0.70, dec:2, unit:"m"},
+    {k:"r", label:V("r") + "（球の半径）", min:0.02, max:0.10, step:0.005, v:0.050, dec:3, unit:"m"}
+  ], upd);
+  show = player("s6a-play", 2.4, function(f){ scene(calc(), f); });
+  document.getElementById("s6a-ex").addEventListener("click", function(){ ctlReset(id); upd(); });
+  upd();
+})();
+
+/* ---------- s06b: 例題9.12 電車（独自数値） ---------- */
+(function(){
+  var svg = document.getElementById("s6b-sc"), id = "s6b-c", show, PXM = 65, GY = 255;
+  function calc(){
+    var m0 = cg(id, "m0"), m1 = cg(id, "m1"), R = cg(id, "R"), k = cg(id, "k"), v = cg(id, "v");
+    var Et = m0*v*v/2, Er = 4*m1*k*k*v*v/(2*R*R);
+    return {m0:m0, m1:m1, R:R, k:k, v:v, Et:Et, Er:Er, E:Et + Er};
+  }
+  function scene(c, f){
+    clear(svg);
+    var dx = f === null ? 0 : 60*f, Rp = c.R*PXM, kp = c.k*PXM;
+    groundLine(svg, 20, 420, GY, false);
+    var bx = 30 + dx;
+    E("rect", {x:bx, y:100, width:330, height:90, rx:8, "class":"bodyfill"}, svg);
+    for (var i = 0; i < 5; i++) E("rect", {x:bx + 20 + i*62, y:115, width:42, height:34, rx:3, style:"fill:var(--body2); stroke:var(--ink); stroke-width:1"}, svg);
+    L(svg, bx + 165, 170, "m_0", {anchor:"middle"});
+    [60, 140, 220, 300].forEach(function(xo, j){
+      var cx = bx + xo, cy = GY - Rp;
+      E("line", {x1:cx, y1:cy, x2:cx, y2:190, style:"stroke:var(--ink); stroke-width:3"}, svg);
+      wheelDisc(svg, cx, cy, Rp, -dx/Rp);
+      E("circle", {cx:cx, cy:cy, r:kp, style:"fill:none; stroke:var(--accent); stroke-width:2; stroke-dasharray:5 3"}, svg);
+      hub(svg, cx, cy);
+    });
+    var cx1 = bx + 60, cy1 = GY - Rp, pr = polar(cx1, cy1, Rp, 200), pk = polar(cx1, cy1, kp, -30);
+    E("line", {x1:cx1, y1:cy1, x2:pr[0], y2:pr[1], style:"stroke:var(--ink); stroke-width:1.6"}, svg);
+    L(svg, pr[0] - 6, pr[1] - 8, "R", {anchor:"end", cls:"halo"});
+    E("line", {x1:cx1, y1:cy1, x2:pk[0], y2:pk[1], style:"stroke:var(--accent); stroke-width:2"}, svg);
+    L(svg, pk[0] + 4, pk[1] + 14, "k", {cls:"halo"});
+    txt(svg, 30, 300, "R：車輪の半径　k：回転半径（ばね定数ではない）", {cls:"small"});
+    var vx = 30 + 330 + dx + 8;
+    arrow(svg, vx, 145, vx + c.v*2, 145, "s-acc", 3);
+    L(svg, vx, 125, "v", {cls:"t-acc halo"});
+    txt(svg, 430, 30, "全運動エネルギー（積み上げ）", {cls:"small"});
+    energyBars(svg, {id:"s6b", x:430, y:250, w:240, h:170, Emax:c.E*1.05, ep:0, ek:c.Et, ekr:c.Er});
+  }
+  function upd(){
+    if (cg(id, "k") > cg(id, "R")){ cp(id, "k", cg(id, "R")); ctlSync(id); }
+    var c = calc(); show();
+    roOut("s6b-r", [["並進 " + V("m", "0") + V("v") + "²/2", s3(c.Et/1000) + " kJ"], ["回転（車輪 4 個）", s3(c.Er/1000) + " kJ"], ["全 " + V("E", "k"), s3(c.E/1000) + " kJ"], ["回転分の割合", fm(100*c.Er/c.E, 2) + " %"]]);
+    document.getElementById("s6b-steps").innerHTML =
+      '<div class="st"><b class="n">①</b>並進：' + V("m", "0") + V("v") + '²/2 = ' + fm(c.m0, 0) + ' × ' + fm(c.v, 1) + '²/2 = <b>' + fm(c.Et, 0) + ' J</b></div>' +
+      '<div class="st"><b class="n">②</b>回転（4 個）：4' + V("m", "1") + V("k") + '²' + V("v") + '²/(2' + V("R") + '²) = 4 × ' + fm(c.m1, 0) + ' × ' + fm(c.k, 2) + '² × ' + fm(c.v, 1) + '²/(2 × ' + fm(c.R, 2) + '²) = <b>' + fm(c.Er, 0) + ' J</b></div>' +
+      '<div class="st"><b class="n">③</b>全 ' + V("E", "k") + ' = ' + fm(c.Et, 0) + ' + ' + fm(c.Er, 0) + ' = <b>' + fm(c.E, 0) + ' J</b> = <b>' + s3(c.E/1000) + ' kJ</b></div>';
+  }
+  mkCtl(id, [
+    {k:"m0", label:V("m", "0") + "（全質量）", min:5000, max:20000, step:500, v:10000, dec:0, unit:"kg"},
+    {k:"m1", label:V("m", "1") + "（車輪 1 個）", min:100, max:400, step:10, v:200, dec:0, unit:"kg"},
+    {k:"R", label:V("R") + "（車輪の半径）", min:0.30, max:0.60, step:0.01, v:0.45, dec:2, unit:"m"},
+    {k:"k", label:V("k") + "（回転半径）", min:0.20, max:0.50, step:0.01, v:0.40, dec:2, unit:"m"},
+    {k:"v", label:V("v") + "（速さ）", min:2, max:30, step:0.5, v:10, dec:1, unit:"m/s"}
+  ], upd);
+  show = player("s6b-play", 2.4, function(f){ scene(calc(), f); });
+  document.getElementById("s6b-ex").addEventListener("click", function(){ ctlReset(id); upd(); });
+  upd();
+})();
+/* ===== partC.js: s07〜s09（機械的エネルギー保存の法則、例題9.10、例題9.11） ===== */
+
+/* ---------- s07: 機械的エネルギー保存の法則（図9.13）とばね ---------- */
+var s7_mode = "fall", s7_pos = "A";
+function s7_params(){
+  if (s7_mode === "fall") return {m:cg("s7-c", "m"), h:cg("s7-c", "h"), hA:cg("s7-c", "hA"), hB:cg("s7-c", "hB")};
+  return {m:cg("s7-cs", "m"), k:cg("s7-cs", "k"), A:cg("s7-cs", "A"), xA:cg("s7-cs", "xA"), xB:cg("s7-cs", "xB")};
+}
+/* u = 高さ（落下）／自然の位置からの伸び（ばね）。f = null は止めた状態、0〜1 は再生中 */
+function s7_U(p, f){
+  if (f === null){
+    if (s7_mode === "fall") return s7_pos === "O" ? p.h : (s7_pos === "A" ? p.hA : p.hB);
+    return s7_pos === "O" ? p.A : (s7_pos === "A" ? p.xA : p.xB);
+  }
+  return s7_mode === "fall" ? p.h*(1 - f*f) : p.A*Math.cos(f*Math.PI/2);
+}
+function s7_state(p, u){
+  var ep, ek, e0;
+  if (s7_mode === "fall"){ ep = p.m*G*u; ek = p.m*G*(p.h - u); e0 = p.m*G*p.h; }
+  else { ep = 0.5*p.k*u*u; ek = 0.5*p.k*(p.A*p.A - u*u); e0 = 0.5*p.k*p.A*p.A; }
+  if (ek < 0) ek = 0;
+  return {ep:ep, ek:ek, e0:e0, v:Math.sqrt(2*ek/p.m)};
+}
+function s7_fig(svg, p, u, s){
+  clear(svg);
+  var y0 = 312, i;
+  if (s7_mode === "fall"){
+    var sc = 230/p.h, bx = 180;
+    var ly = function(y){ return y0 - sc*y; };
+    groundLine(svg, 120, 240, y0 + 12);
+    dot(svg, 130, y0, 230, y0);
+    txt(svg, 124, y0, "基準面（高さ 0）", {anchor:"end", cls:"small"});
+    dot(svg, 130, ly(p.h), 230, ly(p.h));
+    L(svg, 124, ly(p.h), "O  h = " + fm(p.h, 1) + " `m`", {anchor:"end"});
+    var rl = [{t:"A", n:"A", hv:p.hA}, {t:"B", n:"B", hv:p.hB}];
+    rl.forEach(function(r){ r.y = ly(r.hv); dot(svg, 130, r.y, 230, r.y); });
+    rl.sort(function(a, b){ return a.y - b.y; });
+    var ys = [rl[0].y, rl[1].y]; if (ys[1] - ys[0] < 16) ys[1] = ys[0] + 16;
+    rl.forEach(function(r, k){ L(svg, 248, ys[k], r.t + "  h_" + r.n + " = " + fm(r.hv, 1) + " `m`"); });
+    E("circle", {cx:bx, cy:ly(u), r:12, "class":"bodyfill"}, svg);
+    var len = Math.min(2.2*s.v, 44);
+    if (len >= 2.5){ arrow(svg, 372, ly(u), 372, ly(u) + len, "s-acc", 2.6); L(svg, 382, ly(u) + len/2, "v", {cls:"t-acc"}); }
+  } else {
+    var sx = 350, X0 = 220, xw = 60, bw = 54;
+    var xl = X0 + sx*u, yb = 272;
+    E("line", {x1:xw, y1:262, x2:xw, y2:y0, style:"stroke:var(--ink); stroke-width:3"}, svg);
+    for (i = 0; i < 5; i++) E("line", {x1:xw, y1:268 + i*10, x2:xw - 7, y2:275 + i*10, "class":"hatch"}, svg);
+    groundLine(svg, 50, 430, y0, false);
+    var d = "M" + xw + ",292 L" + (xw + 10) + ",292", n = 10, x1 = xw + 10, x2 = xl - 10;
+    for (i = 0; i < n; i++){ var xa = x1 + (x2 - x1)*(i + 0.5)/n; d += " L" + xa + "," + (i % 2 ? 304 : 280); }
+    d += " L" + x2 + ",292 L" + xl + ",292";
+    E("path", {d:d, style:"fill:none; stroke:var(--ink); stroke-width:1.8; stroke-linejoin:round"}, svg);
+    E("rect", {x:xl, y:yb, width:bw, height:y0 - yb, "class":"body2"}, svg);
+    var tx = xl + bw/2, len2 = Math.min(3*s.v, 60);
+    if (len2 >= 2.5){ arrow(svg, tx, 256, tx - len2, 256, "s-acc", 2.6); L(svg, tx - len2/2, 242, "v", {anchor:"middle", cls:"t-acc"}); }
+    /* 目盛りと印：x = 0（自然の位置）は左、A・B は x の小さい方を内側の行に */
+    function tickAt(xv, ytxt){ var X = X0 + sx*xv; E("line", {x1:X, y1:y0, x2:X, y2:ytxt - 8, "class":"dim"}, svg); return X; }
+    var X00 = tickAt(0, 340);
+    L(svg, X00 - 6, 340, "x = 0（自然の位置）", {anchor:"end", cls:"small"});
+    var mk = [{n:"A", xv:p.xA}, {n:"B", xv:p.xB}].sort(function(a, b){ return a.xv - b.xv; });
+    var XA1 = tickAt(mk[0].xv, 354); L(svg, XA1 - 6, 354, mk[0].n + "  x_" + mk[0].n + " = " + fm(mk[0].xv, 2) + " `m`", {anchor:"end", cls:"small"});
+    var XB1 = tickAt(mk[1].xv, 368); L(svg, XB1 + 6, 368, mk[1].n + "  x_" + mk[1].n + " = " + fm(mk[1].xv, 2) + " `m`", {anchor:"start", cls:"small"});
+  }
+  energyBars(svg, {id:"s7", x:440, y:y0, w:215, h:230, Emax:s.e0, ep:s.ep, ek:s.ek});
+}
+function s7_tables(p){
+  var fall = s7_mode === "fall", items = [];
+  ["A", "B"].forEach(function(n){
+    var u = fall ? (n === "A" ? p.hA : p.hB) : (n === "A" ? p.xA : p.xB), s = s7_state(p, u);
+    items.push(["点 " + n + "　" + V("E", "p"), s3(s.ep) + " J"], ["点 " + n + "　" + V("E", "k"), s3(s.ek) + " J"], ["点 " + n + "　" + V("v", n), s3(s.v) + " m/s"], ["点 " + n + "　" + V("E", "m" + n) + " = " + V("E", "p") + " + " + V("E", "k"), s3(s.ep + s.ek) + " J"]);
+  });
+  var e0 = fall ? p.m*G*p.h : 0.5*p.k*p.A*p.A;
+  items.push([fall ? "出発点 O の " + V("mgh") : "出発点 O の (" + V("k") + "/2)" + V("A") + "²", s3(e0) + " J"]);
+  roOut("s7-rab", items);
+}
+(function(){
+  var svg = document.getElementById("s7-sc");
+  var btnF = document.getElementById("s7-mfall"), btnS = document.getElementById("s7-mspring");
+  var bO = document.getElementById("s7-pO"), bA = document.getElementById("s7-pA"), bB = document.getElementById("s7-pB");
+  function draw(f){
+    var p = s7_params(), u = s7_U(p, f), s = s7_state(p, u), fall = s7_mode === "fall";
+    s7_fig(svg, p, u, s);
+    roOut("s7-r", [[fall ? "いまの高さ " + V("y") : "いまの伸び " + V("x"), fm(u, fall ? 2 : 3) + " m"], ["速さ " + V("v"), s3(s.v) + " m/s"], [V("E", "p"), s3(s.ep) + " J"], [V("E", "k"), s3(s.ek) + " J"], [V("E", "p") + " + " + V("E", "k") + " = " + V("E", "m"), s3(s.ep + s.ek) + " J"]]);
+  }
+  var show = player("s7-play", 3.2, draw);
+  function upd(){
+    if (s7_mode === "fall"){
+      var h = cg("s7-c", "h");
+      ["hA", "hB"].forEach(function(k){ var e = document.getElementById("s7-c-" + k); e.max = h; if (parseFloat(e.value) > h) e.value = h; });
+      ctlSync("s7-c");
+    } else {
+      var A = cg("s7-cs", "A");
+      ["xA", "xB"].forEach(function(k){ var e = document.getElementById("s7-cs-" + k); e.max = A; if (parseFloat(e.value) > A) e.value = A; });
+      ctlSync("s7-cs");
+    }
+    s7_tables(s7_params());
+    show();
+  }
+  mkCtl("s7-c", [
+    {k:"m", label:V("m") + "（質量）", min:0.5, max:10, step:0.5, v:2.0, dec:1, unit:"kg"},
+    {k:"h", label:V("h") + "（出発点 O の高さ）", min:1, max:20, step:0.5, v:10.0, dec:1, unit:"m"},
+    {k:"hA", label:V("h", "A") + "（点 A の高さ）", min:0, max:20, step:0.1, v:7.0, dec:1, unit:"m"},
+    {k:"hB", label:V("h", "B") + "（点 B の高さ）", min:0, max:20, step:0.1, v:3.0, dec:1, unit:"m"}
+  ], upd);
+  mkCtl("s7-cs", [
+    {k:"m", label:V("m") + "（質量）", min:0.5, max:10, step:0.5, v:2.0, dec:1, unit:"kg"},
+    {k:"k", label:V("k") + "（ばね定数）", min:100, max:1000, step:50, v:500, dec:0, unit:"N/m"},
+    {k:"A", label:V("A") + "（出発点 O での伸び）", min:0.05, max:0.40, step:0.01, v:0.20, dec:2, unit:"m"},
+    {k:"xA", label:V("x", "A") + "（点 A の伸び）", min:0, max:0.40, step:0.01, v:0.15, dec:2, unit:"m"},
+    {k:"xB", label:V("x", "B") + "（点 B の伸び）", min:0, max:0.40, step:0.01, v:0.05, dec:2, unit:"m"}
+  ], upd);
+  function setMode(m){
+    s7_mode = m;
+    document.getElementById("s7-c").style.display = m === "fall" ? "" : "none";
+    document.getElementById("s7-cs").style.display = m === "fall" ? "none" : "";
+    pressed([btnF, btnS], m === "fall" ? btnF : btnS);
+    upd();
+  }
+  btnF.addEventListener("click", function(){ setMode("fall"); });
+  btnS.addEventListener("click", function(){ setMode("spring"); });
+  function setPos(n, b){ s7_pos = n; pressed([bO, bA, bB], b); show(); }
+  bO.addEventListener("click", function(){ setPos("O", bO); });
+  bA.addEventListener("click", function(){ setPos("A", bA); });
+  bB.addEventListener("click", function(){ setPos("B", bB); });
+  document.getElementById("s7-reset").addEventListener("click", function(){
+    ctlReset(s7_mode === "fall" ? "s7-c" : "s7-cs"); s7_pos = "A"; pressed([bO, bA, bB], bA); upd();
+  });
+  upd();
+})();
+
+/* ---------- s08: 例題9.10 宙返りするおもちゃ（図9.14） ---------- */
+var s8_sc = 150, s8_xb = 440, s8_y0 = 350;
+function s8_px(x){ return s8_xb + s8_sc*x; }
+function s8_py(y){ return s8_y0 - s8_sc*y; }
+/* 車の運動を計算する。長さは m。斜面（x = −2.0〜−0.4）、水平（−0.4〜0）、円（中心 (0,R)）、出口（0〜1.0）。
+   円の上で N/m = v²/R + g cosφ が負になったらレールを離れて放物運動、v = 0 になったらそこで止まる */
+function s8_sim(R, h){
+  var pts = [], t = 0, i, vb = Math.sqrt(2*G*h);
+  var Ls = Math.hypot(1.6, h), a = G*h/Ls, T1 = Math.sqrt(2*Ls/a);
+  for (i = 0; i <= 40; i++){ var tt = T1*i/40, fr = 0.5*a*tt*tt/Ls; pts.push({t:tt, x:-2.0 + 1.6*fr, y:h*(1 - fr)}); }
+  t = T1;
+  for (i = 1; i <= 8; i++) pts.push({t:t + 0.4/vb*i/8, x:-0.4 + 0.4*i/8, y:0});
+  t += 0.4/vb;
+  var phi = 0, prevV = vb, end = "pass", PHI = 2*Math.PI, dphi = 0.02;
+  while (phi < PHI - 1e-9){
+    var nphi = Math.min(phi + dphi, PHI), y = R*(1 - Math.cos(nphi)), v2 = 2*G*(h - y);
+    if (v2 <= 0){
+      var ps = Math.acos(Math.max(-1, Math.min(1, 1 - h/R)));
+      t += R*(ps - phi)/(prevV/2 + 1e-9);
+      pts.push({t:t, x:R*Math.sin(ps), y:R*(1 - Math.cos(ps))});
+      end = "stop"; break;
+    }
+    var v = Math.sqrt(v2);
+    if (v2/R + G*Math.cos(nphi) < -1e-3*G){
+      t += R*(nphi - phi)/((prevV + v)/2);
+      pts.push({t:t, x:R*Math.sin(nphi), y:y, det:true});
+      end = "detach";
+      var px = R*Math.sin(nphi), py = y, vx = v*Math.cos(nphi), vy = v*Math.sin(nphi), dt = 0.004, n = 0;
+      while (n < 800){
+        n++; vy -= G*dt; px += vx*dt; py += vy*dt; t += dt;
+        pts.push({t:t, x:px, y:py, proj:true});
+        if (py <= 0 || (n > 3 && Math.hypot(px, py - R) >= R)) break;
+      }
+      break;
+    }
+    t += R*(nphi - phi)/((prevV + v)/2);
+    pts.push({t:t, x:R*Math.sin(nphi), y:y});
+    prevV = v; phi = nphi;
+  }
+  if (end === "pass") for (i = 1; i <= 5; i++) pts.push({t:t + 0.1*i/vb, x:0.1*i, y:0});
+  if (end === "pass") t += 0.5/vb;
+  return {pts:pts, T:t, end:end};
+}
+function s8_at(S, tm){
+  var P = S.pts, n = P.length, i;
+  if (tm <= 0) return {x:P[0].x, y:P[0].y, i:0};
+  if (tm >= S.T) return {x:P[n - 1].x, y:P[n - 1].y, i:n - 1};
+  for (i = 0; i < n - 1; i++) if (P[i + 1].t >= tm) break;
+  var a = P[i], b = P[i + 1], r = b.t > a.t ? (tm - a.t)/(b.t - a.t) : 0;
+  return {x:a.x + (b.x - a.x)*r, y:a.y + (b.y - a.y)*r, i:i};
+}
+(function(){
+  var svg = document.getElementById("s8-sc"), svgE = document.getElementById("s8-eb"), id = "s8-c", S = null;
+  function params(){ return {R:cg(id, "R"), h:cg(id, "h")}; }
+  function ruler(R, h){
+    var rx = 110, i, hm = 2.5*R;
+    E("line", {x1:rx, y1:s8_py(0), x2:rx, y2:s8_py(2.0), "class":"thin"}, svg);
+    for (i = 0; i <= 4; i++) E("line", {x1:rx - 4, y1:s8_py(0.5*i), x2:rx + 4, y2:s8_py(0.5*i), "class":"thin"}, svg);
+    E("line", {x1:rx, y1:s8_py(hm), x2:s8_px(0.5), y2:s8_py(hm), style:"stroke:var(--muted); stroke-width:1.3; stroke-dasharray:6 4"}, svg);
+    dot(svg, rx, s8_py(h), s8_px(-2.0), s8_py(h));
+    var yh = s8_py(h), ym = s8_py(hm);
+    E("polygon", {points:(rx + 1) + "," + ym + " " + (rx - 10) + "," + (ym - 5.5) + " " + (rx - 10) + "," + (ym + 5.5), style:"fill:var(--paper); stroke:var(--ink); stroke-width:1.5"}, svg);
+    E("polygon", {points:(rx + 1) + "," + yh + " " + (rx - 10) + "," + (yh - 5.5) + " " + (rx - 10) + "," + (yh + 5.5), style:"fill:var(--ink); stroke:var(--ink); stroke-width:1"}, svg);
+    var lb = [{t:"h（出発点）", y:yh}, {t:"h_{min} = 5R/2", y:ym}].sort(function(a, b){ return a.y - b.y; });
+    if (lb[1].y - lb[0].y < 16) lb[1].y = lb[0].y + 16;
+    lb.forEach(function(q){ L(svg, rx - 15, q.y, q.t, {anchor:"end", cls:"small"}); });
+  }
+  function inset(R, h){
+    var x0 = 578;
+    E("rect", {x:x0, y:14, width:136, height:342, rx:6, style:"fill:none; stroke:var(--line)"}, svg);
+    txt(svg, x0 + 68, 30, "点 A（最高点）で", {anchor:"middle", cls:"small"});
+    txt(svg, x0 + 68, 45, "車に働く力", {anchor:"middle", cls:"small"});
+    var v2 = 2*G*(h - 2*R), cy = 188, cx = 646;
+    if (v2 < -1e-9){
+      txt(svg, cx, 150, "h < 2R のため", {anchor:"middle"}); txt(svg, cx, 170, "車は点 A（高さ 2R）", {anchor:"middle"}); txt(svg, cx, 190, "に届きません", {anchor:"middle"});
+      return;
+    }
+    v2 = Math.max(0, v2);
+    var ratio = v2/(G*R), Fl = Math.min(30*ratio, 110);
+    E("circle", {cx:cx, cy:cy, r:4, style:"fill:var(--ink)"}, svg);
+    arrow(svg, cx - 9, cy, cx - 9, cy + 30, "s-weight", 2.6);
+    L(svg, cx - 9, cy + 44, "mg", {anchor:"middle", cls:"t-weight halo"});
+    if (Fl >= 2) arrow(svg, cx + 9, cy, cx + 9, cy - Fl, "s-applied", 2.6);
+    L(svg, cx + 9, cy - Math.max(Fl, 0) - 11, "F", {anchor:"middle", cls:"t-applied halo"});
+    arrow(svg, 670, 262, 614, 262, "s-acc", 2.6);
+    L(svg, cx, 280, "v（点 A で左向き）", {anchor:"middle", cls:"t-acc"});
+    L(svg, cx, 304, "F／mg = v^2／(gR)", {anchor:"middle"});
+    L(svg, cx, 322, "= " + s3(ratio), {anchor:"middle"});
+    if (30*ratio > 110){ txt(svg, cx, 338, "F は途中で切る", {anchor:"middle", cls:"small"}); }
+  }
+  function energy(h, y){
+    clear(svgE);
+    txt(svgE, 14, 28, "車の質量 m = 1.00 kg としたときの", {cls:"small"});
+    txt(svgE, 14, 46, "エネルギー（基準面は地面）", {cls:"small"});
+    var ep = G*y, ek = Math.max(0, G*(h - y));
+    energyBars(svgE, {id:"s8", x:470, y:112, w:200, h:72, Emax:G*h, ep:ep, ek:ek});
+  }
+  function draw(f){
+    var p = params(), R = p.R, h = p.h;
+    clear(svg);
+    txt(svg, 14, 22, "R は円形レールの半径（抗力ではない）。O は円の中心", {cls:"small"});
+    ruler(R, h);
+    E("path", {d:"M" + s8_px(-2.0) + "," + s8_py(h) + " L" + s8_px(-0.4) + "," + s8_py(0) + " L" + s8_px(0.5) + "," + s8_py(0), style:"fill:none; stroke:var(--ink); stroke-width:3; stroke-linejoin:round"}, svg);
+    var cy = s8_py(R), rp = s8_sc*R;
+    E("circle", {cx:s8_xb, cy:cy, r:rp, style:"fill:none; stroke:var(--ink); stroke-width:3"}, svg);
+    E("circle", {cx:s8_xb, cy:cy, r:2.5, style:"fill:var(--ink)"}, svg);
+    var c45 = Math.SQRT1_2;
+    E("line", {x1:s8_xb, y1:cy, x2:s8_xb + rp*c45, y2:cy - rp*c45, style:"stroke:var(--muted); stroke-width:1.4"}, svg);
+    L(svg, s8_xb + rp*c45 + 8, cy - rp*c45 - 8, "R", {cls:"halo"});
+    if (rp >= 30) L(svg, s8_xb - 10, cy + 12, "O", {anchor:"end", cls:"halo"});
+    E("circle", {cx:s8_xb, cy:s8_py(2*R), r:3, style:"fill:var(--ink)"}, svg);
+    L(svg, s8_xb, s8_py(2*R) - 14, "A", {anchor:"middle", cls:"halo"});
+    var cur = f === null ? {x:S.pts[0].x, y:S.pts[0].y, i:0} : s8_at(S, f*S.T);
+    if (f !== null){
+      var d = "";
+      for (var i = 0; i <= cur.i; i++) d += (i ? " L" : "M") + s8_px(S.pts[i].x) + "," + s8_py(S.pts[i].y);
+      d += " L" + s8_px(cur.x) + "," + s8_py(cur.y);
+      E("path", {d:d, style:"fill:none; stroke:var(--c-acc); stroke-width:2; stroke-opacity:.6"}, svg);
+    }
+    var P = S.pts, ia = Math.max(0, cur.i - 1), ib = Math.min(P.length - 1, cur.i + 2);
+    var tx = P[ib].x - P[ia].x, ty = P[ib].y - P[ia].y, tl = Math.hypot(tx, ty);
+    var sp = Math.sqrt(Math.max(0, 2*G*(h - cur.y)));
+    var cx0 = s8_px(cur.x), cy0 = s8_py(cur.y);
+    if (tl > 1e-9 && sp > 0.15){
+      var al = Math.min(7*sp, 40), ux = tx/tl, uy = -ty/tl;
+      arrow(svg, cx0 + ux*9, cy0 + uy*9, cx0 + ux*(9 + al), cy0 + uy*(9 + al), "s-acc", 2.4);
+    }
+    E("circle", {cx:cx0, cy:cy0, r:6.5, "class":"body2"}, svg);
+    inset(R, h);
+    energy(h, cur.y);
+  }
+  var show = player("s8-play", 4.5, draw);
+  function upd(){
+    var p = params(), R = p.R, h = p.h, g = G;
+    S = s8_sim(R, h);
+    var hm = 2.5*R, v2 = 2*g*(h - 2*R), reach = v2 >= -1e-9, pass = h >= hm - 1e-9;
+    var verdict = pass ? "通過できる（h ≥ 5R/2）" : (reach ? "通過できない（点 A に届く前にレールから離れる）" : "通過できない（点 A の高さ 2R に届かない）");
+    roOut("s8-r", [
+      [V("g") + V("R") + "（条件(a) の右辺）", s3(g*R) + " m²/s²"],
+      ["必要な最小の速さ √(" + V("gR") + ")", s3(Math.sqrt(g*R)) + " m/s"],
+      [V("h", "min") + " = 5" + V("R") + "/2", s3(hm) + " m"],
+      ["点 A での " + V("v") + "² = 2" + V("g") + "(" + V("h") + " − 2" + V("R") + ")", reach ? s3(Math.max(0, v2)) + " m²/s²" : "— （A に届かない）"],
+      ["点 A での " + V("v"), reach ? s3(Math.sqrt(Math.max(0, v2))) + " m/s" : "—"],
+      ["判定", verdict]
+    ]);
+    document.getElementById("s8-steps").innerHTML =
+      '<div class="st"><b class="n">①</b>通過の条件(a)：' + V("v") + '² ≥ ' + V("gR") + ' = ' + fm(g, 2) + ' × ' + fm(R, 2) + ' = <b>' + s3(g*R) + '</b> m²/s²（' + V("v") + ' ≥ ' + s3(Math.sqrt(g*R)) + ' m/s）</div>' +
+      '<div class="st"><b class="n">②</b>点 A を基準面に：(b) ' + V("E", "p") + '／' + V("m") + ' = ' + V("g") + '(' + V("h") + ' − 2' + V("R") + ') = ' + fm(g, 2) + ' × (' + fm(h, 2) + ' − ' + fm(2*R, 2) + ') = <b>' + (reach ? s3(Math.max(0, g*(h - 2*R))) : "負") + '</b>' + (reach ? ' m²/s²' : '（出発点は点 A より低い）') + '</div>' +
+      '<div class="st"><b class="n">③</b>(c)(d) ' + V("E", "p") + ' = ' + V("E", "k") + ' より ' + V("v") + '² = 2' + V("g") + '(' + V("h") + ' − 2' + V("R") + ') = <b>' + (reach ? s3(Math.max(0, v2)) : "—") + '</b>' + (reach ? ' m²/s²' : '（点 A に届かない）') + '</div>' +
+      '<div class="st"><b class="n">④</b>(e) ' + V("v") + '² ≥ ' + V("gR") + ' ⇔ ' + V("h") + ' ≥ 5' + V("R") + '/2 = <b>' + s3(hm) + '</b> m。いま ' + V("h") + ' = ' + fm(h, 2) + ' m で <b>' + (pass ? '条件を満たす（通過できる）' : '条件を満たさない（通過できない）') + '</b></div>';
+    show();
+  }
+  mkCtl(id, [
+    {k:"R", label:V("R") + "（レールの半径）", min:0.10, max:0.60, step:0.05, v:0.30, dec:2, unit:"m"},
+    {k:"h", label:V("h") + "（出発点の高さ）", min:0.2, max:2.0, step:0.05, v:1.00, dec:2, unit:"m"}
+  ], upd);
+  document.getElementById("s8-reset").addEventListener("click", function(){ ctlReset(id); upd(); });
+  upd();
+})();
+
+/* ---------- s09: 例題9.11 弾丸と鉛球（図9.15） ---------- */
+(function(){
+  var svg = document.getElementById("s9-sc"), id = "s9-c";
+  var PX = 190, PY = 36, LS = 130, RB = 16, XS = 40;
+  function calc(){
+    var m1 = cg(id, "m1"), m2 = cg(id, "m2"), l = cg(id, "l"), th = cg(id, "th");
+    var v1 = Math.sqrt(2*G*l*(1 - Math.cos(th*D2R))), v0 = (m1 + m2)/m2*v1;
+    return {m1:m1, m2:m2, l:l, th:th, v1:v1, v0:v0, e0:0.5*m2*v0*v0, e1:(m1 + m2)*G*l*(1 - Math.cos(th*D2R)), ratio:m2/(m1 + m2)};
+  }
+  function colText(x, y, s, v, opt){ var t = txt(svg, x, y, s, opt || {}); t.style.fill = v; t.style.fontWeight = "700"; return t; }
+  function draw(f){
+    var c = calc(), lp = LS*c.l, yb = PY + lp, th = c.th*D2R, i;
+    clear(svg);
+    /* 天井と支点 */
+    E("line", {x1:100, y1:PY, x2:280, y2:PY, "class":"ground"}, svg);
+    for (i = 106; i < 280; i += 10) E("line", {x1:i, y1:PY, x2:i + 7, y2:PY - 7, "class":"hatch"}, svg);
+    L(svg, PX - 14, PY - 13, "O", {anchor:"end", cls:"halo"});
+    /* 最大角の位置（薄い輪郭）と円弧、角 θ */
+    var gx = PX + lp*Math.sin(th), gy = PY + lp*Math.cos(th);
+    dot(svg, PX, PY, PX, yb + RB + 6);
+    E("line", {x1:PX, y1:PY, x2:gx, y2:gy, "class":"dim", "stroke-dasharray":"4 4"}, svg);
+    E("circle", {cx:gx, cy:gy, r:RB, style:"fill:none; stroke:var(--muted); stroke-width:1.2; stroke-dasharray:4 3"}, svg);
+    E("path", {d:"M" + PX + "," + yb + " A" + lp + "," + lp + " 0 0,0 " + gx + "," + gy, style:"fill:none; stroke:var(--c-fric); stroke-width:1.8; stroke-dasharray:6 4"}, svg);
+    var ra = Math.min(45, lp*0.45);
+    E("path", {d:"M" + PX + "," + (PY + ra) + " A" + ra + "," + ra + " 0 0,0 " + (PX + ra*Math.sin(th)) + "," + (PY + ra*Math.cos(th)), style:"fill:none; stroke:var(--ink); stroke-width:1.2"}, svg);
+    var ta = c.th < 30 ? th + 12*D2R : th/2, rl = ra + 12;
+    if (lp < 100){ ta = th; rl = lp + RB + 12; }
+    L(svg, PX + rl*Math.sin(ta), PY + rl*Math.cos(ta), "θ", {anchor:"middle", cls:"halo"});
+    L(svg, PX - 10, PY + lp/2, "l", {anchor:"end", cls:"halo"});
+    /* 状態 */
+    var xc = PX - RB - 7, phase1 = f === null || f < 0.30, phi = 0, bxp = XS;
+    if (f === null) bxp = XS;
+    else if (f < 0.30) bxp = XS + (xc - XS)*(f/0.30);
+    else phi = th*Math.sin(Math.PI/2*(f - 0.30)/0.70);
+    /* ① 弾丸の跡 */
+    E("line", {x1:XS, y1:yb, x2:phase1 ? bxp : xc, y2:yb, style:"stroke:var(--c-mom); stroke-width:1.8; stroke-dasharray:5 4"}, svg);
+    var bx = PX + lp*Math.sin(phi), by = PY + lp*Math.cos(phi);
+    E("line", {x1:PX, y1:PY, x2:bx, y2:by, "class":"rope"}, svg);
+    E("circle", {cx:PX, cy:PY, r:3, style:"fill:var(--ink)"}, svg);
+    E("circle", {cx:bx, cy:by, r:RB, "class":"body2"}, svg);
+    if (phase1){
+      E("ellipse", {cx:bxp, cy:yb, rx:7, ry:3.5, style:"fill:var(--ink)"}, svg);
+      arrow(svg, bxp - 18, yb + 26, bxp + 22, yb + 26, "s-acc", 2.4);
+      L(svg, bxp + 2, yb + 41, "v_0", {anchor:"middle", cls:"t-acc"});
+    } else {
+      E("circle", {cx:bx - 7*Math.cos(phi), cy:by + 7*Math.sin(phi), r:3.6, style:"fill:var(--ink)"}, svg);
+      var sp2 = Math.sqrt(Math.max(0, c.v1*c.v1 - 2*G*c.l*(1 - Math.cos(phi)))), al = 30*sp2/c.v1;
+      if (al >= 4){
+        var ux = Math.cos(phi), uy = -Math.sin(phi), x1 = bx + ux*(RB + 3), y1 = by + uy*(RB + 3);
+        arrow(svg, x1, y1, x1 + ux*al, y1 + uy*al, "s-acc", 2.4);
+        L(svg, x1 + ux*al + 8, y1 + uy*al - 12, "v_1", {cls:"t-acc halo"});
+      }
+    }
+    /* 段階の表示 */
+    var a1 = (f === null || f < 0.30) ? 1 : 0.4, a2 = (f === null || f >= 0.30) ? 1 : 0.4;
+    var tt = colText(14, 306, "① 衝突：運動量保存の法則（式(a)(b)）", "var(--c-mom)"); tt.style.opacity = a1;
+    tt = colText(14, 328, "② 振れ上がり：機械的エネルギー保存の法則（式(c)〜(e)）", "var(--c-fric)"); tt.style.opacity = a2;
+    /* 右上：衝突の前後の運動エネルギー（同じ縮尺） */
+    colText(430, 28, "① 衝突（運動量保存の法則）", "var(--c-mom)");
+    txt(svg, 430, 45, "運動エネルギー（2 本は同じ縮尺）", {cls:"small"});
+    var base = 150, hh = 80, bw = 50, x1b = 455, x2b = 545;
+    E("line", {x1:440, y1:base, x2:650, y2:base, "class":"ground"}, svg);
+    E("rect", {x:x1b, y:base - hh, width:bw, height:hh, "class":"bar-ek"}, svg);
+    txt(svg, x1b + bw/2, base - hh - 9, s3(c.e0) + " J", {anchor:"middle", cls:"halo", size:12});
+    txt(svg, x1b + bw/2, base + 15, "衝突前", {anchor:"middle"});
+    if (f === null || f >= 0.30){
+      var h2 = Math.max(1, hh*c.e1/c.e0);
+      E("rect", {x:x2b, y:base - h2, width:bw, height:h2, "class":"bar-ek"}, svg);
+      txt(svg, x2b + bw/2, base - h2 - 9, s3(c.e1) + " J", {anchor:"middle", cls:"halo", size:12});
+      txt(svg, x2b + bw/2, base + 15, "衝突後", {anchor:"middle"});
+      txt(svg, 545, 182, "衝突後／衝突前 = " + fm(c.ratio, 4), {anchor:"middle", cls:"small"});
+    }
+    /* 右下：振れ上がり */
+    colText(430, 208, "② 振れ上がり（機械的エネルギー保存）", "var(--c-fric)", {size:12});
+    L(svg, 430, 225, "衝突直後の E_m を全体の高さにとる", {cls:"small"});
+    var ep = (c.m1 + c.m2)*G*c.l*(1 - Math.cos(phi)), ek = Math.max(0, c.e1 - ep);
+    var g2 = E("g", {opacity: (f !== null && f < 0.30) ? 0.3 : 1}, svg);
+    energyBars(g2, {id:"s9", x:445, y:345, w:215, h:86, Emax:c.e1, ep:ep, ek:ek});
+  }
+  var show = player("s9-play", 5.0, draw);
+  function upd(){
+    var c = calc();
+    roOut("s9-r", [
+      ["衝突直後の速さ " + V("v", "1") + " = √(2" + V("gl") + "(1 − cos" + V("θ") + "))", s3(c.v1) + " m/s"],
+      ["弾丸の初速度 " + V("v", "0") + " = (" + V("m", "1") + " + " + V("m", "2") + ")" + V("v", "1") + "／" + V("m", "2"), s3(c.v0) + " m/s"],
+      ["衝突前の運動エネルギー " + V("m", "2") + V("v", "0") + "²/2", s3(c.e0) + " J"],
+      ["衝突直後の運動エネルギー " + "(" + V("m", "1") + " + " + V("m", "2") + ")" + V("v", "1") + "²/2", s3(c.e1) + " J"],
+      ["衝突後／衝突前 = " + V("m", "2") + "／(" + V("m", "1") + " + " + V("m", "2") + ")", fm(c.ratio, 4)],
+      ["衝突で運動エネルギーが減る割合", fm((1 - c.ratio)*100, 1) + " %"]
+    ]);
+    document.getElementById("s9-steps").innerHTML =
+      '<div class="st"><b class="n">①</b>振れ上がりの高さから衝突直後の速さを求める（段階②、式(e)）：' + V("v", "1") + ' = √(2 × ' + fm(G, 2) + ' × ' + fm(c.l, 2) + ' × (1 − cos' + fm(c.th, 0) + '°)) = √(2 × ' + fm(G, 2) + ' × ' + fm(c.l, 2) + ' × ' + fm(1 - Math.cos(c.th*D2R), 4) + ') = <b>' + fm(c.v1, 4) + '</b> m/s</div>' +
+      '<div class="st"><b class="n">②</b>衝突前の弾丸の速さを求める（段階①、式(a)(b) → 式(f)）：' + V("v", "0") + ' = (' + V("m", "1") + ' + ' + V("m", "2") + ')／' + V("m", "2") + ' × ' + V("v", "1") + ' = ' + s3((c.m1 + c.m2)/c.m2) + ' × ' + fm(c.v1, 4) + ' = <b>' + s3(c.v0) + '</b> m/s</div>' +
+      '<div class="st"><b class="n">③</b>運動エネルギーは保存されない：衝突前 ' + s3(c.e0) + ' J → 衝突直後 ' + s3(c.e1) + ' J（' + fm(c.ratio, 4) + ' 倍）。段階② の振れ上がりの間は ' + V("E", "p") + ' + ' + V("E", "k") + ' = ' + s3(c.e1) + ' J で一定</div>';
+    show();
+  }
+  mkCtl(id, [
+    {k:"m1", label:V("m", "1") + "（鉛球の質量）", min:0.5, max:5.0, step:0.1, v:1.00, dec:2, unit:"kg"},
+    {k:"m2", label:V("m", "2") + "（弾丸の質量）", min:0.005, max:0.050, step:0.005, v:0.010, dec:3, unit:"kg"},
+    {k:"l", label:V("l") + "（ひもの長さ）", min:0.3, max:1.5, step:0.05, v:0.80, dec:2, unit:"m"},
+    {k:"th", label:V("θ") + "（最大角）", min:5, max:90, step:5, v:30, dec:0, unit:"°"}
+  ], upd);
+  document.getElementById("s9-reset").addEventListener("click", function(){ ctlReset(id); upd(); });
+  upd();
+})();
+/* ===== partD.js: s10（仮想仕事の原理）・s11（確認問題）===== */
+
+/* ---------- s10a: 図9.16 釣り合う 3 力と仮想変位 ---------- */
+(function(){
+  var id = "s10-c1", svg = document.getElementById("s10-sc1");
+  var F = [[4,3],[-6,2],[2,-5]], SC = 24, O = {x:300, y:170};
+  function sg(x){ return (x < 0 ? "−" : "+") + fm(Math.abs(x), 3); }
+  function upd(){
+    clear(svg);
+    var phi = cg(id, "phi")*D2R, dS = cg(id, "dS"), ux = Math.cos(phi), uy = Math.sin(phi);
+    E("line", {x1:O.x - 150*ux, y1:O.y + 150*uy, x2:O.x + 150*ux, y2:O.y - 150*uy, "class":"dim", "stroke-dasharray":"6 4"}, svg);
+    var items = [], sum = 0;
+    F.forEach(function(f, i){
+      var p = f[0]*ux + f[1]*uy, tx = O.x + f[0]*SC, ty = O.y - f[1]*SC;
+      dot(svg, tx, ty, O.x + p*SC*ux, O.y - p*SC*uy);
+    });
+    F.forEach(function(f, i){
+      var mag = Math.hypot(f[0], f[1]), tx = O.x + f[0]*SC, ty = O.y - f[1]*SC, dx = f[0]/mag, dy = f[1]/mag;
+      arrow(svg, O.x, O.y, tx, ty, "s-applied", 2.4);
+      L(svg, tx + dx*12, ty - dy*12, "F_" + (i + 1), {anchor: dx > 0.35 ? "start" : dx < -0.35 ? "end" : "middle", cls:"t-applied halo"});
+      var dp = f[0]*ux + f[1]*uy, w = dp*dS, th = Math.acos(Math.max(-1, Math.min(1, dp/mag)))/D2R;
+      sum += w;
+      items.push([V("F", i + 1) + "（" + s3(mag) + " N）", V("θ", i + 1) + " = " + fm(th, 1) + "°　仕事 " + sg(w) + " J"]);
+    });
+    var len = 800*dS, tx2 = O.x + len*ux, ty2 = O.y - len*uy;
+    arrow(svg, O.x, O.y, tx2, ty2, "s-acc", 3);
+    L(svg, tx2 + ux*16, ty2 - uy*16, "δS", {anchor: ux > 0.35 ? "start" : ux < -0.35 ? "end" : "middle", cls:"t-acc halo"});
+    E("circle", {cx:O.x, cy:O.y, r:4, fill:"var(--ink)"}, svg);
+    txt(svg, 470, 50, "各力の成分（x, y）", {size:13});
+    F.forEach(function(f, i){ L(svg, 470, 78 + i*26, "F_" + (i + 1) + " = (" + fm(f[0], 1) + ", " + fm(f[1], 1) + ")` N`", {}); });
+    L(svg, 470, 78 + 3*26, "ΣF_i = (0, 0)` N`", {});
+    items.push([V("δW") + " = 3 つの仕事の和", fm(sum, 3) + " J"]);
+    roOut("s10-r1", items);
+  }
+  mkCtl(id, [
+    {k:"phi", label:"δS の向き " + V("φ") + "（右向きを 0°、反時計回り）", min:0, max:360, step:5, v:0, dec:0, unit:"°"},
+    {k:"dS", label:V("δS") + "（仮想変位の大きさ）", min:0.01, max:0.10, step:0.01, v:0.05, dec:2, unit:"m"}
+  ], upd);
+  document.getElementById("s10-ex1").addEventListener("click", function(){ ctlReset(id); upd(); });
+  upd();
+})();
+
+/* ---------- s10b: 例題9.13 床の上の物体 ---------- */
+(function(){
+  var id = "s10-c2", svg = document.getElementById("s10-sc2"), show;
+  function draw(f){
+    clear(svg);
+    var m = cg(id, "m"), dS = cg(id, "dS"), mg = m*G, lift = f === null ? 0 : 22*f;
+    var cx = 260, floor = 190, w = 140, h = 70, bot = floor - lift, top = bot - h, cy = bot - h/2;
+    groundLine(svg, 40, 480, floor);
+    if (lift > 0.5) E("rect", {x:cx - w/2, y:floor - h, width:w, height:h, "class":"thin", "stroke-dasharray":"5 4"}, svg);
+    E("rect", {x:cx - w/2, y:top, width:w, height:h, "class":"bodyfill"}, svg);
+    txt(svg, cx, top + 14, "m = " + fm(m, 1) + " kg", {anchor:"middle"});
+    arrow(svg, cx - 22, cy, cx - 22, cy + 26, "s-weight", 2.6);
+    L(svg, cx - 30, cy + 13, "mg", {anchor:"end", cls:"t-weight"});
+    arrow(svg, cx + 22, bot, cx + 22, bot - 26, "s-normal", 2.6);
+    L(svg, cx + 30, bot - 13, "R", {anchor:"start", cls:"t-normal"});
+    if (lift > 6){
+      var x = cx + w/2 + 22;
+      dot(svg, cx + w/2, floor - h, x + 6, floor - h); dot(svg, cx + w/2, top, x + 6, top);
+      arrow(svg, x, floor - h, x, top, "s-acc", 2.4);
+      L(svg, x + 10, (floor - h + top)/2, "δS", {cls:"t-acc halo"});
+    }
+    var Ww = mg*dS;
+    roOut("s10-r2", [
+      ["重力 " + V("mg"), fm(mg, 1) + " N（下向き）"],
+      ["重力の仕事 −" + V("mg") + V("δS"), "−" + fm(Ww, 3) + " J"],
+      ["反力の仕事 +" + V("R") + V("δS"), "+" + fm(Ww, 3) + " J"],
+      ["仕事の和", "0.000 J"]
+    ]);
+    document.getElementById("s10-st2").innerHTML =
+      '<div class="st"><b class="n">①</b>仮想変位 ' + V("δS") + ' = ' + fm(dS, 3) + ' m。重力の仕事 −' + V("mg") + V("δS") + ' = −' + fm(m, 1) + ' × 9.80 × ' + fm(dS, 3) + ' = <b>−' + fm(Ww, 3) + ' J</b></div>' +
+      '<div class="st"><b class="n">②</b>(−' + V("mg") + ' + ' + V("R") + ')' + V("δS") + ' = 0、' + V("δS") + ' ≠ 0 なので −' + V("mg") + ' + ' + V("R") + ' = 0</div>' +
+      '<div class="st"><b class="n">③</b>' + V("R") + ' = ' + V("mg") + ' = ' + fm(m, 1) + ' × 9.80 = <b>' + s3(mg) + ' N</b>。反力の仕事は +' + s3(mg) + ' × ' + fm(dS, 3) + ' = +' + fm(Ww, 3) + ' J で、重力の仕事と打ち消し合う</div>';
+  }
+  show = player("s10-play2", 1.6, draw);
+  mkCtl(id, [
+    {k:"m", label:V("m") + "（質量）", min:0.5, max:10, step:0.5, v:3, dec:1, unit:"kg"},
+    {k:"dS", label:V("δS") + "（仮想変位）", min:0.01, max:0.05, step:0.01, v:0.02, dec:3, unit:"m"}
+  ], function(){ show(); });
+  document.getElementById("s10-ex2").addEventListener("click", function(){ ctlReset(id); show(); });
+  show();
+})();
+
+/* ---------- s10c: 例題9.14 てこ ---------- */
+(function(){
+  var id = "s10-c3", svg = document.getElementById("s10-sc3"), show, D1 = 0.020;
+  function draw(f){
+    clear(svg);
+    var a = cg(id, "a"), b = cg(id, "b"), F1 = cg(id, "F1"), F2 = F1*a/b;
+    var eps = f === null ? 0 : 7*f*D2R, Oy = 130, x0 = 100, u = 480/(a + b), Ox = x0 + a*u, xr = x0 + (a + b)*u;
+    dimH(svg, x0, Ox, Oy - 75, "a", true); dimH(svg, Ox, xr, Oy - 75, "b", true);
+    E("path", {d:"M" + Ox + "," + (Oy + 5) + " L" + (Ox - 16) + "," + (Oy + 30) + " L" + (Ox + 16) + "," + (Oy + 30) + " Z", "class":"bodyfill"}, svg);
+    groundLine(svg, Ox - 30, Ox + 30, Oy + 30);
+    if (eps > 0.001) E("line", {x1:x0 - 10, y1:Oy, x2:xr + 10, y2:Oy, "class":"dim", "stroke-dasharray":"4 4"}, svg);
+    var g = E("g", {transform:"rotate(" + (-eps/D2R) + " " + Ox + " " + Oy + ")"}, svg);
+    E("rect", {x:x0, y:Oy - 5, width:(a + b)*u, height:10, "class":"bodyfill"}, g);
+    var xA = Ox - a*u*Math.cos(eps), yA = Oy + a*u*Math.sin(eps), xB = Ox + b*u*Math.cos(eps), yB = Oy - b*u*Math.sin(eps);
+    var sc = 80/Math.max(F1, F2);
+    arrow(svg, xA, yA + 5, xA, yA + 5 + F1*sc, "s-applied", 2.6);
+    L(svg, xA, yA + 5 + F1*sc + 17, "F_1", {anchor:"middle", cls:"t-applied"});
+    arrow(svg, xB, yB + 5, xB, yB + 5 + F2*sc, "s-applied", 2.6);
+    L(svg, xB, yB + 5 + F2*sc + 17, "F_2", {anchor:"middle", cls:"t-applied"});
+    txt(svg, xA, yA - 18, "A", {anchor:"middle"}); txt(svg, xB, yB - 18, "B", {anchor:"middle"}); txt(svg, Ox, Oy - 18, "O", {anchor:"middle"});
+    if (yA - Oy > 9){ arrow(svg, x0 - 14, Oy, x0 - 14, yA, "s-acc", 2.2); L(svg, x0 - 22, (Oy + yA)/2, "δ_1", {anchor:"end", cls:"t-acc halo"}); }
+    if (Oy - yB > 9){ arrow(svg, xr + 14, Oy, xr + 14, yB, "s-acc", 2.2); L(svg, xr + 22, (Oy + yB)/2, "δ_2", {cls:"t-acc halo"}); }
+    var d2 = D1*b/a, W1 = F1*D1, W2 = F2*d2;
+    roOut("s10-r3", [
+      ["てこ比 " + V("a") + "/" + V("b"), s3(a/b)],
+      [V("F", 2) + " = (" + V("a") + "/" + V("b") + ")" + V("F", 1), s3(F2) + " N"],
+      [V("δ", 1) + "（A の変位）／" + V("δ", 2) + "（B の変位）", s3(D1*1000) + " mm／" + s3(d2*1000) + " mm"],
+      [V("F", 1) + V("δ", 1) + " − " + V("F", 2) + V("δ", 2), s3(W1) + " J − " + s3(W2) + " J = " + fm(W1 - W2, 3) + " J"],
+      ["モーメント " + V("F", 1) + V("a") + "／" + V("F", 2) + V("b"), s3(F1*a) + "／" + s3(F2*b) + " N·m（一致）"]
+    ]);
+    document.getElementById("s10-st3").innerHTML =
+      '<div class="st"><b class="n">①</b>棒を傾けて A を ' + V("δ", 1) + ' = ' + s3(D1*1000) + ' mm 下げる。式(b)：' + V("δ", 2) + ' = (' + V("b") + '/' + V("a") + ')' + V("δ", 1) + ' = (' + fm(b, 2) + '/' + fm(a, 2) + ') × ' + s3(D1*1000) + ' = <b>' + s3(d2*1000) + ' mm</b>（B は上へ）</div>' +
+      '<div class="st"><b class="n">②</b>式(a)：' + V("F", 1) + V("δ", 1) + ' − ' + V("F", 2) + V("δ", 2) + ' = ' + fm(F1, 0) + ' × ' + fm(D1, 3) + ' − ' + V("F", 2) + ' × ' + fm(d2, 4) + ' = 0</div>' +
+      '<div class="st"><b class="n">③</b>式(d)：' + V("F", 2) + ' = (' + V("a") + '/' + V("b") + ')' + V("F", 1) + ' = ' + s3(a/b) + ' × ' + fm(F1, 0) + ' = <b>' + s3(F2) + ' N</b></div>' +
+      '<div class="st"><b class="n">④</b>モーメントの釣り合い ' + V("F", 1) + V("a") + ' = ' + V("F", 2) + V("b") + '：' + fm(F1, 0) + ' × ' + fm(a, 2) + ' = ' + s3(F1*a) + ' N·m、' + V("F", 2) + ' = ' + s3(F1*a) + '/' + fm(b, 2) + ' = <b>' + s3(F1*a/b) + ' N</b>。仮想仕事の答えと一致</div>';
+  }
+  show = player("s10-play3", 1.6, draw);
+  mkCtl(id, [
+    {k:"a", label:V("a") + "（O から A）", min:0.1, max:1.0, step:0.05, v:0.8, dec:2, unit:"m"},
+    {k:"b", label:V("b") + "（O から B）", min:0.1, max:1.0, step:0.05, v:0.2, dec:2, unit:"m"},
+    {k:"F1", label:V("F", 1) + "（A に働く力）", min:10, max:100, step:5, v:50, dec:0, unit:"N"}
+  ], function(){ show(); });
+  document.getElementById("s10-ex3").addEventListener("click", function(){ ctlReset(id); show(); });
+  show();
+})();
+
+/* ---------- s11: 確認問題 ---------- */
+(function(){
+  var Qs = [
+    {q:"質量が同じ物体の速さ <i>v</i> を 3 倍にすると、運動エネルギー <i>E</i><sub>k</sub> は何倍になるか。",
+     a:"式(9.19) <i>E</i><sub>k</sub> = <i>mv</i>²/2 で <i>v</i> を 3 倍にすると、<i>v</i>² は 3² = <b>9 倍</b>。したがって <i>E</i><sub>k</sub> も <b>9 倍</b>です。3 倍とするのは <i>E</i><sub>k</sub> を <i>v</i> に比例とした誤り、6 倍とするのは <i>v</i>² を 3 × 2 としてしまう誤り、変わらないとするのは質量が同じことだけを見た誤りです。"},
+    {q:"ばね定数 600 N/m のばねを、自然の状態から 0.10 m 伸ばした。蓄えられた弾性エネルギー <i>E</i><sub>p</sub> を求めよ。",
+     a:"式(9.14) より <i>E</i><sub>p</sub> = (<i>k</i>/2)<i>x</i>² = (600/2) × 0.10² = 300 × 0.010 = <b>3.00 J</b>。1/2 を忘れて <i>kx</i>² = 600 × 0.010 とすると 6.00 J、<i>kx</i> = 600 × 0.10 とすると 60.0（これは力 [N] でエネルギーではない）、0.10² を 0.0010 と桁を誤ると 300 × 0.0010 = 0.300 J になり、どれも誤りです。"},
+    {q:"慣性モーメント <i>I</i> = 2.0 kg·m² の回転体が 300 rpm で回っている。回転運動エネルギー <i>E</i><sub>k</sub> を求めよ。",
+     a:"<i>ω</i> = 2π<i>n</i>/60 = 2π × 300/60 = 10π = 31.4 rad/s。式(9.21) より <i>E</i><sub>k</sub> = <i>Iω</i>²/2 = 2.0 × (10π)²/2 = 100π² = 986.96 → <b>987 J</b>。1/2 を忘れて <i>Iω</i>² = 2.0 × (10π)² とすると 1974 J（1.97 kJ）、<i>ω</i> の代わりに <i>n</i> = 300 をそのまま入れて 2.0 × 300²/2 とすると 90000 J（90.0 kJ）、<i>ω</i> を 2 乗し忘れて 2.0 × 10π/2 とすると 31.4 J になり、どれも誤りです。"},
+    {q:"摩擦のない斜面を静止から滑り降りて、鉛直に 1.8 m 下ったときの速さ <i>v</i> を求めよ。（<i>g</i> = 9.80 m/s²）",
+     a:"摩擦がないので機械的エネルギーが保存され、<i>mgh</i> = <i>mv</i>²/2 より <i>v</i> = √(2<i>gh</i>) = √(2 × 9.80 × 1.8) = √35.28 = <b>5.94 m/s</b>。√ を取らずに 2<i>gh</i> = 35.28 のままにすると 35.3（単位も m²/s² になるので速さではない）、2 を掛け忘れて √(<i>gh</i>) = √(9.80 × 1.8) = √17.64 = 4.20 m/s とするのも誤りです。"},
+    {q:"てこの支点 O から端 A までの距離が <i>a</i> = 0.60 m、端 B までが <i>b</i> = 0.20 m である。A に下向きの力 <i>F</i><sub>1</sub> = 24 N が働くとき、B に加えて釣り合わせる力 <i>F</i><sub>2</sub> を求めよ。",
+     a:"仮想仕事の原理（またはモーメントの釣り合い <i>F</i><sub>1</sub><i>a</i> = <i>F</i><sub>2</sub><i>b</i>）より <i>F</i><sub>2</sub> = (<i>a</i>/<i>b</i>)<i>F</i><sub>1</sub> = (0.60/0.20) × 24 = 3.0 × 24 = <b>72 N</b>。てこ比を逆にして (<i>b</i>/<i>a</i>)<i>F</i><sub>1</sub> = (0.20/0.60) × 24 = 8.0 N、てこ比を掛けずに 24 N、<i>a</i> の代わりに <i>a</i> + <i>b</i> = 0.80 m を使って (0.80/0.20) × 24 = 96 N とするのは誤りです。"}
+  ];
+  var area = document.getElementById("s11-quizArea");
+  Qs.forEach(function(item, i){
+    var box = document.createElement("div"); box.className = "q";
+    var h = document.createElement("div"); h.className = "qt"; h.innerHTML = '<span class="qn">Q' + (i + 1) + '</span>' + item.q; box.appendChild(h);
+    var d = document.createElement("details"); d.className = "fold";
+    d.innerHTML = '<summary>答えを見る</summary><div class="ans"><p>' + item.a + '</p></div>';
+    box.appendChild(d); area.appendChild(box);
+  });
+})();
+
+})();
+</script>
 </body>
 </html>
